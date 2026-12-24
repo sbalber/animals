@@ -1,0 +1,2 @@
+window.ANIMALS = [{id:'camel',name:'גָּמָל',title:'הַגָּמָל',habitat:'desert',image:'assets/camel-placeholder.svg',imageAlt:'איור זמני של גמל במדבר',video:{title:'הַמַּסָּע הַגָּדוֹל שֶׁל מִשְׁפַּחַת הַגְּמַלִּים',duration:'2.5–3 דקות',src:null},puzzle:{levels:[12,30],image:null},facts:[]}];
+window.HABITATS = [{id:'desert',name:'מִדְבָּר',icon:'🏜️'},{id:'forest',name:'יַעַר',icon:'🌳'},{id:'sea',name:'יָם',icon:'🌊'},{id:'savanna',name:'סָוָאנָה',icon:'🌾'},{id:'polar',name:'אֵזוֹרֵי הַקֹּטֶב',icon:'❄️'},{id:'mountains',name:'הָרִים',icon:'⛰️'}];
