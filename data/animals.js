@@ -8,7 +8,8 @@ window.ANIMALS = [
     habitat: 'desert',
     image: 'assets/camel.svg',
     imageAlt: 'איור של גמל במדבר',
-    intro: 'זֶה הַגָּמָל. אֶפְשָׁר לִבְחֹר סִרְטוֹנִים, פָּאזֶל, אוֹ הֲיָדַעְתָּ.',
+    // Synthetic, so it is always shown with this note.
+    call: { src: 'assets/audio/camel-call.m4a', label: 'השמעת קול הגמל', note: '🐪 קול להמחשה' },
     video: { title: 'הַמַּסָּע הַמֻּפְלָא שֶׁל הַגָּמָל', duration: 'שְׁתֵּי דַּקּוֹת', 
       // The browser plays the first source it can. They differ in container, picture and sound encoding on purpose.
       sources: [

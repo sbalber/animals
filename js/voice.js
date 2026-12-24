@@ -23,6 +23,7 @@ window.Voice = (() => {
     finish(job);
   }
   function speak(job, text) {
+    if (!text) return finish(job, 'no-sound');
     if (!synth || !window.SpeechSynthesisUtterance) return finish(job, 'no-voice');
     const voice = hebrew();
     if (!voice && synth.getVoices().length) return finish(job, 'no-voice');

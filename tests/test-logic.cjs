@@ -12,7 +12,7 @@ const c = load(['data/animals.js', 'js/puzzle.js']);
 
 for (const a of c.ANIMALS) {
   assert(c.HABITATS.some(h => h.id === a.habitat), a.id + ': unknown habitat');
-  for (const f of [a.image, a.puzzle.image, ...a.video.sources.map(s => s.src), a.video.poster, ...a.facts.flatMap(x => [x.image, x.audio])].filter(Boolean)) assert(fs.existsSync(path.join(root, f)), 'missing ' + f);
+  for (const f of [a.image, a.call.src, a.puzzle.image, ...a.video.sources.map(s => s.src), a.video.poster, ...a.facts.flatMap(x => [x.image, x.audio])].filter(Boolean)) assert(fs.existsSync(path.join(root, f)), 'missing ' + f);
   for (const f of a.facts) {
     assert(f.imageAlt, f.id + ': no alt text');
     for (const word of f.text.match(/[א-ת\u05b0-\u05c7]+/g)) assert(/[\u05b0-\u05bc\u05c1\u05c2]/.test(word), `${f.id}: no vowel marks in ${word}`);

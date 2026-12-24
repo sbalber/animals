@@ -151,6 +151,16 @@ def flow(b):
     b.click('#mute')
     b.js("(speechSynthesis.getVoices=()=>[{lang:'en-US'}],1)"); b.click('[data-say=panel]'); check('no Hebrew voice: message', b.js("document.querySelector('#status').textContent.includes('קול עברי')"))
 
+    # The camel call, with a stand-in player: this Firefox may lack the AAC codec.
+    b.go('animal/camel/gallery'); b.click('[data-tab=game]')
+    b.js("(window.played=[],window.Audio=function(s){played.push(s);window.lastAudio=this;this.play=()=>Promise.resolve();this.pause=()=>played.push('stop')},1)")
+    b.click('.puzzle-note'); b.click('.panel [data-say=panel]')
+    check('game speaker plays the camel call', b.js("played.length===1&&played[0]===ANIMALS[0].call.src"), str(b.js('played')))
+    check('call is labelled, and the label is in view', b.js("(()=>{const s=document.querySelector('#status'),r=s.getBoundingClientRect();return s.textContent.includes('להמחשה')&&r.top>=0&&r.bottom<=innerHeight})()"))
+    b.js("(lastAudio.onended(),1)"); check('call ends cleanly', b.js("!document.querySelector('.playing')&&!document.querySelector('#status').textContent"))
+    b.click('.hero [data-say=screen]'); check('name speaker plays the call too', b.js("played.length===2&&played[1]===ANIMALS[0].call.src")); b.js("(lastAudio.onerror(),1)")
+    check('call failure: message', b.js("document.querySelector('#status').textContent.includes('לא נטען')"))
+
     b.go('animal/camel/gallery'); b.click('[data-tab=game]')
     check('30 pieces, no level choice', left() == 30 and not b.js("!!document.querySelector('[data-level]')"))
     b.click('[data-act=hint]'); check('hint picture off', not b.js("document.querySelector('#puzzle').classList.contains('with-hint')")); b.click('[data-act=hint]')

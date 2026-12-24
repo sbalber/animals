@@ -10,10 +10,11 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const tile = (route, label, icon) => `<a class="tile tile-${route.split('/')[0]}" href="#${route}"><span class="emoji" aria-hidden="true">${icon}</span><span>${label}</span><span class="tile-arrow" aria-hidden="true">←</span></a>`;
 const photo = a => `<img src="${esc(a.image)}" alt="${esc(a.imageAlt)}">`;
 const animalTile = (a, origin) => `<a class="tile" href="#animal/${a.id}/${origin}">${photo(a)}${esc(a.name)}</a>`;
-const speaker = (id, text, file) => {
-  narration[id] = { text, file };
-  return `<button class="speaker" data-say="${id}" aria-label="הקראה"><span aria-hidden="true">🔊</span></button>`;
+const speaker = (id, text, file, label = 'הקראה', note = '') => {
+  narration[id] = { text, file, label, note };
+  return `<button class="speaker" data-say="${id}" aria-label="${esc(label)}"><span aria-hidden="true">🔊</span></button>`;
 };
+const callSpeaker = (id, a) => speaker(id, '', a.call.src, a.call.label, a.call.note);
 const heading = (title, text) => `<div class="heading"><h1>${title}</h1>${speaker('screen', text)}</div>`;
 
 const TABS = [['video', '🎬 סִרְטוֹנִים'], ['game', '🧩 מִשְׂחָקִים'], ['facts', '💡 הֲיָדַעְתָּ?']];
@@ -21,7 +22,7 @@ const panels = {
   video: a => `<h2>${esc(a.video.title)}</h2>` + (a.video.sources
     ? `<video id="film" class="film" controls playsinline preload="metadata" poster="${esc(a.video.poster)}" aria-label="${esc(a.video.title)}">${a.video.sources.map(s => `<source src="${esc(s.src)}" type="${esc(s.type)}">`).join('')}</video><p id="film-note">${esc(a.video.duration)}</p>`
     : '<p class="notice">הַסִּרְטוֹן עֲדַיִן בַּהֲכָנָה.</p>'),
-  game: a => `<div class="heading"><h2>${esc(a.puzzle.title)}</h2>${speaker('panel', 'גִּרְרוּ כָּל חֵלֶק לַמָּקוֹם שֶׁלּוֹ. אֶפְשָׁר גַּם לִלְחֹץ עַל חֵלֶק, וְאָז לִלְחֹץ עַל הַמָּקוֹם שֶׁלּוֹ בַּלּוּחַ.')}</div>
+  game: a => `<div class="heading"><h2>${esc(a.puzzle.title)}</h2>${callSpeaker('panel', a)}</div>
     <div class="controls"><button data-act="hint" aria-pressed="${hint}">🖼️ תְּמוּנַת עֵזֶר</button><button data-act="restart">🔄 מֵהַתְחָלָה</button><span id="puzzle-count" class="count"></span></div>
     <p id="puzzle-note" class="puzzle-note" aria-live="polite"></p><div id="puzzle" class="puzzle${hint ? ' with-hint' : ''}"></div>`,
   facts: a => {
@@ -58,7 +59,7 @@ function render() {
   } else if (page === 'album') html = albumScreen();
   else if (animal) {
     parent = origin === 'habitat' ? 'habitat/' + animal.habitat : 'gallery';
-    html = `<section class="hero"><div>${heading(esc(animal.title), animal.intro)}<p>בּוֹאוּ נְגַלֶּה!</p></div>${photo(animal)}</section><div class="tabs" role="group" aria-label="פעילויות">${TABS.map(([k, l]) => `<button data-tab="${k}" aria-pressed="${tab === k}">${l}</button>`).join('')}</div><section class="panel">${panels[tab](animal)}</section>`;
+    html = `<section class="hero"><div><div class="heading"><h1>${esc(animal.title)}</h1>${callSpeaker('screen', animal)}</div><p>בּוֹאוּ נְגַלֶּה!</p></div>${photo(animal)}</section><div class="tabs" role="group" aria-label="פעילויות">${TABS.map(([k, l]) => `<button data-tab="${k}" aria-pressed="${tab === k}">${l}</button>`).join('')}</div><section class="panel">${panels[tab](animal)}</section>`;
   } else html = '<h1>הָעַמּוּד לֹא נִמְצָא</h1><a class="action" href="#home">חֲזָרָה לַבַּיִת</a>';
   app.innerHTML = html;
   document.title = (app.querySelector('h1')?.textContent || '') + ' | מסע בעולם החיות';
@@ -98,12 +99,15 @@ function toggleSpeech(button) {
   const wasPlaying = button.classList.contains('playing');
   Voice.stop();
   if (wasPlaying) return;
-  const { text, file } = narration[button.dataset.say], icon = button.firstElementChild;
+  const { text, file, label, note } = narration[button.dataset.say], icon = button.firstElementChild;
   status.textContent = ''; app.querySelector('#film')?.pause();
-  button.classList.add('playing'); button.setAttribute('aria-label', 'עצירת ההקראה'); icon.textContent = '⏹️';
+  status.textContent = note;
+  button.classList.add('playing'); button.setAttribute('aria-label', 'עצירה'); icon.textContent = '⏹️';
   Voice.say(text, file, error => {
-    button.classList.remove('playing'); button.setAttribute('aria-label', 'הקראה'); icon.textContent = '🔊';
+    button.classList.remove('playing'); button.setAttribute('aria-label', label); icon.textContent = '🔊';
+    status.textContent = '';
     if (error === 'muted') status.textContent = '🔇 הַקּוֹל כָּבוּי. לַחֲצוּ עַל הָרַמְקוֹל לְמַעְלָה כְּדֵי לְהַדְלִיק.';
+    else if (error === 'no-sound') status.textContent = 'הקול לא נטען. נסו לרענן את הדף.';
     else if (error) status.textContent = 'אין במכשיר הזה קול עברי להקראה.';
   });
 }
