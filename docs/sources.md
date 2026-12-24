@@ -10,6 +10,7 @@
 | feet | כפות רגליים רחבות מונעות שקיעה בחול | [NHM][1] | תואם |
 | water | יכול לחיות זמן רב בלי לשתות | [NHM][1] | תואם באופן כללי: עמיד לאיבוד מים של עד 30% ממשקל הגוף. המקור אינו מציין מספר ימים, ולכן גם הכרטיס לא |
 | llama | קרובת משפחה, דרום אמריקה, ללא דבשת | [NHM][1], [Dromedary][3] | דרום אמריקה: NHM. ללא דבשת: תקציר חיפוש בלבד |
+| llama | האלפקה יורקת | [MSU Extension][4] | תואם: יורקות בעיקר זו על זו, לעיתים רחוקות על אנשים |
 
 הניקוד והניסוח טרם נבדקו בידי אדם.
 
@@ -25,6 +26,7 @@
 [1]: https://www.nhm.ac.uk/discover/how-do-camels-survive-in-deserts.html
 [2]: https://www.nps.gov/articles/000/the-camels.htm
 [3]: https://en.wikipedia.org/wiki/Dromedary
+[4]: https://www.canr.msu.edu/uploads/236/67842/llama_bookmarks_web_3up-6-21-16-AA.pdf
 
 ## מרשם מדיה
 | קובץ | תיאור | מקור | רישיון |
