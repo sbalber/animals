@@ -14,6 +14,9 @@ ENTER, TAB = '\ue007', '\ue004'
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
+    def copyfile(self, src, dst):
+        try: super().copyfile(src, dst)
+        except ConnectionError: pass  # the page was closed while a file was loading
 
 
 class Browser:
@@ -135,7 +138,7 @@ def flow(b):
     b.go('animal/camel/gallery')
     film = b.js("new Promise(ok=>{const f=document.querySelector('#film');f.muted=true;f.play().then(()=>setTimeout(()=>{const a=f.currentTime;f.currentTime=60;f.onseeked=()=>ok([a,f.duration,f.currentTime,f.videoWidth])},700),e=>ok(String(e)))})")
     check('film plays and seeks', isinstance(film, list) and film[0] > .2 and 110 < film[1] < 130 and film[2] >= 59 and film[3] == 1280, str(film))
-    b.js("(document.querySelector('#film').src='missing.webm',1)"); time.sleep(.4); check('film failure: message', b.js("document.querySelector('#film').hidden&&!!document.querySelector('#film-note.notice')"))
+    b.js("(ANIMALS[0].video.sources.forEach(s=>s.src='missing.webm'),1)"); b.click('[data-tab=game]'); b.click('[data-tab=video]'); time.sleep(.6); check('film failure: message', b.js("document.querySelector('#film').hidden&&!!document.querySelector('#film-note.notice a')"))
     b.go('animal/camel/gallery'); b.click('[data-tab=facts]')
     b.js("(ANIMALS[0].facts.forEach(f=>f.audio=null),1)")
     for _ in range(4): b.click('[data-act=next]')

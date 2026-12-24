@@ -9,7 +9,13 @@ window.ANIMALS = [
     image: 'assets/camel.svg',
     imageAlt: 'איור של גמל במדבר',
     intro: 'זֶה הַגָּמָל. אֶפְשָׁר לִבְחֹר סִרְטוֹנִים, פָּאזֶל, אוֹ הֲיָדַעְתָּ.',
-    video: { title: 'הַמַּסָּע הַמֻּפְלָא שֶׁל הַגָּמָל', duration: 'שְׁתֵּי דַּקּוֹת', src: 'assets/video/camel-film.webm', poster: 'assets/video/camel-film.jpg' },
+    video: { title: 'הַמַּסָּע הַמֻּפְלָא שֶׁל הַגָּמָל', duration: 'שְׁתֵּי דַּקּוֹת', 
+      // The browser plays the first source it can. They differ in container, picture and sound encoding on purpose.
+      sources: [
+        { src: 'assets/video/camel-film-2.webm', type: 'video/webm; codecs="vp8, vorbis"' },
+        { src: 'assets/video/camel-film-2.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
+      ],
+      poster: 'assets/video/camel-film.jpg' },
     puzzle: { title: 'פָּאזֶל הַגָּמָל', image: 'assets/camel-puzzle.svg', width: 1200, height: 900, cols: 6, rows: 5 },
     facts: [
       { id: 'humps', image: 'assets/fact-humps.svg', imageAlt: 'גמל עם דבשת אחת וגמל עם שתי דבשות', audio: 'assets/audio/fact-humps.m4a',

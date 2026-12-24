@@ -18,8 +18,8 @@ const heading = (title, text) => `<div class="heading"><h1>${title}</h1>${speake
 
 const TABS = [['video', '🎬 סִרְטוֹנִים'], ['game', '🧩 מִשְׂחָקִים'], ['facts', '💡 הֲיָדַעְתָּ?']];
 const panels = {
-  video: a => `<h2>${esc(a.video.title)}</h2>` + (a.video.src
-    ? `<video id="film" class="film" controls playsinline preload="metadata" poster="${esc(a.video.poster)}" src="${esc(a.video.src)}" aria-label="${esc(a.video.title)}"></video><p id="film-note">${esc(a.video.duration)}</p>`
+  video: a => `<h2>${esc(a.video.title)}</h2>` + (a.video.sources
+    ? `<video id="film" class="film" controls playsinline preload="metadata" poster="${esc(a.video.poster)}" aria-label="${esc(a.video.title)}">${a.video.sources.map(s => `<source src="${esc(s.src)}" type="${esc(s.type)}">`).join('')}</video><p id="film-note">${esc(a.video.duration)}</p>`
     : '<p class="notice">הַסִּרְטוֹן עֲדַיִן בַּהֲכָנָה.</p>'),
   game: a => `<div class="heading"><h2>${esc(a.puzzle.title)}</h2>${speaker('panel', 'גִּרְרוּ כָּל חֵלֶק לַמָּקוֹם שֶׁלּוֹ. אֶפְשָׁר גַּם לִלְחֹץ עַל חֵלֶק, וְאָז לִלְחֹץ עַל הַמָּקוֹם שֶׁלּוֹ בַּלּוּחַ.')}</div>
     <div class="controls"><button data-act="hint" aria-pressed="${hint}">🖼️ תְּמוּנַת עֵזֶר</button><button data-act="restart">🔄 מֵהַתְחָלָה</button><span id="puzzle-count" class="count"></span></div>
@@ -69,7 +69,13 @@ function render() {
   if (film) {
     film.muted = Store.muted;
     film.addEventListener('play', () => Voice.stop());
-    film.addEventListener('error', () => { const n = app.querySelector('#film-note'); n.className = 'notice'; n.textContent = 'אי אפשר לנגן את הסרטון במכשיר הזה. נסו דפדפן אחר, למשל Chrome.'; film.hidden = true; });
+    // With <source> elements a failure is reported on the last one, not on the video itself.
+    const failed = () => {
+      const n = app.querySelector('#film-note'), link = animal.video.sources[0].src;
+      n.className = 'notice'; n.innerHTML = `הסרטון לא נטען. נסו לרענן את הדף, או <a class="film-link" href="${esc(link)}">לפתוח את הסרטון ישירות</a>.`; film.hidden = true;
+    };
+    film.addEventListener('error', failed);
+    film.lastElementChild.addEventListener('error', failed);
   }
 }
 
