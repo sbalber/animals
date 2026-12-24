@@ -32,6 +32,41 @@ window.ANIMALS = [
       { id: 'llama', image: 'assets/fact-llama.svg', imageAlt: 'למה לבנה ואלפקה חומה שיורקת, על רקע הרים', audio: 'assets/audio/fact-llama.m4a',
         text: 'הַלָּמָה הִיא קְרוֹבַת מִשְׁפָּחָה שֶׁל הַגָּמָל! הִיא חַיָּה בִּדְרוֹם אָמֶרִיקָה, וְאֵין לָהּ דַּבֶּשֶׁת. וְהָאַלְפָּקָה יוֹרֶקֶת!' }
     ]
+  },
+  {
+    id: 'whale',
+    name: 'לִוְיָתָן',
+    title: 'הַלִּוְיָתָן',
+    habitat: 'sea',
+    image: 'assets/whale.svg',
+    imageAlt: 'איור של לוויתן כחול וגור בים',
+    call: { src: 'assets/audio/whale-call.m4a', label: 'השמעת קול הלוויתן', note: '🐋 הקלטה אמיתית של לוויתן גדול־סנפיר' },
+    video: { title: 'הַמַּסָּע הַמֻּפְלָא שֶׁל הַלִּוְיָתָן', duration: 'כִּשְׁתֵּי דַּקּוֹת', credit: 'הקריינות נוצרה במחשב. קול הלוויתן: NPS',
+      sources: [
+        { src: 'assets/video/whale-film.webm', type: 'video/webm; codecs="vp8, vorbis"' },
+        { src: 'assets/video/whale-film.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
+      ],
+      poster: 'assets/video/whale-film.jpg' },
+    // Join the dots instead of a jigsaw. Points run clockwise around the outline drawn in the picture.
+    dots: { title: 'מָה מִסְתַּתֵּר כָּאן?', image: 'assets/whale-dots.svg', width: 1200, height: 900,
+      say: 'חַבְּרוּ אֶת הַנְּקֻדּוֹת לְפִי הַסֵּדֶר: אַחַת, שְׁתַּיִם, שָׁלוֹשׁ, וְתִרְאוּ מָה מִסְתַּתֵּר!', audio: 'assets/audio/whale-dots.m4a',
+      done: 'כָּל הַכָּבוֹד! גִּלִּיתֶם לִוְיָתָן!', doneAudio: 'assets/audio/whale-done.m4a',
+      inside: [7, 16, 17],
+      points: [[1080, 434], [1033, 548], [933, 624], [830, 657], [778, 738], [664, 785], [692, 671], [565, 638], [451, 581], [352, 501], [277, 396], [130, 311], [248, 273], [343, 150], [357, 335], [437, 396], [536, 363], [659, 321], [792, 292], [924, 297], [1028, 349]] },
+    facts: [
+      { id: 'biggest', image: 'assets/fact-whale-biggest.svg', imageAlt: 'לוויתן כחול ענק, ולידו דינוזאור וסירה קטנים ממנו', audio: 'assets/audio/fact-whale-biggest.m4a',
+        text: 'הַלִּוְיָתָן הַכָּחֹל הוּא הַחַיָּה הַגְּדוֹלָה בְּיוֹתֵר שֶׁחָיְתָה אֵי פַּעַם. הוּא גָּדוֹל אֲפִלּוּ מֵהַדִּינוֹזָאוּרִים!' },
+      { id: 'mammal', image: 'assets/fact-whale-mammal.svg', imageAlt: 'אימא לוויתנית וגור צמוד אליה', audio: 'assets/audio/fact-whale-mammal.m4a',
+        text: 'הַלִּוְיָתָן הוּא לֹא דָּג, הוּא יוֹנֵק. הָאִמָּא מֵינִיקָה אֶת הַגּוּר שֶׁלָּהּ בְּחָלָב.' },
+      { id: 'breath', image: 'assets/fact-whale-breath.svg', imageAlt: 'לוויתן עולה מהמים ופולט סילון אדים מראשו', audio: 'assets/audio/fact-whale-breath.m4a',
+        text: 'בְּרֹאשׁ הַלִּוְיָתָן, לְמַעְלָה, יֵשׁ פֶּתַח נְשִׁימָה. כְּשֶׁהוּא עוֹלֶה מֵהַמַּיִם, הוּא נוֹשֵׁם דַּרְכּוֹ אֲוִיר.' },
+      { id: 'baleen', image: 'assets/fact-whale-baleen.svg', imageAlt: 'לוויתן פותח פה עם מזיפות מול להקת סרטנים קטנים', audio: 'assets/audio/fact-whale-baleen.m4a',
+        text: 'יֵשׁ לִוְיְתָנִים בְּלִי שִׁנַּיִם. יֵשׁ לָהֶם מְזִיפוֹת, שֶׁמְּסַנְּנוֹת מִן הַמַּיִם אֹכֶל קָטָן.' },
+      { id: 'dolphin', image: 'assets/fact-whale-dolphin.svg', imageAlt: 'שני דולפינים קופצים ולוויתן מאחוריהם', audio: 'assets/audio/fact-whale-dolphin.m4a',
+        text: 'הַדּוֹלְפִין הוּא קְרוֹב מִשְׁפָּחָה שֶׁל הַלִּוְיָתָן. גַּם הוּא יוֹנֵק, וְגַם הוּא נוֹשֵׁם אֲוִיר.' },
+      { id: 'pakicetus', image: 'assets/fact-whale-pakicetus.svg', imageAlt: 'פקיצטוס, חיה חומה עם ארבע רגליים וזנב, ליד נחל', audio: 'assets/audio/fact-whale-pakicetus.m4a',
+        text: 'פָּקִיצֶטוּס הָיָה בְּגֹדֶל שֶׁל עֵז, וְהָיוּ לוֹ אַרְבַּע רַגְלַיִם. הַמִּשְׁפָּחָה שֶׁלּוֹ נִכְנְסָה לַמַּיִם, וְאַחֲרֵי מִילְיוֹנֵי שָׁנִים הִתְפַּתְּחוּ מִמֶּנָּה לִוְיְתָנִים וְדוֹלְפִינִים.' }
+    ]
   }
 ];
 window.HABITATS = [

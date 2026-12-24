@@ -60,3 +60,26 @@ nav #mute{flex:0 0 52px;padding:0;width:52px;font-size:22px}
 .film{display:block;width:min(100%,calc((100vh - 190px)*16/9));min-width:min(100%,280px);aspect-ratio:16/9;margin:14px auto;border-radius:18px;background:#fff8ea}
 .film[hidden]{display:none}
 .film-link{text-decoration:underline;font-weight:bold}
+
+/* v0.5: join the dots */
+.dots{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.dots-board{direction:ltr;position:relative;aspect-ratio:var(--ratio);width:min(100%,max(300px,calc((100vh - 150px)*var(--ratio))));margin-inline:auto;background:#fffdf6;border-radius:12px;box-shadow:0 0 0 4px #c29a4b;overflow:hidden;touch-action:none;cursor:pointer}
+.dots-board svg,.dots-picture{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dots-picture{opacity:0;visibility:hidden}
+.dots-line{fill:none;stroke:#2f6f9f;stroke-width:9;stroke-linejoin:round;stroke-linecap:round}
+.dot{position:absolute;width:18px;height:18px;min-height:0;padding:0;margin:-9px 0 0 -9px;border:3px solid #253b30;border-radius:50%;background:white}
+.dot.joined{background:#2f6f9f;border-color:#2f6f9f}
+.dot.next{background:#ffc93f;border-color:#c25b00}
+.dot-label{position:absolute;transform:translate(-50%,-50%);font-size:clamp(15px,2.2vw,22px);font-weight:bold;line-height:1;pointer-events:none}
+.dot-label.joined{color:#8a978f}
+.dot-label.next{color:#a04c00}
+.dot-label.miss{animation:nudge .35s}
+.help .dot.next{animation:beacon .9s ease-out 3}
+.dots-board.done{cursor:default}
+.dots-board.done .dots-picture{opacity:1;visibility:visible;animation:reveal 1.6s ease-in}
+.dots-board.done :is(.dot,.dot-label,.dots-line){opacity:0;transition:opacity 1.2s .6s}
+@keyframes reveal{0%{opacity:0}}
+@keyframes nudge{25%{margin-left:-6px}75%{margin-left:6px}}
+@keyframes beacon{0%{box-shadow:0 0 0 0 rgba(255,160,0,.9)}100%{box-shadow:0 0 0 34px rgba(255,160,0,0)}}
+@media(max-width:550px){.panel:has(.dots){padding:14px 10px}}
+.dots{margin-top:16px}

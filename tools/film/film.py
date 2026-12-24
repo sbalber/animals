@@ -245,26 +245,28 @@ def s_bye(t):
     im = over(view('desert', .5, 1), ''.join(shadow(x, G, w) + g(b, x, G - h(i), s, f) for i, (x, w, b, s, f) in enumerate(((230, 150, camel(t, 2, tone=GREY), .5, 1), (560, 200, camel(t + .7), .68, 1), (860, 90, camel(t + 1.5), .32, -1), (1080, 120, llama(t), 1.1, -1)))) + ''.join(g(heart(), x, 250 - 40 * ((a * .5 + k * .3) % 1), .55, o=1 - ((a * .5 + k * .3) % 1)) for k, x in enumerate((330, 700, 960))))
     put(im, 'לְהִתְרָאוֹת!', 640, 110, 84, ez(a, .1, .7)); return im
 SHOTS = [(0, s_title), (AT['01'] - .3, s_hello), (cue('01', 7.8), s_question), (cue('01', 13.8), s_time), (AT['02'] - .4, s_small), (cue('02', 9.5), s_compare), (cue('02', 13.4), s_grow), (AT['03'] - .4, s_sea), (cue('03', 10.1), s_cross), (cue('03', 15.9), s_asia), (AT['04'] - .4, s_south), (cue('04', 8.9), s_llama), (cue('04', 11.6), s_family), (AT['05'] - .4, s_humps), (cue('05', 9.9), s_fat), (AT['06'] - .4, s_call), (AT['08'] - .4, s_friends), (cue('08', 4.9), s_recap), (cue('08', 10.6), s_bye)]
-def frame(t):
-    i = max(k for k, (s, _) in enumerate(SHOTS) if s <= t); s, fn = SHOTS[i]; im = fn(t)
-    if i and t - s < .5: im = Image.blend(SHOTS[i - 1][1](t), im, ez(t, s, s + .5))
-    k = min(ez(t, 0, .6), 1 - ez(t, END - 1.2, END - .1)); return im if k >= 1 else Image.blend(Image.new('RGB', (W, H), '#fff8ea'), im, k)
+def frame(t, shots=SHOTS, end=END):
+    i = max(k for k, (s, _) in enumerate(shots) if s <= t); s, fn = shots[i]; im = fn(t)
+    if i and t - s < .5: im = Image.blend(shots[i - 1][1](t), im, ez(t, s, s + .5))
+    k = min(ez(t, 0, .6), 1 - ez(t, end - 1.2, end - .1)); return im if k >= 1 else Image.blend(Image.new('RGB', (W, H), '#fff8ea'), im, k)
 def raw(n): return frame(n / FPS).tobytes()
-if __name__ == '__main__':
+def main(frame, raw, end, name):
+    """Shared by all films: a contact sheet of some moments, or the whole film into out/<name>-film.webm."""
     os.nice(10)
     if sys.argv[1] == 'sheet':
-        ts = [float(x) for x in sys.argv[2].split(',')]; world()
+        ts = [float(x) for x in sys.argv[2].split(',')]; os.path.exists('map/land50.json') and world()
         with Pool(12) as p: fr = p.map(frame, ts)
         c = 4; sh = Image.new('RGB', (c * 480, -(-len(ts) // c) * 270))
         for i, f in enumerate(fr): sh.paste(f.resize((476, 267)), (i % c * 480, i // c * 270))
-        sh.save('out/sheet.png')
+        sh.save(f'out/{name}-sheet.png')
     else:
-        world(); [scene(n) for n in SCENES]; N = int(float(sys.argv[2]) * FPS) if len(sys.argv) > 2 else int(END * FPS)
+        name == 'camel' and world(); [scene(n) for n in SCENES]; N = int(float(sys.argv[2]) * FPS) if len(sys.argv) > 2 else int(end * FPS)
         pool = Pool(24)  # started before the encoder, so workers do not hold its input open
-        enc = subprocess.Popen(['gst-launch-1.0', '-q', 'webmmux', 'name=m', '!', 'filesink', 'location=out/camel-film.webm', 'fdsrc', 'fd=0', '!', 'rawvideoparse', f'width={W}', f'height={H}', 'format=rgb', f'framerate={FPS}/1', '!', 'queue', '!', 'videoconvert', '!', 'vp9enc', 'deadline=1', 'cpu-used=5', 'threads=8', 'keyframe-max-dist=96', 'end-usage=cq', 'cq-level=30', 'target-bitrate=3000000', '!', 'queue', '!', 'm.', 'filesrc', 'location=out/sound.wav', '!', 'wavparse', '!', 'audioconvert', '!', 'audioresample', '!', 'opusenc', 'bitrate=96000', '!', 'queue', '!', 'm.'], stdin=subprocess.PIPE)
+        enc = subprocess.Popen(['gst-launch-1.0', '-q', 'webmmux', 'name=m', '!', 'filesink', f'location=out/{name}-film.webm', 'fdsrc', 'fd=0', '!', 'rawvideoparse', f'width={W}', f'height={H}', 'format=rgb', f'framerate={FPS}/1', '!', 'queue', '!', 'videoconvert', '!', 'vp9enc', 'deadline=1', 'cpu-used=5', 'threads=8', 'keyframe-max-dist=96', 'end-usage=cq', 'cq-level=30', 'target-bitrate=3000000', '!', 'queue', '!', 'm.', 'filesrc', 'location=out/' + ('sound.wav' if name == 'camel' else f'{name}-sound.wav'), '!', 'wavparse', '!', 'audioconvert', '!', 'audioresample', '!', 'opusenc', 'bitrate=96000', '!', 'queue', '!', 'm.'], stdin=subprocess.PIPE)
         try:
             for b in pool.imap(raw, range(N), chunksize=6): enc.stdin.write(b)
             enc.stdin.close(); code = enc.wait(60)
         except BrokenPipeError: code = 1
         finally: pool.terminate()
         sys.exit(code)
+if __name__ == '__main__': main(frame, raw, END, 'camel')

@@ -1,5 +1,5 @@
 # מקורות ומרשם מדיה
-24.12.2026 | משימות AN-010, AN-014, AN-021
+24.12.2026 | משימות AN-010, AN-014, AN-021, AN-027 עד AN-031
 
 ## עובדות: כרטיסי הידעת?
 | כרטיס | טענה | מקור | מצב |
@@ -11,6 +11,12 @@
 | water | יכול לחיות זמן רב בלי לשתות | [NHM][1] | תואם באופן כללי: עמיד לאיבוד מים של עד 30% ממשקל הגוף. המקור אינו מציין מספר ימים, ולכן גם הכרטיס לא |
 | llama | קרובת משפחה, דרום אמריקה, ללא דבשת | [NHM][1], [Dromedary][3] | דרום אמריקה: NHM. ללא דבשת: תקציר חיפוש בלבד |
 | llama | האלפקה יורקת | [MSU Extension][4] | תואם: יורקות בעיקר זו על זו, לעיתים רחוקות על אנשים |
+| biggest (לוויתן) | הגדול ביותר שחי אי פעם; ולכן גדול גם מהדינוזאורים | [NOAA][5] | תואם |
+| mammal | יונק, מניק בחלב | [Smithsonian][6] | תואם, סמית'סוניאן לפי תקציר חיפוש בלבד |
+| breath | נושם אוויר דרך פתח בראש | [Smithsonian][6] | תואם, סמית'סוניאן לפי תקציר חיפוש בלבד. ללוויתני מזיפות שני פתחים; הכרטיס מפשט |
+| baleen | מזיפות במקום שיניים, מסננות אוכל | [Smithsonian][6], [NHM][7] | תואם, סמית'סוניאן לפי תקציר חיפוש בלבד. ניקוד "מְזִיפוֹת" לפי ויקיפדיה העברית |
+| dolphin | קרוב משפחה, יונק | [NHM][7]: דולפינים הם לוויתני שיניים | תואם. מבחינה מדעית הדולפין הוא לוויתן שיניים |
+| pakicetus | בגודל עז, ארבע רגליים, המשפחה עברה למים | [NHM][7] | תואם |
 
 הניקוד והניסוח טרם נבדקו בידי אדם.
 
@@ -26,6 +32,9 @@
 [1]: https://www.nhm.ac.uk/discover/how-do-camels-survive-in-deserts.html
 [2]: https://www.nps.gov/articles/000/the-camels.htm
 [3]: https://en.wikipedia.org/wiki/Dromedary
+[5]: https://www.fisheries.noaa.gov/species/blue-whale
+[6]: https://ocean.si.edu/node/110516
+[7]: https://www.nhm.ac.uk/discover/when-whales-walked-on-four-legs.html
 [4]: https://www.canr.msu.edu/uploads/236/67842/llama_bookmarks_web_3up-6-21-16-AA.pdf
 
 ## מרשם מדיה
@@ -38,9 +47,13 @@
 | assets/video/camel-film.* | סרט מונפש ותמונת פתיחה | אנימציה, מוזיקה וקול גמל סינתטי שנוצרו בקוד עבור הפרויקט (Claude), מתוך tools/film | של הפרויקט |
 | assets/audio/camel-call.m4a | קול גמל סינתטי, מוצג תמיד עם "קול להמחשה" | נוצר בקוד עבור הפרויקט (Claude) | של הפרויקט |
 | assets/audio/fact-*.m4a והקריינות בסרט | הקלטות קול | המשתמש סיפק | לשימוש בפרויקט; לוודא הסכמה לפרסום הקול |
+| assets/whale*.svg, assets/fact-whale-*.svg | איורי הלוויתן, ציור הנקודות וכרטיסים | נוצרו בקוד עבור הפרויקט (Claude), מתוך tools/film/whale.py | של הפרויקט |
+| assets/video/whale-film.* | סרט מונפש ותמונת פתיחה | כנ"ל; בסרט משולבת הקלטת NPS | של הפרויקט |
+| assets/audio/fact-whale-*, whale-dots, whale-done והקריינות בסרט הלוויתן | דיבור שנוצר במחשב בקולו של המשתמש, לבקשתו | BlueTTS v2 (MIT) לדיבור עברי, kNN-VC (MIT) להתאמת הקול; ראו tools/voice | של הפרויקט. דגימת הקול והמודלים נשמרים מקומית בלבד |
+| assets/audio/whale-call.m4a | קריאות אמיתיות של לוויתן גדול־סנפיר, Glacier Bay, אלסקה. סונן רעש נמוך | [NPS Sound Gallery](https://www.nps.gov/subjects/sound/sounds-humpback-whale.htm), קרדיט: NPS | נחלת הכלל, לפי [דף האוסף](https://www.nps.gov/subjects/sound/gallery.htm): "The files are in the public domain" |
 | קווי החוף במפות הסרט | נתוני מפה 1:50m | [Natural Earth](https://www.naturalearthdata.com) | נחלת הכלל |
 
-אין בפרויקט צילומים, מוזיקה או גופנים חיצוניים. הכיתוב בסרט צויר בגופן DejaVu Sans. סמלי האמוג'י מוצגים מגופן המכשיר.
+אין בפרויקט צילומים, מוזיקה או גופנים חיצוניים. ההקלטה החיצונית היחידה היא קול הלוויתן. הכיתוב בסרט צויר בגופן DejaVu Sans. סמלי האמוג'י מוצגים מגופן המכשיר.
 
 מועמד לקול גמל אמיתי: "Camel Groan" ב-OpenGameArt (https://opengameart.org/node/132689). לפי תוצאת חיפוש הרישיון הוא CC0, אבל האתר חוסם גישה אוטומטית. יש לפתוח את הדף ידנית, לאמת את הרישיון ולהוריד.
 

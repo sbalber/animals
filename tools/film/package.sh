@@ -1,9 +1,12 @@
 #!/bin/sh
-# Run from video-work/ after "film.py render". Makes the two published versions; they differ on purpose, so one can work where the other fails.
+# usage: package.sh camel|whale [poster second]. Run from video-work/ after rendering. Makes the two published versions; they differ on purpose, so one can work where the other fails.
 set -e
-OUT=../assets/video
-gst-launch-1.0 -q webmmux name=m ! filesink location=$OUT/camel-film-2.webm \
-  filesrc location=out/camel-film.webm ! matroskademux ! vp9dec threads=4 ! queue ! \
+case $1 in camel) NAME=camel-film-2; SOUND=sound.wav;; whale) NAME=whale-film; SOUND=whale-sound.wav;; *) echo "which film?"; exit 1;; esac
+IN=out/$1-film.webm; OUT=../assets/video/$NAME
+gst-launch-1.0 -q webmmux name=m ! filesink location=$OUT.webm \
+  filesrc location=$IN ! matroskademux ! vp9dec threads=4 ! queue ! \
   vp8enc deadline=1 cpu-used=6 threads=8 token-partitions=3 end-usage=cq cq-level=14 target-bitrate=2200000 keyframe-max-dist=96 ! queue ! m. \
-  filesrc location=out/sound.wav ! wavparse ! audioconvert ! audioresample ! audio/x-raw,channels=2 ! vorbisenc quality=0.4 ! queue ! m.
-ffmpeg -v error -y -i out/camel-film.webm -i out/sound.wav -map 0:v -map 1:a -c:v copy -tag:v vp09 -c:a aac -b:a 128k -movflags +faststart -map_metadata -1 $OUT/camel-film-2.mp4
+  filesrc location=out/$SOUND ! wavparse ! audioconvert ! audioresample ! audio/x-raw,channels=2 ! vorbisenc quality=0.4 ! queue ! m. &
+ffmpeg -v error -y -i $IN -i out/$SOUND -map 0:v -map 1:a -c:v copy -tag:v vp09 -c:a aac -b:a 128k -movflags +faststart -map_metadata -1 $OUT.mp4
+[ -z "$2" ] || ffmpeg -v error -y -ss $2 -i $IN -frames:v 1 -q:v 4 ../assets/video/$1-film.jpg
+wait
