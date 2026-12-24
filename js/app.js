@@ -23,7 +23,9 @@ const panels = {
     ? `<video id="film" class="film" controls playsinline preload="metadata" poster="${esc(a.video.poster)}" aria-label="${esc(a.video.title)}">${a.video.sources.map(s => `<source src="${esc(s.src)}" type="${esc(s.type)}">`).join('')}</video><p id="film-note">${esc(a.video.duration)}${a.video.credit ? ' · ' + esc(a.video.credit) : ''}</p>`
     : '<p class="notice">הַסִּרְטוֹן עֲדַיִן בַּהֲכָנָה.</p>'),
   // The note sits under the dots: above them, its growth at the end pushed the album link under the finger.
-  game: a => a.dots ? `<div class="heading"><h2>${esc(a.dots.title)}</h2>${speaker('panel', a.dots.say, a.dots.audio)}</div>
+  game: a => a.dive ? `<div class="heading"><h2>${esc(a.dive.title)}</h2>${speaker('panel', a.dive.say, a.dive.audio)}</div>
+    <div class="controls"><button data-act="restart">🔄 מֵהַתְחָלָה</button><span id="puzzle-count" class="count"></span></div>
+    <div id="dive" class="dive"></div><p id="puzzle-note" class="puzzle-note" aria-live="polite"></p>` : a.dots ? `<div class="heading"><h2>${esc(a.dots.title)}</h2>${speaker('panel', a.dots.say, a.dots.audio)}</div>
     <div class="controls"><button data-act="help">💡 עֶזְרָה</button><button data-act="restart">🔄 מֵהַתְחָלָה</button><span id="puzzle-count" class="count"></span></div>
     <div id="dots" class="dots"></div><p id="puzzle-note" class="puzzle-note" aria-live="polite"></p>` : `<div class="heading"><h2>${esc(a.puzzle.title)}</h2>${callSpeaker('panel', a)}</div>
     <div class="controls"><button data-act="hint" aria-pressed="${hint}">🖼️ תְּמוּנַת עֵזֶר</button><button data-act="restart">🔄 מֵהַתְחָלָה</button><span id="puzzle-count" class="count"></span></div>
@@ -39,7 +41,7 @@ const panels = {
 function albumScreen() {
   const slots = animals.map(a => Store.hasSticker(a.id)
     ? `<div class="sticker"><div class="sticker-slot earned">${photo(a)}</div><h2>${esc(a.name)}</h2></div>`
-    : `<a class="sticker" href="#animal/${a.id}/gallery"><div class="sticker-slot" aria-hidden="true">🐾</div><h2>${esc(a.name)}</h2><p>${a.dots ? 'חַבְּרוּ אֶת הַנְּקֻדּוֹת' : 'הַרְכִּיבוּ אֶת הַפָּאזֶל'} וְקַבְּלוּ מַדְבֵּקָה!</p></a>`).join('');
+    : `<a class="sticker" href="#animal/${a.id}/gallery"><div class="sticker-slot" aria-hidden="true">🐾</div><h2>${esc(a.name)}</h2><p>${a.dive ? 'עִזְרוּ לַפִּינְגְּוִין לִתְפֹּס דָּגִים' : a.dots ? 'חַבְּרוּ אֶת הַנְּקֻדּוֹת' : 'הַרְכִּיבוּ אֶת הַפָּאזֶל'} וְקַבְּלוּ מַדְבֵּקָה!</p></a>`).join('');
   const any = animals.some(a => Store.hasSticker(a.id));
   return heading('הָאַלְבּוֹם שֶׁלִּי', any ? 'כָּל הַכָּבוֹד! יֵשׁ לָכֶם מַדְבֵּקוֹת בָּאַלְבּוֹם.' : 'כָּאן יוֹפִיעוּ הַמַּדְבֵּקוֹת. שַׂחֲקוּ בַּמִּשְׂחָק שֶׁל כָּל חַיָּה כְּדֵי לְקַבֵּל אוֹתָן.')
     + `<section class="panel album-panel">${slots}${Store.persistent ? '' : '<p class="notice">אי אפשר לשמור מדבקות בדפדפן הזה. הן יופיעו רק עד סגירת הדף.</p>'}</section>`;
@@ -68,7 +70,7 @@ function render() {
   document.title = (app.querySelector('h1')?.textContent || '') + ' | מסע בעולם החיות';
   back.hidden = page === 'home';
   back.onclick = () => { location.hash = parent; };
-  if (animal && tab === 'game') (animal.dots ? startDots : startPuzzle)(animal);
+  if (animal && tab === 'game') (animal.dive ? startDive : animal.dots ? startDots : startPuzzle)(animal);
   const film = app.querySelector('#film');
   if (film) {
     film.muted = Store.muted;
@@ -83,7 +85,7 @@ function render() {
   }
 }
 
-// Shared ending of both games: the sticker, a way to the album, and a spoken well done.
+// Shared ending of all games: the sticker, a way to the album, and a spoken well done.
 function celebrate(animal, note, text, audio) {
   const first = Store.addSticker(animal.id);
   note.innerHTML = `<span class="celebrate"><span aria-hidden="true">🎉</span> ${text}</span><a class="action" href="#album">📒 ${first ? 'קִבַּלְתֶּם מַדְבֵּקָה!' : 'לָאַלְבּוֹם שֶׁלִּי'}</a>`;
@@ -99,6 +101,20 @@ function startDots(animal) {
       note.textContent = ok === null ? 'לַחֲצוּ עַל 1, וְאָז עַל 2, וְכָךְ הָלְאָה.' : ok ? '⭐ יֹפִי!' : `כִּמְעַט! חַפְּשׂוּ אֶת הַמִּסְפָּר ${joined + 1}.`;
     },
     onDone() { celebrate(animal, note, animal.dots.done, animal.dots.doneAudio); }
+  });
+}
+
+function startDive(animal) {
+  const count = app.querySelector('#puzzle-count'), note = app.querySelector('#puzzle-note'), d = animal.dive;
+  const show = k => { count.textContent = `🐟 ${k} מִתּוֹךְ ${d.count}`; };
+  show(0);
+  // The longest message comes first and keeps its room: a note that grows or shrinks makes the page jump and moves the sea under the finger.
+  note.textContent = d.say;
+  note.style.minHeight = note.offsetHeight + 'px';
+  Dive.mount(app.querySelector('#dive'), d, {
+    onStart() { Voice.say(d.say, d.audio); },
+    onCatch(k) { show(k); note.textContent = d.words[k - 1]; Voice.say(d.words[k - 1], d.wordsAudio.replace('#', k)); },
+    onDone() { celebrate(animal, note, d.done, d.doneAudio); }
   });
 }
 

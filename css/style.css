@@ -61,6 +61,34 @@ nav #mute{flex:0 0 52px;padding:0;width:52px;font-size:22px}
 .film[hidden]{display:none}
 .film-link{text-decoration:underline;font-weight:bold}
 
+/* v0.6: the diving game */
+.panel:has(.dive){overflow-anchor:none}
+.dive{margin-top:16px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.dive-board{direction:ltr;position:relative;aspect-ratio:var(--ratio);width:min(100%,max(300px,calc((100vh - 150px)*var(--ratio))));margin-inline:auto;background:#3f94bd;border-radius:12px;box-shadow:0 0 0 4px #c29a4b;overflow:hidden;touch-action:none;cursor:pointer}
+.dive-board img{display:block;width:100%;pointer-events:none}
+.dive-back{position:absolute;inset:0;height:100%}
+.dive-board .dive-fish,.dive-board .dive-chick{position:absolute;padding:0;border:0;background:none;opacity:1;min-height:0}
+.dive-board button:disabled{pointer-events:none}
+.dive-fish{width:max(48px,10%);height:48px;transform:translate(-50%,-50%)}
+.dive-fish img{animation:bob 2.6s ease-in-out var(--wait) infinite alternate}
+.dive-fish.caught{animation:gulp .35s forwards;pointer-events:none}
+.dive-chick{left:80%;top:1%;width:12%;border-radius:50%}
+.go-home .dive-chick{animation:beacon-soft 1s ease-out infinite}
+.dive-penguin{position:absolute;width:21%;transform:translate(-50%,-50%);pointer-events:none;will-change:left,top}
+.dive-adult{position:absolute;left:67%;top:1.5%;width:12%;pointer-events:none;animation:cheer .5s ease-in-out .25s infinite alternate}
+.dive-number{position:absolute;transform:translate(-50%,-50%);font-size:clamp(34px,7vw,64px);font-weight:bold;line-height:1;color:#fff;-webkit-text-stroke:2px #1d4f7a;pointer-events:none;animation:rise 1.3s ease-out forwards}
+.dive-bubble{position:absolute;width:1.6%;aspect-ratio:1;border-radius:50%;border:2px solid #fff;opacity:.7;pointer-events:none;animation:rise .9s ease-out forwards}
+.dive-start{position:absolute;inset:0;margin:auto;width:max-content;height:72px;padding:0 30px;font-size:26px;font-weight:bold;gap:12px;background:#ffdf9b;border:0;box-shadow:0 0 0 3px #c29a4b;border-radius:36px;direction:rtl}
+.dive-board.done{cursor:default}
+.dive-board.done .dive-chick{animation:cheer .5s ease-in-out infinite alternate}
+@keyframes bob{0%{transform:scaleX(var(--turn)) translateY(-3px)}100%{transform:scaleX(var(--turn)) translateY(4px)}}
+@keyframes gulp{to{opacity:0;transform:translate(-50%,-50%) scale(.2)}}
+@keyframes rise{30%{opacity:1}100%{opacity:0;margin-top:-9%}}
+@keyframes beacon-soft{0%{box-shadow:0 0 0 0 rgba(255,190,40,.95)}100%{box-shadow:0 0 0 26px rgba(255,190,40,0)}}
+@keyframes cheer{to{transform:translateY(-6px)}}
+@media(max-width:550px){.panel:has(.dive){padding:14px 10px}}
+@media(prefers-reduced-motion:reduce){.dive-fish.caught,.dive-bubble,.dive-number{opacity:0}}
+
 /* v0.5: join the dots */
 .dots{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .dots-board{direction:ltr;position:relative;aspect-ratio:var(--ratio);width:min(100%,max(300px,calc((100vh - 150px)*var(--ratio))));margin-inline:auto;background:#fffdf6;border-radius:12px;box-shadow:0 0 0 4px #c29a4b;overflow:hidden;touch-action:none;cursor:pointer}

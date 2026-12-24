@@ -67,6 +67,41 @@ window.ANIMALS = [
       { id: 'pakicetus', image: 'assets/fact-whale-pakicetus.svg', imageAlt: 'פקיצטוס, חיה חומה עם ארבע רגליים וזנב, ליד נחל', audio: 'assets/audio/fact-whale-pakicetus.m4a',
         text: 'פָּקִיצֶטוּס הָיָה בְּגֹדֶל שֶׁל עֵז, וְהָיוּ לוֹ אַרְבַּע רַגְלַיִם. הַמִּשְׁפָּחָה שֶׁלּוֹ נִכְנְסָה לַמַּיִם, וְאַחֲרֵי מִילְיוֹנֵי שָׁנִים הִתְפַּתְּחוּ מִמֶּנָּה לִוְיְתָנִים וְדוֹלְפִינִים.' }
     ]
+  },
+  {
+    id: 'penguin',
+    name: 'פִּינְגְּוִין',
+    title: 'הַפִּינְגְּוִין',
+    habitat: 'polar',
+    image: 'assets/penguin.svg',
+    imageAlt: 'איור של פינגווין קיסרי וגוזל על הקרח',
+    call: { src: 'assets/audio/penguin-call.m4a', label: 'השמעת קול הפינגווין', note: '🐧 הקלטה אמיתית של פינגווינים בגן חיות' },
+    video: { title: 'הַמַּסָּע הַמֻּפְלָא שֶׁל הַפִּינְגְּוִין', duration: 'כִּשְׁתֵּי דַּקּוֹת', credit: 'הקריינות נוצרה במחשב. קול הפינגווינים: Bidone, Freesound',
+      sources: [
+        { src: 'assets/video/penguin-film.webm', type: 'video/webm; codecs="vp8, vorbis"' },
+        { src: 'assets/video/penguin-film.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
+      ],
+      poster: 'assets/video/penguin-film.jpg' },
+    // The diving game: catch every fish, then swim home to the chick. `#` in wordsAudio is the number caught.
+    dive: { title: 'פִּינְגְּוִין צוֹלֵל', image: 'assets/penguin-dive.svg', width: 1200, height: 900, count: 10,
+      penguin: 'assets/penguin-swim.svg', fish: 'assets/penguin-fish.svg', chick: 'assets/penguin-chick.svg', adult: 'assets/penguin-stand.svg',
+      say: 'עִזְרוּ לַפִּינְגְּוִין לִתְפֹּס עֲשָׂרָה דָּגִים. הָזִיזוּ אוֹתוֹ בָּאֶצְבַּע מִתַּחַת לַמַּיִם. הַגּוֹזָל מְחַכֶּה עַל הַקֶּרַח!', audio: 'assets/audio/penguin-dive.m4a',
+      words: ['דָּג אֶחָד!', 'שְׁנֵי דָּגִים!', 'שְׁלוֹשָׁה דָּגִים!', 'אַרְבָּעָה דָּגִים!', 'חֲמִשָּׁה דָּגִים!', 'שִׁשָּׁה דָּגִים!', 'שִׁבְעָה דָּגִים!', 'שְׁמוֹנָה דָּגִים!', 'תִּשְׁעָה דָּגִים!', 'עֲשָׂרָה דָּגִים! עַכְשָׁו חִזְרוּ אֶל הַגּוֹזָל.'], wordsAudio: 'assets/audio/penguin-count-#.m4a',
+      done: 'כָּל הַכָּבוֹד! הַגּוֹזָל שָׂבֵעַ וְשָׂמֵחַ!', doneAudio: 'assets/audio/penguin-done.m4a' },
+    facts: [
+      { id: 'bird', image: 'assets/fact-penguin-bird.svg', imageAlt: 'פינגווין שוחה מתחת לקרח ליד שני דגים', audio: 'assets/audio/fact-penguin-bird.m4a',
+        text: 'הַפִּינְגְּוִין הוּא צִפּוֹר שֶׁלֹּא עָפָה בָּאֲוִיר. בַּמַּיִם הוּא שׂוֹחֶה בְּעֶזְרַת הַכְּנָפַיִם.' },
+      { id: 'albatross', image: 'assets/fact-penguin-albatross.svg', imageAlt: 'אלבטרוס דואה מעל המים ופינגווין שוחה מתחתיו', audio: 'assets/audio/fact-penguin-albatross.m4a',
+        text: 'הָאַלְבַּטְרוֹס הוּא בֶּן דּוֹד רָחוֹק שֶׁל הַפִּינְגְּוִין. הַכְּנָפַיִם שֶׁלּוֹ אֲרֻכּוֹת, וְהוּא דּוֹאֶה מֵעַל הַגַּלִּים.' },
+      { id: 'ichthyornis', image: 'assets/fact-penguin-ichthyornis.svg', imageAlt: 'עוף ים קדמון עם שיניים קטנות במקור, ומאחוריו הר געש ודינוזאורים', audio: 'assets/audio/fact-penguin-ichthyornis.m4a',
+        text: 'אִיכְתִּיאוֹרְנִיס הָיָה עוֹף יָם קַדְמוֹן, בִּימֵי הַדִּינוֹזָאוּרִים. הוּא הָיָה דּוֹמֶה לְשַׁחַף, וְהָיוּ לוֹ שִׁנַּיִם!' },
+      { id: 'egg', image: 'assets/fact-penguin-egg.svg', imageAlt: 'אבא פינגווין קיסרי עם ביצה על כפות הרגליים', audio: 'assets/audio/fact-penguin-egg.m4a',
+        text: 'אַבָּא פִּינְגְּוִין קֵיסָרִי שׁוֹמֵר עַל הַבֵּיצָה עַל כַּפּוֹת הָרַגְלַיִם שֶׁלּוֹ, כְּדֵי שֶׁלֹּא תִּתְקָרֵר.' },
+      { id: 'huddle', image: 'assets/fact-penguin-huddle.svg', imageAlt: 'קבוצה גדולה של פינגווינים צמודים זה לזה בשלג', audio: 'assets/audio/fact-penguin-huddle.m4a',
+        text: 'כְּשֶׁקַּר מְאוֹד, הַפִּינְגְּוִינִים הַקֵּיסָרִיִּים מִצְטוֹפְפִים יַחַד. כָּךְ הֵם מִתְחַמְּמִים.' },
+      { id: 'giant', image: 'assets/fact-penguin-giant.svg', imageAlt: 'פינגווין ענק מן העבר, ולידו פינגווין קיסרי קטן ממנו', audio: 'assets/audio/fact-penguin-giant.m4a',
+        text: 'לִפְנֵי מִילְיוֹנֵי שָׁנִים הָיוּ פִּינְגְּוִינִים עֲנָקִיִּים, גְּדוֹלִים יוֹתֵר מִן הַפִּינְגְּוִין הַקֵּיסָרִי!' }
+    ]
   }
 ];
 window.HABITATS = [

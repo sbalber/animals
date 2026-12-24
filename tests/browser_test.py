@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Real-browser checks in headless Firefox. Needs firefox and the Python package websocket-client.
 
-usage: browser_test.py layout|flow|whale [--shots DIR]
+usage: browser_test.py layout|flow|whale|penguin|dive [--shots DIR]
 """
 import base64, functools, http.server, json, os, shutil, socket, subprocess, sys, tempfile, threading, time
 import websocket
@@ -96,15 +96,21 @@ def check(name, ok, info=''):
     if not ok: fails.append(name)
 
 
+# Slots, dots and the chick are drawn smaller than 48px, but the board itself catches presses around them.
 LAYOUT = '''(()=>{const d=document.documentElement,o={overflow:d.scrollWidth-d.clientWidth,small:[],cut:[],images:[]};
-document.querySelectorAll('a,button:not(.slot):not(.dot)').forEach(e=>{if(e.hidden)return;const r=e.getBoundingClientRect(),t=(e.textContent.trim()||e.getAttribute('aria-label')).slice(0,30);
+document.querySelectorAll('a,button:not(.slot):not(.dot):not(.dive-chick)').forEach(e=>{if(e.hidden)return;const r=e.getBoundingClientRect(),t=(e.textContent.trim()||e.getAttribute('aria-label')).slice(0,30);
  if(r.width<47.5||r.height<47.5)o.small.push(t+' '+Math.round(r.width)+'x'+Math.round(r.height));
  if(!e.closest('.tray')&&(r.left<-1||r.right>d.clientWidth+1||e.scrollWidth>e.clientWidth+2))o.cut.push(t)});
 return Promise.all([...document.images].map(i=>i.decode().catch(()=>o.images.push(i.src)))).then(()=>JSON.stringify(o))})()'''
 
 
+# A stand-in player: it records what would be heard, because this Firefox may lack the AAC codec.
+FAKE = "(Voice.stop(),window.played=[],window.Audio=function(){window.lastAudio=this;Object.defineProperty(this,'src',{set:s=>played.push(s)});this.play=()=>Promise.resolve();this.pause=()=>played.push('stop')},1)"
+FILM = "new Promise(ok=>{setTimeout(()=>ok('no answer in 10 seconds'),10000);const f=document.querySelector('#film');f.muted=true;f.play().then(()=>setTimeout(()=>{const a=f.currentTime;f.currentTime=60;f.onseeked=()=>ok([a,f.duration,f.currentTime,f.videoWidth])},700),e=>ok(String(e)))})"
+
+
 def layout(b):
-    routes = ['home', 'gallery', 'habitats', 'habitat/desert', 'album', 'animal/camel/gallery', 'animal/camel/gallery+game', 'animal/camel/gallery+facts', 'habitat/sea', 'animal/whale/habitat', 'animal/whale/habitat+game', 'animal/whale/habitat+facts']
+    routes = ['home', 'gallery', 'habitats', 'habitat/desert', 'album', 'animal/camel/gallery', 'animal/camel/gallery+game', 'animal/camel/gallery+facts', 'habitat/sea', 'animal/whale/habitat', 'animal/whale/habitat+game', 'animal/whale/habitat+facts', 'habitat/polar', 'animal/penguin/habitat', 'animal/penguin/habitat+game', 'animal/penguin/habitat+facts']
     for w, h in [(320, 640), (390, 844), (768, 1024), (1024, 768), (1366, 768)]:
         b.size(w, h)
         for r in routes:
@@ -129,17 +135,16 @@ def whale(b):
     def openit():
         b.go('animal/whale/habitat'); b.click('[data-tab=game]'); b.js("(document.querySelector('.dots-board').scrollIntoView({block:'center'}),1)")
     hidden = "getComputedStyle(document.querySelector('.dots-picture')).visibility==='hidden'"
-    fake = "(window.played=[],window.Audio=function(s){played.push(s);window.lastAudio=this;this.play=()=>Promise.resolve();this.pause=()=>played.push('stop')},1)"
 
     b.size(1024, 768); b.go('home'); b.click('.tile-habitats'); b.click('main a.tile[href="#habitat/sea"]'); b.click('main a.tile'); check('sea to whale', where() == '#animal/whale/habitat', where())
     b.click('#back'); check('back to sea', where() == '#habitat/sea', where())
-    b.go('gallery'); check('two animals in the gallery', b.js("document.querySelectorAll('main a.tile').length===2"))
+    b.go('gallery'); check('every animal is in the gallery', b.js("document.querySelectorAll('main a.tile').length===ANIMALS.length"))
     b.go('animal/whale/gallery')
-    film = b.js("new Promise(ok=>{setTimeout(()=>ok('no answer in 10 seconds'),10000);const f=document.querySelector('#film');f.muted=true;f.play().then(()=>setTimeout(()=>{const a=f.currentTime;f.currentTime=60;f.onseeked=()=>ok([a,f.duration,f.currentTime,f.videoWidth])},700),e=>ok(String(e)))})")
+    film = b.js(FILM)
     check('whale film plays and seeks', isinstance(film, list) and film[0] > .2 and 110 < film[1] < 170 and film[2] >= 59 and film[3] == 1280, str(film))
     b.click('[data-tab=facts]'); [b.click('[data-act=next]') for _ in range(5)]; check('six whale facts', b.js("document.querySelector('.count').textContent.startsWith('6 ')&&document.querySelector('[data-act=next]').disabled"))
 
-    openit(); b.js(fake); check('picture hidden, no puzzle', b.js(hidden) and not b.js("!!document.querySelector('.piece')")); b.shot('dots-start')
+    openit(); b.js(FAKE); check('picture hidden, no puzzle', b.js(hidden) and not b.js("!!document.querySelector('.piece')")); b.shot('dots-start')
     b.click('.panel [data-say=panel]'); check('game speaker explains', b.js('played[0]===ANIMALS[1].dots.audio'), str(b.js('played')))
     b.click('.hero [data-say=screen]'); check('name speaker plays the whale', b.js('played.includes(ANIMALS[1].call.src)')); b.js('(Voice.stop(),1)')
     b.js("(document.querySelector('.dots-board').scrollIntoView({block:'center'}),1)")
@@ -151,8 +156,8 @@ def whale(b):
     check('all but one: still hidden', joined() == n - 1 and b.js(hidden), str(joined())); b.shot('dots-almost')
     tap(n - 1); time.sleep(2); check('finished: picture appears', b.js("!!document.querySelector('.dots-board.done')&&getComputedStyle(document.querySelector('.dots-picture')).opacity==='1'")); b.shot('dots-done')
     check('spoken well done', b.js('played.includes(ANIMALS[1].dots.doneAudio)'))
-    b.click('.puzzle-note .action'); check('whale sticker, camel still missing', where() == '#album' and b.js("document.querySelectorAll('.earned').length===1&&document.querySelectorAll('a.sticker').length===1")); b.shot('album-whale')
-    b.click('a.sticker'); check('album leads to the camel', where() == '#animal/camel/gallery', where())
+    b.click('.puzzle-note .action'); check('only the whale sticker is earned', where() == '#album' and b.js("document.querySelectorAll('.earned').length===1&&document.querySelectorAll('a.sticker').length===ANIMALS.length-1")); b.shot('album-whale')
+    b.click('a.sticker[href*=camel]'); check('album leads to the camel', where() == '#animal/camel/gallery', where())
 
     for w, h, kind in ((320, 640, 'touch'), (390, 844, 'touch'), (768, 1024, 'touch'), (1366, 768, 'mouse')):
         b.size(w, h); openit(); p = [spot(i) for i in range(n)]
@@ -163,6 +168,60 @@ def whale(b):
         check('presses finish at %d and stay on the page' % w, joined() == n and where() == '#animal/whale/habitat', where())
     b.click('[data-act=restart]'); check('restart hides the picture', joined() == 0 and b.js(hidden))
     b.js("(document.querySelectorAll('.dot').forEach(d=>d.click()),1)"); check('keyboard-style clicks finish', joined() == n)
+
+
+class Dive:
+    """Shared by the two parts that play the penguin's game."""
+    def __init__(self, b): self.b = b
+    def caught(self): return self.b.js("document.querySelectorAll('.dive-fish.caught').length")
+    def has(self, i): return self.b.js("document.querySelector('[data-fish=\"%d\"]').classList.contains('caught')" % i)
+    def done(self): return self.b.js("!!document.querySelector('.dive-board.done')")
+    def until(self, test, seconds=6):
+        end = time.time() + seconds
+        while time.time() < end:
+            if test(): return True
+            time.sleep(.05)
+        return False
+    def open(self):
+        self.b.go('animal/penguin/habitat'); self.b.click('[data-tab=game]'); self.b.js(FAKE); self.b.js("(document.querySelector('.dive-board').scrollIntoView({block:'center'}),1)")
+    def press(self, sel, kind='mouse'):
+        x, y = self.b.centre(sel, False); self.b.pointer(kind, [{'type': 'pointerMove', 'x': x, 'y': y}, {'type': 'pointerDown', 'button': 0}, {'type': 'pointerUp', 'button': 0}])
+
+
+def penguin(b):
+    where, d = (lambda: b.js('location.hash')), Dive(b)
+    b.size(1024, 768); b.go('home'); b.click('.tile-habitats'); b.click('main a.tile[href="#habitat/polar"]'); b.click('main a.tile'); check('polar regions to penguin', where() == '#animal/penguin/habitat', where())
+    b.click('#back'); check('back to the polar regions', where() == '#habitat/polar', where())
+    b.go('animal/penguin/gallery'); film = b.js(FILM); check('penguin film plays and seeks', isinstance(film, list) and film[0] > .2 and 110 < film[1] < 180 and film[2] >= 59 and film[3] == 1280, str(film))
+    b.click('[data-tab=facts]'); [b.click('[data-act=next]') for _ in range(5)]; check('six penguin facts', b.js("document.querySelector('.count').textContent.startsWith('6 ')&&document.querySelector('[data-act=next]').disabled"))
+
+    d.open(); b.click('.hero [data-say=screen]'); check('name speaker plays the penguins', b.js('played.includes(ANIMALS[2].call.src)')); b.js('(Voice.stop(),played.length=0,1)')
+    b.js("(document.querySelector('.dive-board').scrollIntoView({block:'center'}),1)"); b.shot('dive-start')
+    d.press('[data-fish="0"]', 'mouse'); time.sleep(.5); check('nothing moves before the start button', d.caught() == 0)
+    d.press('.dive-start', 'mouse'); check('start explains aloud', b.js("played.includes(ANIMALS[2].dive.audio)&&!document.querySelector('.dive-start')"), str(b.js('played')))
+    d.press('[data-fish="7"]', 'mouse'); check('the penguin swims to a pressed fish', d.until(lambda: d.has(7)))
+    check('counted aloud', b.js("played.includes('assets/audio/penguin-count-1.m4a')"), str(b.js('played'))); b.shot('dive-middle')
+    b.click('[data-act=restart]'); check('restart brings the fish and the start button back', d.caught() == 0 and b.js("!!document.querySelector('.dive-start')"))
+
+    d.open(); b.js("(document.querySelector('.dive-start').click(),1)")
+    for i in range(10): b.js("(document.querySelector('[data-fish=\"%d\"]').click(),1)" % i); d.until(lambda: d.has(i))
+    b.js("(document.querySelector('.dive-chick').click(),1)"); check('keyboard-style clicks finish', d.until(d.done))
+    b.js("(location.hash='gallery',1)"); time.sleep(.3); check('leaving the game is clean', where() == '#gallery')
+
+
+def dive(b):
+    TOP = "Math.round(document.querySelector('.dive-board').getBoundingClientRect().top)"
+    where, d = (lambda: b.js('location.hash')), Dive(b)
+    for w, h, kind in ((320, 640, 'touch'), (390, 844, 'touch'), (768, 1024, 'touch'), (1366, 768, 'mouse')):
+        b.size(w, h); d.open(); d.press('.dive-start', kind); top = b.js(TOP); order = sorted(range(10), key=lambda i: (i > 4, i if i < 5 else -i)); p = [b.centre('[data-fish="%d"]' % i, False) for i in order]
+        b.pointer(kind, [{'type': 'pointerMove', 'x': p[0][0], 'y': p[0][1]}, {'type': 'pointerDown', 'button': 0}] + [{'type': 'pointerMove', 'x': x, 'y': y, 'duration': 420} for x, y in p] + [{'type': 'pause', 'duration': 900}, {'type': 'pointerUp', 'button': 0}])
+        check('the sea stays still and one long drag catches every fish at %d' % w, d.caught() == 10 and top == b.js(TOP), '%s %s' % (d.caught(), top))
+        for i in range(10):
+            if not d.has(i): d.press('[data-fish="%d"]' % i, kind); d.until(lambda: d.has(i))
+        check('all ten, counted in order at %d' % w, d.caught() == 10 and b.js("played.filter(x=>x.includes('count')).join()===Array.from({length:10},(_,i)=>`assets/audio/penguin-count-${i+1}.m4a`).join()"), str(b.js('played'))); check('not over before the chick at %d' % w, not d.done() and b.js("!!document.querySelector('.go-home')")); b.shot('dive-home-%d' % w)
+        d.press('.dive-chick', kind); check('home to the chick at %d' % w, d.until(d.done) and where() == '#animal/penguin/habitat', where()); time.sleep(.3); b.shot('dive-done-%d' % w)
+        check('spoken well done at %d' % w, b.js('played.includes(ANIMALS[2].dive.doneAudio)'))
+    b.click('.puzzle-note .action'); check('penguin sticker', where() == '#album' and b.js("document.querySelectorAll('.earned').length===1")); b.shot('album-penguin')
 
 
 def flow(b):
@@ -185,7 +244,7 @@ def flow(b):
 
     b.click('[data-say=panel]'); time.sleep(.6); check('recorded fact plays', b.js("!!document.querySelector('.playing')")); b.click('[data-say=panel]')
     b.go('animal/camel/gallery')
-    film = b.js("new Promise(ok=>{setTimeout(()=>ok('no answer in 10 seconds'),10000);const f=document.querySelector('#film');f.muted=true;f.play().then(()=>setTimeout(()=>{const a=f.currentTime;f.currentTime=60;f.onseeked=()=>ok([a,f.duration,f.currentTime,f.videoWidth])},700),e=>ok(String(e)))})")
+    film = b.js(FILM)
     check('film plays and seeks', isinstance(film, list) and film[0] > .2 and 110 < film[1] < 130 and film[2] >= 59 and film[3] == 1280, str(film))
     b.js("(ANIMALS[0].video.sources.forEach(s=>s.src='missing.webm'),1)"); b.click('[data-tab=game]'); b.click('[data-tab=video]'); time.sleep(.6); check('film failure: message', b.js("document.querySelector('#film').hidden&&!!document.querySelector('#film-note.notice a')"))
     b.go('animal/camel/gallery'); b.click('[data-tab=facts]')
@@ -200,9 +259,9 @@ def flow(b):
     b.click('#mute')
     b.js("(speechSynthesis.getVoices=()=>[{lang:'en-US'}],1)"); b.click('[data-say=panel]'); check('no Hebrew voice: message', b.js("document.querySelector('#status').textContent.includes('קול עברי')"))
 
-    # The camel call, with a stand-in player: this Firefox may lack the AAC codec.
+    # The camel call, with the stand-in player.
     b.go('animal/camel/gallery'); b.click('[data-tab=game]')
-    b.js("(window.played=[],window.Audio=function(s){played.push(s);window.lastAudio=this;this.play=()=>Promise.resolve();this.pause=()=>played.push('stop')},1)")
+    b.js(FAKE)
     b.click('.puzzle-note'); b.click('.panel [data-say=panel]')
     check('game speaker plays the camel call', b.js("played.length===1&&played[0]===ANIMALS[0].call.src"), str(b.js('played')))
     check('call is labelled, and the label is in view', b.js("(()=>{const s=document.querySelector('#status'),r=s.getBoundingClientRect();return s.textContent.includes('להמחשה')&&r.top>=0&&r.bottom<=innerHeight})()"))
@@ -243,7 +302,7 @@ def flow(b):
 profile = tempfile.mkdtemp(prefix='animals-test-')
 b = Browser(profile)
 try:
-    {'layout': layout, 'flow': flow, 'whale': whale}[PART](b)
+    {'layout': layout, 'flow': flow, 'whale': whale, 'penguin': penguin, 'dive': dive}[PART](b)
     check('no script errors', not b.errors, str(b.errors))
 finally:
     b.close(); shutil.rmtree(profile, ignore_errors=True)

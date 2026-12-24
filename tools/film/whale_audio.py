@@ -1,5 +1,5 @@
-"""Soundtrack of the whale film and the whale page's sounds. Run from video-work/ after tools/voice/lines.py made voice/lines/*.npz."""
-import json, sys
+"""Soundtrack of the whale film and the whale page's sounds. Run from video-work/ after tools/voice/make.py made voice/lines/*.npz."""
+import importlib, json, sys
 from audio import *
 from scipy.signal import resample_poly, correlate
 HERE = os.path.dirname(os.path.abspath(__file__)); V = 'voice/lines/'
@@ -23,19 +23,17 @@ def joined(k, gap=.42):
         if not os.path.exists(f'{V}{k}-{i}.npz'): break
         o += [breath(f'{k}-{i}'), np.zeros(int(gap * R))]
     return np.concatenate([np.zeros(R // 20)] + o[:-1] + [np.zeros(R // 10)])
-if __name__ == '__main__':
-    B = {}
-    for k in range(31, 40):
-        for i in range(20):
-            if os.path.exists(f'{V}{k}-{i}.npz'): B[k, i] = breath(f'{k}-{i}')
-    json.dump({str(k): [round(len(B[j]) / R, 3) for j in B if j[0] == k] for k in range(31, 40)}, open(HERE + '/whale_timing.json', 'w'))
-    from whale_timeline import START, AT, END, SONG
-    N = int(END * R); voice = np.zeros(N)
-    for j, y in B.items(): i = int(START[j] * R); voice[i:i + len(y)] += y
-    call = whale_call(); i = int(AT['song'] * R); voice[i:i + len(call)] += call; quiet = np.zeros(N); quiet[i - R // 2:i + len(call)] = 1
+def soundtrack(name, first, last, call):
+    """Lay every breath, the animal's call and the music into out/<name>-sound.wav; also writes <name>_timing.json."""
+    B = {(k, i): breath(f'{k}-{i}') for k in range(first, last + 1) for i in range(20) if os.path.exists(f'{V}{k}-{i}.npz')}
+    json.dump({str(k): [round(len(B[j]) / R, 3) for j in B if j[0] == k] for k in range(first, last + 1)}, open(f'{HERE}/{name}_timing.json', 'w'))
+    T = importlib.import_module(name + '_timeline'); N = int(T.END * R); voice = np.zeros(N)
+    for j, y in B.items(): i = int(T.START[j] * R); voice[i:i + len(y)] += y
+    i = int(T.AT['song'] * R); voice[i:i + len(call)] += call; quiet = np.zeros(N); quiet[i - R // 2:i + len(call)] = 1
     active = uniform_filter1d((np.abs(voice) > .01).astype(float), R // 2) > .02
-    duck = uniform_filter1d(np.where(active, .05, .15) * (1 - .85 * quiet), R); tt = np.arange(N) / R; fade = np.interp(tt, [0, 1, END - 2.5, END], [0, 1, 1, 0])
-    mix = voice + music(N) * duck * fade; print('film %.1fs peak %.2f' % (END, np.abs(mix).max())); save('out/whale-sound.wav', mix * .89 / np.abs(mix).max())
-    m4a('whale-call', call)
+    duck = uniform_filter1d(np.where(active, .05, .15) * (1 - .85 * quiet), R); tt = np.arange(N) / R; fade = np.interp(tt, [0, 1, T.END - 2.5, T.END], [0, 1, 1, 0])
+    mix = voice + music(N) * duck * fade; print('film %.1fs peak %.2f' % (T.END, np.abs(mix).max())); save(f'out/{name}-sound.wav', mix * .89 / np.abs(mix).max())
+if __name__ == '__main__':
+    call = whale_call(); soundtrack('whale', 31, 39, call); m4a('whale-call', call)
     for k, n in ((41, 'whale-biggest'), (42, 'whale-mammal'), (43, 'whale-breath'), (44, 'whale-baleen'), (45, 'whale-dolphin'), (46, 'whale-pakicetus')): m4a('fact-' + n, joined(k))
     m4a('whale-dots', joined(51, .3)); m4a('whale-done', joined(52, .3))

@@ -1,5 +1,5 @@
 # מקורות ומרשם מדיה
-24.12.2026 | משימות AN-010, AN-014, AN-021, AN-027 עד AN-031
+24.12.2026 | משימות AN-010, AN-014, AN-021, AN-027 עד AN-036
 
 ## עובדות: כרטיסי הידעת?
 | כרטיס | טענה | מקור | מצב |
@@ -17,6 +17,12 @@
 | baleen | מזיפות במקום שיניים, מסננות אוכל | [Smithsonian][6], [NHM][7] | תואם, סמית'סוניאן לפי תקציר חיפוש בלבד. ניקוד "מְזִיפוֹת" לפי ויקיפדיה העברית |
 | dolphin | קרוב משפחה, יונק | [NHM][7]: דולפינים הם לוויתני שיניים | תואם. מבחינה מדעית הדולפין הוא לוויתן שיניים |
 | pakicetus | בגודל עז, ארבע רגליים, המשפחה עברה למים | [NHM][7] | תואם |
+| bird (פינגווין) | ציפור שלא עפה; שוחה בעזרת הכנפיים | [Live Science][8] | תואם |
+| albatross | המשפחה הקרובה ביותר לפינגווינים כיום; כנפיים ארוכות, דאייה | [Wikipedia][9], [Wikipedia][10] | תואם. "בן דוד רחוק" הוא ניסוח לילדים: הפרידה לפני כ-60 מיליון שנה |
+| ichthyornis | עוף ים קדמון עם שיניים, דומה לשחף, מתקופת הדינוזאורים | [Yale][11] | תואם. לא אב ישיר של הפינגווין |
+| egg | האב הקיסרי דוגר, הביצה על כפות הרגליים | [Australian Antarctic Program][12] | תואם |
+| huddle | הצטופפות מחממת | [Australian Antarctic Program][12] | תואם: מפחיתה עד 50% מאיבוד החום |
+| giant | היו פינגווינים גדולים מהקיסרי, עד כ-100 ק"ג | [Australian Antarctic Program][12] | תואם. הציור של הפינגווין הענק הוא דמיוני: צבעיו אינם ידועים |
 
 הניקוד והניסוח טרם נבדקו בידי אדם.
 
@@ -35,6 +41,11 @@
 [5]: https://www.fisheries.noaa.gov/species/blue-whale
 [6]: https://ocean.si.edu/node/110516
 [7]: https://www.nhm.ac.uk/discover/when-whales-walked-on-four-legs.html
+[8]: https://www.livescience.com/penguin-evolution-to-swimming
+[9]: https://en.wikipedia.org/wiki/Procellariiformes
+[10]: https://en.wikipedia.org/wiki/Albatross
+[11]: https://news.yale.edu/2018/05/02/scientists-find-first-bird-beak-right-under-their-noses
+[12]: https://www.antarctica.gov.au/about-antarctica/animals/penguins/emperor-penguin/
 [4]: https://www.canr.msu.edu/uploads/236/67842/llama_bookmarks_web_3up-6-21-16-AA.pdf
 
 ## מרשם מדיה
@@ -51,9 +62,13 @@
 | assets/video/whale-film.* | סרט מונפש ותמונת פתיחה | כנ"ל; בסרט משולבת הקלטת NPS | של הפרויקט |
 | assets/audio/fact-whale-*, whale-dots, whale-done והקריינות בסרט הלוויתן | דיבור שנוצר במחשב בקולו של המשתמש, לבקשתו | BlueTTS v2 (MIT) לדיבור עברי, kNN-VC (MIT) להתאמת הקול; ראו tools/voice | של הפרויקט. דגימת הקול והמודלים נשמרים מקומית בלבד |
 | assets/audio/whale-call.m4a | קריאות אמיתיות של לוויתן גדול־סנפיר, Glacier Bay, אלסקה. סונן רעש נמוך | [NPS Sound Gallery](https://www.nps.gov/subjects/sound/sounds-humpback-whale.htm), קרדיט: NPS | נחלת הכלל, לפי [דף האוסף](https://www.nps.gov/subjects/sound/gallery.htm): "The files are in the public domain" |
+| assets/penguin*.svg, assets/fact-penguin-*.svg | איורי הפינגווין, המשחק והכרטיסים | נוצרו בקוד עבור הפרויקט (Claude), מתוך tools/film/penguin.py | של הפרויקט |
+| assets/video/penguin-film.* | סרט מונפש ותמונת פתיחה | כנ"ל; בסרט משולבת הקלטת הפינגווינים | של הפרויקט |
+| assets/audio/fact-penguin-*, penguin-dive, penguin-done, penguin-count-* והקריינות בסרט הפינגווין | דיבור שנוצר במחשב בקולו של המשתמש, לבקשתו | כמו בלוויתן | של הפרויקט |
+| assets/audio/penguin-call.m4a | שתי קריאות אמיתיות של פינגווינים בגן החיות של לייפציג, גרמניה, חוזרות לסירוגין. המין לא מצוין | [Penguin Sounds](https://opengameart.org/content/penguin-sounds) מאת AntumDeluge (ניקוי רעשים), מתוך [הקלטה של Bidone](https://freesound.org/people/Bidone/sounds/66150/) ב-Freesound | CC0 בשני הדפים |
 | קווי החוף במפות הסרט | נתוני מפה 1:50m | [Natural Earth](https://www.naturalearthdata.com) | נחלת הכלל |
 
-אין בפרויקט צילומים, מוזיקה או גופנים חיצוניים. ההקלטה החיצונית היחידה היא קול הלוויתן. הכיתוב בסרט צויר בגופן DejaVu Sans. סמלי האמוג'י מוצגים מגופן המכשיר.
+אין בפרויקט צילומים, מוזיקה או גופנים חיצוניים. ההקלטות החיצוניות היחידות הן קול הלוויתן וקול הפינגווינים. הכיתוב בסרט צויר בגופן DejaVu Sans. סמלי האמוג'י מוצגים מגופן המכשיר.
 
 מועמד לקול גמל אמיתי: "Camel Groan" ב-OpenGameArt (https://opengameart.org/node/132689). לפי תוצאת חיפוש הרישיון הוא CC0, אבל האתר חוסם גישה אוטומטית. יש לפתוח את הדף ידנית, לאמת את הרישיון ולהוריד.
 

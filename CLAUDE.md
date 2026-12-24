@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-A non-commercial, Hebrew (RTL) educational website about animals for children aged 5-8. Two animals so far: the camel and the whale. Repo: https://github.com/sbalber/animals. Hosted on GitHub Pages at https://sbalber.github.io/animals/, served from the root of `main`, so every push to `main` publishes to the live site.
+A non-commercial, Hebrew (RTL) educational website about animals for children aged 5-8. Three animals so far: the camel, the whale and the penguin. Repo: https://github.com/sbalber/animals. Hosted on GitHub Pages at https://sbalber.github.io/animals/, served from the root of `main`, so every push to `main` publishes to the live site.
 
 ## Commands
 
@@ -18,9 +18,11 @@ node tests/test-logic.cjs       # data, puzzle geometry, storage
 python3 tests/browser_test.py layout   # real Firefox, five widths; add --shots DIR for screenshots
 python3 tests/browser_test.py flow     # real Firefox: navigation, narration logic, full puzzle, album
 python3 tests/browser_test.py whale    # real Firefox: whale page, join-the-dots game
+python3 tests/browser_test.py penguin  # real Firefox: penguin page, diving game with a mouse
+python3 tests/browser_test.py dive     # real Firefox: diving game played to the end at four widths
 ```
 
-The three browser parts are independent; run them in parallel. They need `firefox` and the Python package `websocket-client`. Headless Firefox ignores synthetic Enter/Space on buttons, so keyboard activation must be checked by hand.
+The five browser parts are independent; run them in parallel. They need `firefox` and the Python package `websocket-client`. Headless Firefox ignores synthetic Enter/Space on buttons, so keyboard activation must be checked by hand.
 
 ## Source of truth: docs/
 
@@ -31,18 +33,20 @@ The docs are in Hebrew and drive the work:
 - `docs/animals-tracker.md`: backlog with fixed IDs (AN-001...), dependencies, and a completion condition per task. After finishing work, update the task's status, the snapshot counts, the next task, and the change log. Do not mark a task done (הושלם) until its completion condition is met and the check result is recorded. New tasks get new IDs.
 - `docs/camel-video-script.md`: narration script for the first video, approved by the user with its timeline checked (AN-014).
 - `docs/whale-video-script.md`: the same for the whale film.
+- `docs/penguin-video-script.md`: the same for the penguin film.
 - `docs/sources.md`: sources for every fact, the media register, and privacy notes. Update it whenever a fact or media file is added.
 
 ## Architecture
 
-- `index.html` is only a shell. It loads `data/animals.js`, then `js/storage.js`, `voice.js`, `puzzle.js`, `dots.js` and `app.js`, as deferred classic scripts that share globals (`ANIMALS`, `HABITATS`, `Store`, `Voice`, `Puzzle`, `Dots`). Order matters; no ES modules, so the site also works from `file://`.
-- `data/animals.js` holds all content. An animal's `habitat` refers to a habitat `id`; habitats with no animals are shown as non-clickable "coming later" tiles. Each animal has exactly one game: `puzzle` or `dots`. Adding an animal should need only data and assets (the home hero shows `animals[0]`).
+- `index.html` is only a shell. It loads `data/animals.js`, then `js/storage.js`, `voice.js`, `puzzle.js`, `dots.js`, `dive.js` and `app.js`, as deferred classic scripts that share globals (`ANIMALS`, `HABITATS`, `Store`, `Voice`, `Puzzle`, `Dots`, `Dive`). Order matters; no ES modules, so the site also works from `file://`.
+- `data/animals.js` holds all content. An animal's `habitat` refers to a habitat `id`; habitats with no animals are shown as non-clickable "coming later" tiles. Each animal has exactly one game: `puzzle`, `dots` or `dive`. Adding an animal should need only data and assets (the home hero shows `animals[0]`).
 - `js/app.js` is a hash router. `render()` parses `#page/id/origin`, builds an HTML string, and replaces `#app`'s contents. `origin` (`gallery` or `habitat`) decides where the back button goes, because both discovery paths lead to the same animal page. Clicks are delegated through `data-tab`, `data-act` and `data-say`; after a re-render, focus is restored by hand. Any `render()` restarts the puzzle, so puzzle controls such as the hint must not call it.
-- `js/voice.js` plays a recorded file when the content has one (`audio`), otherwise the device's Hebrew speech voice. Speaker buttons register their text in `narration` through `speaker()`.
+- `js/voice.js` (one shared `Audio` element, for iPhones) plays a recorded file when the content has one (`audio`), otherwise the device's Hebrew speech voice. Speaker buttons register their text in `narration` through `speaker()`.
 - `js/puzzle.js` draws each piece as an inline SVG clipped from the full picture. Board geometry is LTR although the page is RTL. Pieces lock only in the right place. The tray uses `touch-action` so swiping along it scrolls while dragging toward the board moves a piece.
 - `js/dots.js` is the join-the-dots game: points run clockwise in the picture's own units, `inside` lists numbers whose label goes on the inner side, and the picture file must pass through the points (the logic test checks this). Its messages sit under the board, because a message growing above it moved the album link under the child's finger.
+- `js/dive.js` is the diving game: a finger, mouse or fish button sets a goal and the penguin swims towards it; catches are tested along the whole path between frames. The start button plays the instructions and also unlocks sound for the counting that follows without a press. Keep the note's height fixed: when it changed, the browser moved the board under the finger.
 - `js/storage.js` keeps stickers and mute in Local Storage and falls back to memory when it is blocked.
-- `tools/film/` builds the film in `assets/video/`: `timeline.py` (cuts and cues), `audio.py` (narration clean-up, synthetic camel call, music), `film.py` (each frame is a pure function of time). Run from `video-work/`, which is local only and holds the raw recordings in `recordings/` and Natural Earth's `map/land50.json`: `python3.11 ../tools/film/audio.py`, then `python3.11 ../tools/film/film.py render` (or `sheet 2,10,30` for a preview), then `../tools/film/package.sh camel`. The whale film: `whale_audio.py` (also writes `whale_timing.json` and the page's sounds), `whale.py render`, `package.sh whale 2.6`; `whale.py art` draws the whale page's SVG files, so do not edit those by hand. `whale.py` reuses `film.py`.
+- `tools/film/` builds the film in `assets/video/`: `timeline.py` (cuts and cues), `audio.py` (narration clean-up, synthetic camel call, music), `film.py` (each frame is a pure function of time). Run from `video-work/`, which is local only and holds the raw recordings in `recordings/` and Natural Earth's `map/land50.json`: `python3.11 ../tools/film/audio.py`, then `python3.11 ../tools/film/film.py render` (or `sheet 2,10,30` for a preview), then `../tools/film/package.sh camel`. The whale film: `whale_audio.py` (also writes `whale_timing.json` and the page's sounds), `whale.py render`, `package.sh whale 2.6`; `whale.py art` draws the whale page's SVG files, so do not edit those by hand. `whale.py` reuses `film.py`. The penguin film works the same way with `penguin_audio.py`, `penguin.py render`, `package.sh penguin 2.6` and `penguin.py art`; `penguin.py` reuses `whale.py`, and both soundtracks go through `whale_audio.soundtrack()`.
 - `tools/voice/` speaks Hebrew in the user's own voice, at the user's request: BlueTTS from hand-written phonemes, then kNN-VC conversion, scored by a speech recogniser. `get_models.sh DIR` downloads the models (keep them off the small home disk) and `VOICE_MODELS` points to them. `video-work/voice/pool.npy` is the user's voice: never commit it, and never describe the generated speech as a recording. Give new film files a new name so browsers do not use a cached copy.
 - The first published film (VP9/Opus WebM) failed in the user's Chrome on Android and on a laptop, though it played in Firefox 128 and Chromium 87 here; the cause was never found. Passing local tests does not prove that video works in current Chrome. VS Code's bundled Chromium cannot help: it plays neither WebM nor VP9.
 - The camel call is synthetic and must never be described as a real recording.

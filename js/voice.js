@@ -2,7 +2,7 @@
 // Narration: a recorded file when one is given, otherwise the device's Hebrew voice. Only ever called from a user action.
 window.Voice = (() => {
   const synth = window.speechSynthesis;
-  let current = null;
+  let current = null, player = null;
   const hebrew = () => {
     const he = synth.getVoices().filter(v => /^(he|iw)\b/i.test(v.lang));
     return he.find(v => v.localService) || he[0];
@@ -42,7 +42,10 @@ window.Voice = (() => {
     if (window.Store.muted) { if (onend) onend('muted'); return; }
     const job = current = { onend };
     if (!file) return speak(job, text);
-    job.audio = new Audio(file);
+    // One player for everything: iPhones let a sound start without a press only on a player that a press has already used.
+    player = player || new Audio();
+    player.src = file;
+    job.audio = player;
     const fallback = () => { if (current === job && job.audio) { job.audio = null; speak(job, text); } };
     job.audio.onended = () => finish(job);
     job.audio.onerror = fallback;
