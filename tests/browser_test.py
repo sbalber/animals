@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""Real-browser checks in headless Firefox. Needs firefox and the Python package websocket-client.
+
+usage: browser_test.py layout|flow [--shots DIR]
+"""
+import base64, functools, http.server, json, os, shutil, socket, subprocess, sys, tempfile, threading, time
+import websocket
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PART = sys.argv[1] if len(sys.argv) > 1 else sys.exit(__doc__)
+SHOTS = sys.argv[sys.argv.index('--shots') + 1] if '--shots' in sys.argv else None
+ENTER, TAB = '\ue007', '\ue004'
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+
+
+class Browser:
+    def __init__(self, profile):
+        srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=ROOT))
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        self.url = 'http://127.0.0.1:%d/index.html' % srv.server_port
+        with socket.socket() as s:
+            s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]
+        self.proc = subprocess.Popen(['firefox', '--headless', '--no-remote', '--profile', profile, '--remote-debugging-port', str(port), 'about:blank'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.n, self.errors, self.ws = 0, [], None
+        for _ in range(100):
+            try: self.ws = websocket.create_connection('ws://127.0.0.1:%d/session' % port, timeout=20, suppress_origin=True); break
+            except OSError: time.sleep(.2)
+            except websocket.WebSocketException: time.sleep(.2)
+        if not self.ws: self.close(); sys.exit('Firefox did not start')
+        self.cmd('session.new', capabilities={})
+        self.cmd('session.subscribe', events=['log.entryAdded'])
+        self.ctx = self.cmd('browsingContext.getTree')['contexts'][0]['context']
+
+    def close(self):
+        self.proc.terminate()
+        try: self.proc.wait(10)
+        except subprocess.TimeoutExpired: self.proc.kill()
+
+    def cmd(self, method, **params):
+        self.n += 1
+        self.ws.send(json.dumps({'id': self.n, 'method': method, 'params': params}))
+        while True:
+            r = json.loads(self.ws.recv())
+            if r.get('method') == 'log.entryAdded' and r['params'].get('level') == 'error': self.errors.append(r['params'].get('text'))
+            if r.get('id') == self.n:
+                if 'error' in r: raise RuntimeError('%s: %s' % (method, r.get('message')))
+                return r['result']
+
+    def js(self, expr):
+        r = self.cmd('script.evaluate', expression='JSON.stringify(%s)' % expr, target={'context': self.ctx}, awaitPromise=True)
+        if r['type'] != 'success': raise RuntimeError('%s -> %s' % (expr[:80], r['exceptionDetails']['text']))
+        v = r['result'].get('value')
+        return json.loads(v) if v else None
+
+    def size(self, w, h): self.cmd('browsingContext.setViewport', context=self.ctx, viewport={'width': w, 'height': h})
+
+    def go(self, route):
+        self.cmd('browsingContext.navigate', context=self.ctx, url='about:blank', wait='complete')
+        self.cmd('browsingContext.navigate', context=self.ctx, url=self.url + '#' + route, wait='complete')
+
+    def shot(self, name):
+        if not SHOTS: return
+        os.makedirs(SHOTS, exist_ok=True)
+        data = self.cmd('browsingContext.captureScreenshot', context=self.ctx, origin='document')['data']
+        with open(os.path.join(SHOTS, name + '.png'), 'wb') as f: f.write(base64.b64decode(data))
+
+    def pointer(self, kind, actions):
+        self.cmd('input.performActions', context=self.ctx, actions=[{'type': 'pointer', 'id': kind, 'parameters': {'pointerType': kind}, 'actions': actions}])
+
+    def centre(self, sel, scroll=True):
+        p = self.js("(()=>{const e=document.querySelector(%s);if(!e)return null;%sconst r=e.getBoundingClientRect();return [Math.round(r.x+r.width/2),Math.round(r.y+r.height/2)]})()" % (json.dumps(sel), "e.scrollIntoView({block:'nearest',inline:'nearest'});" if scroll else ''))
+        if not p: raise RuntimeError('not found: ' + sel)
+        return p
+
+    def click(self, sel, kind='mouse'):
+        x, y = self.centre(sel)
+        self.pointer(kind, [{'type': 'pointerMove', 'x': x, 'y': y}, {'type': 'pointerDown', 'button': 0}, {'type': 'pointerUp', 'button': 0}])
+        time.sleep(.06)
+
+    def drag(self, src, dst, kind='mouse', dy=0):
+        x, y = self.centre(src)
+        u, v = self.centre(dst, False)
+        self.pointer(kind, [{'type': 'pointerMove', 'x': x, 'y': y}, {'type': 'pointerDown', 'button': 0}, {'type': 'pointerMove', 'x': (x + u) // 2, 'y': (y + v) // 2, 'duration': 20}, {'type': 'pointerMove', 'x': u, 'y': round(v + dy), 'duration': 20}, {'type': 'pointerUp', 'button': 0}])
+
+
+fails = []
+def check(name, ok, info=''):
+    print('PASS' if ok else 'FAIL', name, '' if ok else info)
+    if not ok: fails.append(name)
+
+
+LAYOUT = '''(()=>{const d=document.documentElement,o={overflow:d.scrollWidth-d.clientWidth,small:[],cut:[],images:[]};
+document.querySelectorAll('a,button:not(.slot)').forEach(e=>{if(e.hidden)return;const r=e.getBoundingClientRect(),t=(e.textContent.trim()||e.getAttribute('aria-label')).slice(0,30);
+ if(r.width<47.5||r.height<47.5)o.small.push(t+' '+Math.round(r.width)+'x'+Math.round(r.height));
+ if(!e.closest('.tray')&&(r.left<-1||r.right>d.clientWidth+1||e.scrollWidth>e.clientWidth+2))o.cut.push(t)});
+return Promise.all([...document.images].map(i=>i.decode().catch(()=>o.images.push(i.src)))).then(()=>JSON.stringify(o))})()'''
+
+
+def layout(b):
+    routes = ['home', 'gallery', 'habitats', 'habitat/desert', 'album', 'animal/camel/gallery', 'animal/camel/gallery+game', 'animal/camel/gallery+facts']
+    for w, h in [(320, 640), (390, 844), (768, 1024), (1024, 768), (1366, 768)]:
+        b.size(w, h)
+        for r in routes:
+            route, _, tab = r.partition('+')
+            b.go(route)
+            if tab: b.js("document.querySelector('[data-tab=%s]').click()" % tab)
+            o = json.loads(b.cmd('script.evaluate', expression=LAYOUT, target={'context': b.ctx}, awaitPromise=True)['result']['value'])
+            check('layout %d %s' % (w, r), not (o['overflow'] > 0 or o['small'] or o['cut'] or o['images']), json.dumps(o, ensure_ascii=False))
+            b.shot('%d-%s' % (w, r.replace('/', '_')))
+
+
+def flow(b):
+    where = lambda: b.js('location.hash')
+    left = lambda: b.js("document.querySelectorAll('.piece').length")
+    b.size(1024, 768)
+    for kind in ('mouse', 'touch'):
+        b.go('home')
+        b.click('.tile-gallery', kind); b.click('main a.tile', kind); check(kind + ' gallery to camel', where() == '#animal/camel/gallery', where())
+        b.click('#back', kind); check(kind + ' back to gallery', where() == '#gallery', where())
+        b.click('.brand', kind); b.click('.tile-habitats', kind); b.click('.tile.future', kind); check(kind + ' unavailable habitat is inert', where() == '#habitats', where())
+        b.click('.tile-habitat', kind); b.click('main a.tile', kind); b.click('#back', kind); check(kind + ' back to desert', where() == '#habitat/desert', where())
+    b.go('habitat/forest'); check('empty habitat route', b.js("document.querySelector('h1').textContent.includes('לֹא נִמְצָא')"))
+
+    b.go('animal/camel/gallery'); b.click('[data-tab=facts]')
+    for _ in range(5): b.click('[data-act=next]')
+    check('six facts, last one disables next', b.js("document.querySelector('.count').textContent.startsWith('6 ')&&document.querySelector('[data-act=next]').disabled"))
+    b.click('[data-act=prev]'); b.click('[data-act=big]')
+    check('previous fact and large text', b.js("document.querySelector('.count').textContent.startsWith('5 ')&&!!document.querySelector('.reading.large')"))
+
+    # Narration, with a stand-in for the speech engine: this checks the logic, not the sound.
+    b.js("(()=>{window.spoken=[];window.voices=[{lang:'he-IL',localService:true}];const s={getVoices:()=>[],cancel(){},speak(u){spoken.push(u.text);setTimeout(()=>u.onstart&&u.onstart(),0)}};for(const k in s)speechSynthesis[k]=s[k];window.SpeechSynthesisUtterance=function(t){this.text=t};return 1})()")
+    b.click('[data-say=panel]'); check('speaker reads the shown fact', b.js("spoken.length===1&&spoken[0]===ANIMALS[0].facts[4].text&&!!document.querySelector('.playing')"), str(b.js('spoken')))
+    b.click('[data-say=panel]'); check('second press stops', b.js("spoken.length===1&&!document.querySelector('.playing')"))
+    b.click('#mute'); b.click('[data-say=panel]'); check('muted: silent, with a message', b.js("spoken.length===1&&document.querySelector('#status').textContent.includes('כָּבוּי')"))
+    b.click('#mute')
+    b.js("(speechSynthesis.getVoices=()=>[{lang:'en-US'}],1)"); b.click('[data-say=panel]'); check('no Hebrew voice: message', b.js("document.querySelector('#status').textContent.includes('קול עברי')"))
+
+    b.go('animal/camel/gallery'); b.click('[data-tab=game]')
+    check('30 pieces, no level choice', left() == 30 and not b.js("!!document.querySelector('[data-level]')"))
+    b.click('[data-act=hint]'); check('hint picture off', not b.js("document.querySelector('#puzzle').classList.contains('with-hint')")); b.click('[data-act=hint]')
+    b.js("(document.querySelector('.board').scrollIntoView({block:'center'}),1)")
+    b.drag('[data-piece="0"]', '[data-slot="14"]'); check('wrong place returns the piece', left() == 30)
+    b.click('[data-piece="7"]'); b.click('[data-slot="8"]'); check('press piece, wrong place', left() == 30)
+    b.click('[data-slot="7"]'); check('press piece, right place', left() == 29)
+    for i in [x for x in range(30) if x != 7]:
+        if i == 15: b.shot('puzzle-half')
+        b.drag('[data-piece="%d"]' % i, '[data-slot="%d"]' % i)
+    check('mouse drag completes', b.js("!!document.querySelector('.done')&&document.querySelectorAll('.filled').length===30"), 'left %s' % left())
+    b.shot('puzzle-done')
+    b.click('.puzzle-note .action'); check('sticker in album', where() == '#album' and b.js("document.querySelectorAll('.earned').length===1")); b.shot('album-earned')
+    b.go('album'); check('sticker survives reload', b.js("document.querySelectorAll('.earned').length===1"))
+
+    for w, h in ((390, 844), (768, 1024)):
+        b.size(w, h); b.go('animal/camel/gallery'); b.click('[data-tab=game]')
+        b.js("(document.querySelector('.tray').scrollIntoView({block:'end'}),1)")
+        for i in range(30):
+            # The piece floats half a cell above the finger.
+            dy = b.js("document.querySelector('.slot').getBoundingClientRect().height/2")
+            b.drag('[data-piece="%d"]' % i, '[data-slot="%d"]' % i, 'touch', dy)
+        check('touch drag completes at %d' % w, b.js("document.querySelectorAll('.filled').length===30"), 'left %s' % left())
+    b.click('[data-act=restart]'); check('restart', left() == 30)
+    check('no leftovers while dragging', b.js("document.querySelectorAll('.drag-ghost').length===0"))
+
+    b.js("(Storage.prototype.setItem=()=>{throw new Error('blocked')},Store.muted=false,location.hash='album',1)"); time.sleep(.2)
+    check('blocked storage: message', b.js("!!document.querySelector('.album-panel .notice')"))
+
+
+profile = tempfile.mkdtemp(prefix='animals-test-')
+b = Browser(profile)
+try:
+    {'layout': layout, 'flow': flow}[PART](b)
+    check('no script errors', not b.errors, str(b.errors))
+finally:
+    b.close(); shutil.rmtree(profile, ignore_errors=True)
+print('%s: %s' % (PART, 'ALL PASS' if not fails else '%d FAILED' % len(fails)))
+sys.exit(bool(fails))
