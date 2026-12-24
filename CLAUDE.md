@@ -39,7 +39,8 @@ The docs are in Hebrew and drive the work:
 - `js/voice.js` plays a recorded file when the content has one (`audio`), otherwise the device's Hebrew speech voice. Speaker buttons register their text in `narration` through `speaker()`.
 - `js/puzzle.js` draws each piece as an inline SVG clipped from the full picture. Board geometry is LTR although the page is RTL. Pieces lock only in the right place. The tray uses `touch-action` so swiping along it scrolls while dragging toward the board moves a piece.
 - `js/storage.js` keeps stickers and mute in Local Storage and falls back to memory when it is blocked.
-- The video is still a placeholder.
+- `tools/film/` builds the film in `assets/video/`: `timeline.py` (cuts and cues), `audio.py` (narration clean-up, synthetic camel call, music), `film.py` (each frame is a pure function of time). Run from `video-work/`, which is local only and holds the raw recordings in `recordings/` and Natural Earth's `map/land50.json`: `python3.11 ../tools/film/audio.py`, then `python3.11 ../tools/film/film.py render` (or `sheet 2,10,30` for a preview). Copy the results from `out/`.
+- The camel call is synthetic and must never be described as a real recording.
 - `index.html` loads CSS and JS with a `?v=NN` suffix to get past browser caching. Raise it, and the version in the footer, with each release.
 
 ## Project-specific constraints

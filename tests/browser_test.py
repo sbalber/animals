@@ -50,7 +50,8 @@ class Browser:
                 return r['result']
 
     def js(self, expr):
-        r = self.cmd('script.evaluate', expression='JSON.stringify(%s)' % expr, target={'context': self.ctx}, awaitPromise=True)
+        # A promise is resolved to its value first.
+        r = self.cmd('script.evaluate', expression='Promise.resolve(%s).then(JSON.stringify)' % expr, target={'context': self.ctx}, awaitPromise=True)
         if r['type'] != 'success': raise RuntimeError('%s -> %s' % (expr[:80], r['exceptionDetails']['text']))
         v = r['result'].get('value')
         return json.loads(v) if v else None
@@ -129,6 +130,15 @@ def flow(b):
     check('six facts, last one disables next', b.js("document.querySelector('.count').textContent.startsWith('6 ')&&document.querySelector('[data-act=next]').disabled"))
     b.click('[data-act=prev]'); b.click('[data-act=big]')
     check('previous fact and large text', b.js("document.querySelector('.count').textContent.startsWith('5 ')&&!!document.querySelector('.reading.large')"))
+
+    b.click('[data-say=panel]'); time.sleep(.6); check('recorded fact plays', b.js("!!document.querySelector('.playing')")); b.click('[data-say=panel]')
+    b.go('animal/camel/gallery')
+    film = b.js("new Promise(ok=>{const f=document.querySelector('#film');f.muted=true;f.play().then(()=>setTimeout(()=>{const a=f.currentTime;f.currentTime=60;f.onseeked=()=>ok([a,f.duration,f.currentTime,f.videoWidth])},700),e=>ok(String(e)))})")
+    check('film plays and seeks', isinstance(film, list) and film[0] > .2 and 110 < film[1] < 130 and film[2] >= 59 and film[3] == 1280, str(film))
+    b.js("(document.querySelector('#film').src='missing.webm',1)"); time.sleep(.4); check('film failure: message', b.js("document.querySelector('#film').hidden&&!!document.querySelector('#film-note.notice')"))
+    b.go('animal/camel/gallery'); b.click('[data-tab=facts]')
+    b.js("(ANIMALS[0].facts.forEach(f=>f.audio=null),1)")
+    for _ in range(4): b.click('[data-act=next]')
 
     # Narration, with a stand-in for the speech engine: this checks the logic, not the sound.
     b.js("(()=>{window.spoken=[];window.voices=[{lang:'he-IL',localService:true}];const s={getVoices:()=>[],cancel(){},speak(u){spoken.push(u.text);setTimeout(()=>u.onstart&&u.onstart(),0)}};for(const k in s)speechSynthesis[k]=s[k];window.SpeechSynthesisUtterance=function(t){this.text=t};return 1})()")

@@ -18,7 +18,9 @@ const heading = (title, text) => `<div class="heading"><h1>${title}</h1>${speake
 
 const TABS = [['video', '🎬 סִרְטוֹנִים'], ['game', '🧩 מִשְׂחָקִים'], ['facts', '💡 הֲיָדַעְתָּ?']];
 const panels = {
-  video: a => `<div class="activity-icon" aria-hidden="true">🎬</div><h2>${esc(a.video.title)}</h2><p>${esc(a.video.duration)}</p><p class="notice">הַסִּרְטוֹן עֲדַיִן בַּהֲכָנָה.</p>`,
+  video: a => `<h2>${esc(a.video.title)}</h2>` + (a.video.src
+    ? `<video id="film" class="film" controls playsinline preload="metadata" poster="${esc(a.video.poster)}" src="${esc(a.video.src)}" aria-label="${esc(a.video.title)}"></video><p id="film-note">${esc(a.video.duration)}</p>`
+    : '<p class="notice">הַסִּרְטוֹן עֲדַיִן בַּהֲכָנָה.</p>'),
   game: a => `<div class="heading"><h2>${esc(a.puzzle.title)}</h2>${speaker('panel', 'גִּרְרוּ כָּל חֵלֶק לַמָּקוֹם שֶׁלּוֹ. אֶפְשָׁר גַּם לִלְחֹץ עַל חֵלֶק, וְאָז לִלְחֹץ עַל הַמָּקוֹם שֶׁלּוֹ בַּלּוּחַ.')}</div>
     <div class="controls"><button data-act="hint" aria-pressed="${hint}">🖼️ תְּמוּנַת עֵזֶר</button><button data-act="restart">🔄 מֵהַתְחָלָה</button><span id="puzzle-count" class="count"></span></div>
     <p id="puzzle-note" class="puzzle-note" aria-live="polite"></p><div id="puzzle" class="puzzle${hint ? ' with-hint' : ''}"></div>`,
@@ -63,6 +65,12 @@ function render() {
   back.hidden = page === 'home';
   back.onclick = () => { location.hash = parent; };
   if (animal && tab === 'game') startPuzzle(animal);
+  const film = app.querySelector('#film');
+  if (film) {
+    film.muted = Store.muted;
+    film.addEventListener('play', () => Voice.stop());
+    film.addEventListener('error', () => { const n = app.querySelector('#film-note'); n.className = 'notice'; n.textContent = 'אי אפשר לנגן את הסרטון במכשיר הזה. נסו דפדפן אחר, למשל Chrome.'; film.hidden = true; });
+  }
 }
 
 function startPuzzle(animal) {
@@ -85,7 +93,7 @@ function toggleSpeech(button) {
   Voice.stop();
   if (wasPlaying) return;
   const { text, file } = narration[button.dataset.say], icon = button.firstElementChild;
-  status.textContent = '';
+  status.textContent = ''; app.querySelector('#film')?.pause();
   button.classList.add('playing'); button.setAttribute('aria-label', 'עצירת ההקראה'); icon.textContent = '⏹️';
   Voice.say(text, file, error => {
     button.classList.remove('playing'); button.setAttribute('aria-label', 'הקראה'); icon.textContent = '🔊';
@@ -121,7 +129,7 @@ app.addEventListener('click', e => {
     if (act !== 'big' && !app.contains(document.activeElement)) refocus('[data-act="prev"]:not(:disabled),[data-act="next"]:not(:disabled)');
   }
 });
-mute.addEventListener('click', () => { Store.muted = !Store.muted; if (Store.muted) Voice.stop(); status.textContent = ''; showMute(); });
+mute.addEventListener('click', () => { Store.muted = !Store.muted; if (Store.muted) Voice.stop(); const film = app.querySelector('#film'); if (film) film.muted = Store.muted; status.textContent = ''; showMute(); });
 window.addEventListener('hashchange', () => { tab = 'video'; factIndex = 0; render(); app.focus(); });
 showMute();
 render();
