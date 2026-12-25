@@ -271,7 +271,7 @@ window.PLACES = [
     continent: 'world',
     image: 'assets/continents.svg',
     imageAlt: 'איור להמחשה: כדור הארץ מחייך, וכל היבשות בו מחוברות',
-    call: { src: 'assets/audio/continents-hello.m4a', label: 'מה זה? הקראה', note: 'הַיַּבָּשׁוֹת שֶׁל הָעוֹלָם. פַּעַם הֵן הָיוּ בְּיַחַד. בּוֹאוּ נְגַלֶּה אֵיךְ!' },
+    call: { src: 'assets/audio/continents-hello.m4a', label: 'מה זה? הקראה', note: 'הַיַּבָּשׁוֹת שֶׁל הָעוֹלָם. פַּעַם הֵן הָיוּ כֻּלָּן בְּיַחַד. בּוֹאוּ נְגַלֶּה אֵיךְ זֶה קָרָה!' },
     video: { title: 'כְּשֶׁכָּל הַיַּבָּשׁוֹת הָיוּ בְּיַחַד', duration: 'כִּשְׁתֵּי דַּקּוֹת', credit: 'הקריינות נוצרה במחשב. מפות העבר הן להמחשה',
       sources: [
         { src: 'assets/video/continents-film.webm', type: 'video/webm; codecs="vp8, vorbis"' },
@@ -286,7 +286,7 @@ window.PLACES = [
         south: { label: 'דרום אמריקה', text: 'זֹאת דְּרוֹם אָמֶרִיקָה!', audio: 'assets/audio/continents-name-south.m4a' },
         africa: { label: 'אפריקה', text: 'זֹאת יַבֶּשֶׁת אַפְרִיקָה!', audio: 'assets/audio/continents-name-africa.m4a' },
         eurasia: { label: 'אירופה ואסיה', text: 'אֵלּוּ אֵירוֹפָּה וְאַסְיָה, בְּיַחַד!', audio: 'assets/audio/continents-name-eurasia.m4a' },
-        india: { label: 'הודו', text: 'וְזֹאת הוֹדוּ הַמְּהִירָה!', audio: 'assets/audio/continents-name-india.m4a' },
+        india: { label: 'הודו', text: 'וְזֹאת הוֹדוּ, הִיא זָזָה מַהֵר מַהֵר!', audio: 'assets/audio/continents-name-india.m4a' },
         antarctica: { label: 'אנטארקטיקה', text: 'זֹאת יַבֶּשֶׁת אַנְטַארְקְטִיקָה!', audio: 'assets/audio/continents-name-antarctica.m4a' },
         australia: { label: 'אוסטרליה', text: 'זֹאת יַבֶּשֶׁת אוֹסְטְרַלְיָה!', audio: 'assets/audio/continents-name-australia.m4a' }
       },
@@ -294,7 +294,7 @@ window.PLACES = [
       done: 'כָּל הַכָּבוֹד! חִבַּרְתֶּם אֶת פַּנְגֵּאָה! וְעַכְשָׁו, הַיַּבָּשׁוֹת מַפְלִיגוֹת לַמָּקוֹם שֶׁלָּהֶן הַיּוֹם.', doneAudio: 'assets/audio/continents-done.m4a' },
     facts: [
       { id: 'continents-pangaea', image: 'assets/fact-continents-pangaea.svg', imageAlt: 'מפה להמחשה: כל היבשות מחוברות ליבשת אחת, וים אחד סביבה', audio: 'assets/audio/fact-continents-pangaea.m4a',
-        text: 'לִפְנֵי יוֹתֵר מִמָּאתַיִם מִילְיוֹן שָׁנָה, כָּל הַיַּבָּשׁוֹת הָיוּ יַבֶּשֶׁת אַחַת עֲנָקִית. קוֹרְאִים לָהּ פַּנְגֵּאָה.' },
+        text: 'לִפְנֵי יוֹתֵר מִמָּאתַיִם מִילְיוֹן שָׁנָה, כָּל הַיַּבָּשׁוֹת הָיוּ יַבֶּשֶׁת אַחַת עֲנָקִית. קוֹרְאִים לָהּ הַיַּבֶּשֶׁת פַּנְגֵּאָה.' },
       { id: 'continents-coasts', image: 'assets/fact-continents-coasts.svg', imageAlt: 'מפה להמחשה: דרום אמריקה ואפריקה מתקרבות זו לזו, והחופים שלהן מתאימים', audio: 'assets/audio/fact-continents-coasts.m4a',
         text: 'הַחוֹפִים שֶׁל אַפְרִיקָה וְשֶׁל דְּרוֹם אָמֶרִיקָה מַתְאִימִים זֶה לָזֶה, כְּמוֹ חֲלָקִים שֶׁל פָּאזֶל.' },
       { id: 'continents-mesosaurus', image: 'assets/fact-continents-mesosaurus.svg', imageAlt: 'מזוזאורוס שוחה במים, ומתחתיו מאובן של מזוזאורוס בתוך אבן', audio: 'assets/audio/fact-continents-mesosaurus.m4a',
