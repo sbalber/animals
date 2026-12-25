@@ -67,7 +67,7 @@
 | השיניים של הארנב גדלות כל החיים ונשחקות בלעיסה; ארנבים חיים באירופה | [Skansen](https://skansen.se/en/mellerud-rabbit/), [Wikipedia](https://en.wikipedia.org/wiki/European_rabbit) | תואם, לפי תקציר חיפוש. ארנב הבר מוצאו בספרד, ולשוודיה הביאו אותו בני אדם |
 | הקולוסיאום עומד ברומא כמעט אלפיים שנה, ועשרות אלפי אנשים באו לראות בו מופעים | [World History](https://www.worldhistory.org/Colosseum/), [History.com](https://www.history.com/articles/colosseum) | תואם, לפי תקציר חיפוש: נבנה בשנים 72 עד 80, כ-50,000 צופים. לילדים לא מספרים על קרבות |
 | בית המקדש עמד בירושלים לפני אלפיים שנה; הכותל הוא חלק מהחומה שסביב הר הבית | [Wikipedia](https://en.wikipedia.org/wiki/Western_Wall), [Chabad.org](https://www.chabad.org/article.aspx?aid=6224524) | תואם, לפי תקציר חיפוש: הכותל הוא קיר תמך של ההר ולא קיר של המקדש |
-| הודו הייתה אי גדול לפני שהתנגשה באסיה | [Geological Society](https://www.geolsoc.org.uk/Plate-Tectonics/Chap3-Plate-Margins/Convergent/Continental-Collision) | תואם. אותו מקור כמו בסרט היבשות |
+| הודו הייתה אי גדול לפני שהתנגשה באסיה | [USGS][42], [Geological Society][43] | תואם, לפי תקציר חיפוש: לפני כ-225 מיליון שנה, ליד אוסטרליה |
 
 הניקוד והניסוח טרם נבדקו בידי אדם.
 

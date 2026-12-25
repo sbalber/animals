@@ -159,7 +159,7 @@ def whale(b):
     check('all but one: still hidden', joined() == n - 1 and b.js(hidden), str(joined())); b.shot('dots-almost')
     tap(n - 1); time.sleep(2); check('finished: picture appears', b.js("!!document.querySelector('.dots-board.done')&&getComputedStyle(document.querySelector('.dots-picture')).opacity==='1'")); b.shot('dots-done')
     check('spoken well done', b.js('played.includes(ANIMALS[1].dots.doneAudio)'))
-    b.click('.puzzle-note .action'); check('only the whale sticker is earned', where() == '#album' and b.js("document.querySelectorAll('.earned').length===1&&document.querySelectorAll('a.sticker').length===ANIMALS.length+PLACES.length-1")); b.shot('album-whale')
+    b.click('.puzzle-note .action'); check('only the whale sticker is earned', where() == '#album' and b.js("document.querySelectorAll('.earned').length===1&&document.querySelectorAll('a.sticker').length===ANIMALS.length+PLACES.length")); b.shot('album-whale')
     b.click('a.sticker[href*=camel]'); check('album leads to the camel', where() == '#animal/camel', where())
 
     for w, h, kind in ((320, 640, 'touch'), (390, 844, 'touch'), (768, 1024, 'touch'), (1366, 768, 'mouse')):
