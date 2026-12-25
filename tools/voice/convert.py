@@ -76,5 +76,13 @@ def vocode(f):
     return np.tanh(conv(lr(x, .01), W['g.conv_post.weight'], W['g.conv_post.bias'], pad=3))[0]
 def match(q, pool, k=4):
     n = lambda a: a / np.linalg.norm(a, axis=1, keepdims=True); d = n(q) @ n(pool).T; i = np.argpartition(-d, k, 1)[:, :k]; return pool[i].mean(1)
+def match_pitch(q, qp, pool, pp, k=8, weight=.02):
+    """Like match, but frames of the narrator whose pitch is far from the wanted melody cost more, more neighbours are averaged, and the result is smoothed a little in time. qp and pp are (pitch, periodicity) of every frame."""
+    from scipy.ndimage import gaussian_filter1d
+    n = lambda a: a / np.linalg.norm(a, axis=1, keepdims=True); d = n(q) @ n(pool).T; v, pv = qp[:, 1] > .75, pp[:, 1] > .75
+    if v.sum() > 3:
+        l, pl = 12 * np.log2(qp[:, 0]), 12 * np.log2(pp[:, 0]); aim = gaussian_filter1d(np.interp(np.arange(len(l)), np.flatnonzero(v), l[v]), 1.2) - np.median(l[v]) + np.median(pl[pv])
+        d = d - np.where(pv[None], np.minimum(np.abs(aim[:, None] - pl[None]), 12) * weight, .03) * v[:, None]
+    return gaussian_filter1d(pool[np.argpartition(-d, k, 1)[:, :k]].mean(1), .7, axis=0).astype(np.float32)
 def init(): W.update(np.load(P))
 if __name__ == '__main__' and sys.argv[1:] == ['pack']: pack()

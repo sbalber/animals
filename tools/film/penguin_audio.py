@@ -1,5 +1,7 @@
 """Soundtrack of the penguin film and the penguin page's sounds. Run from video-work/ after tools/voice/make.py lines penguin_lines."""
 from whale_audio import *
+import whale_audio
+whale_audio.V = 'voice/lines2/'
 def penguin_call():
     """Two real calls (Leipzig Zoo), repeated as a short exchange. The calls themselves are not altered."""
     c = []

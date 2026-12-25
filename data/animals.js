@@ -78,8 +78,8 @@ window.ANIMALS = [
     call: { src: 'assets/audio/penguin-call.m4a', label: 'השמעת קול הפינגווין', note: '🐧 הקלטה אמיתית של פינגווינים בגן חיות' },
     video: { title: 'הַמַּסָּע הַמֻּפְלָא שֶׁל הַפִּינְגְּוִין', duration: 'כִּשְׁתֵּי דַּקּוֹת', credit: 'הקריינות נוצרה במחשב. קול הפינגווינים: Bidone, Freesound',
       sources: [
-        { src: 'assets/video/penguin-film.webm', type: 'video/webm; codecs="vp8, vorbis"' },
-        { src: 'assets/video/penguin-film.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
+        { src: 'assets/video/penguin-film-2.webm', type: 'video/webm; codecs="vp8, vorbis"' },
+        { src: 'assets/video/penguin-film-2.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
       ],
       poster: 'assets/video/penguin-film.jpg' },
     // The diving game: catch every fish, then swim home to the chick. `#` in wordsAudio is the number caught.

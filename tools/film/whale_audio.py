@@ -4,8 +4,11 @@ from audio import *
 from scipy.signal import resample_poly, correlate
 HERE = os.path.dirname(os.path.abspath(__file__)); V = 'voice/lines/'
 def breath(name, level=-17.5):
-    """The converted voice (16 kHz) with a little of the source speech above 7.4 kHz, so s and sh stay crisp. Trimmed, levelled."""
-    z = np.load(V + name + '.npz'); v = resample_poly(z['out'], 3, 1); s = resample_poly(z['src'], 160, 147); n = min(len(v), len(s)); v, s = v[:n], s[:n]
+    """One spoken breath. Older lines: the converted voice (16 kHz) with a little of the source speech above 7.4 kHz, so s and sh stay crisp. Trimmed, levelled."""
+    z = np.load(V + name + '.npz')
+    if 'out48' in z:  # newer lines come with their own treble (tools/voice/smooth.py)
+        v = sosfiltfilt(butter(4, 85, 'high', fs=R, output='sos'), z['out48']); e = np.sqrt(uniform_filter1d(v ** 2, 960)); i = np.flatnonzero(e > e.max() * .035); return clip(v, max(0, i[0] - 1900) / R, min(len(v), i[-1] + 3600) / R, level)
+    v = resample_poly(z['out'], 3, 1); s = resample_poly(z['src'], 160, 147); n = min(len(v), len(s)); v, s = v[:n], s[:n]
     e = lambda x: uniform_filter1d(np.abs(x), 480)[::48]
     a, b = e(v), e(s); lag = (int(np.argmax(correlate(a - a.mean(), b - b.mean()))) - len(b) + 1) * 48; lag = lag if abs(lag) < 2400 else 0; s = np.roll(s, lag)
     hi = lambda x, f, to=None: sosfiltfilt(butter(6, f if to is None else (f, to), 'high' if to is None else 'band', fs=R, output='sos'), x)
