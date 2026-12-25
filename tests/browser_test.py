@@ -428,6 +428,8 @@ def hop(b):
         while time.time() < end and not test(): time.sleep(.04)
         return test()
     def open_(): b.go('animal/kangaroo'); b.click('[data-tab=game]'); b.js(FAKE); b.js("(document.querySelector('.hop-board').scrollIntoView({block:'center'}),1)")
+    b.size(1024, 768); b.go('animal/kangaroo'); film = b.js(FILM); check('kangaroo film plays and seeks', isinstance(film, list) and film[0] > .2 and 100 < film[1] < 190 and film[2] >= 59 and film[3] == 1280, str(film))
+    b.click('[data-tab=facts]'); [b.click('[data-act=next]') for _ in range(5)]; check('six kangaroo facts', b.js("document.querySelector('.count').textContent.startsWith('6 ')&&document.querySelector('[data-act=next]').disabled")); b.click('[data-tab=video]')
     for w, h, kind in ((320, 640, 'touch'), (390, 844, 'touch'), (768, 1024, 'touch'), (1366, 768, 'mouse')):
         if WIDTH and w != WIDTH: continue
         b.size(w, h); open_(); top = b.js(TOP); b.shot('hop-start-%d' % w)
@@ -471,6 +473,8 @@ def drift(b):
         (x, y), (u, v) = b.centre(piece(i), False), middle(to); u += dx; v += dy
         b.pointer(kind, [{'type': 'pointerMove', 'x': int(x), 'y': int(y)}, {'type': 'pointerDown', 'button': 0}, {'type': 'pointerMove', 'x': int((x + u) / 2), 'y': int((y + v) / 2), 'duration': 60}, {'type': 'pointerMove', 'x': int(u), 'y': int(v), 'duration': 60}, {'type': 'pointerUp', 'button': 0}])
     def open_(): b.go('animal/continents'); b.js("(%s.wait=300,%s.pause=200,%s.sail=1500,1)" % (P, P, P)); b.click('[data-tab=game]'); b.js(FAKE); b.js("(document.querySelector('.drift-board').scrollIntoView({block:'center'}),1)")
+    b.size(1024, 768); b.go('animal/continents'); film = b.js(FILM); check('continents film plays and seeks', isinstance(film, list) and film[0] > .2 and 100 < film[1] < 190 and film[2] >= 59 and film[3] == 1280, str(film))
+    b.click('[data-tab=facts]'); [b.click('[data-act=next]') for _ in range(5)]; check('six continents facts', b.js("document.querySelector('.count').textContent.startsWith('6 ')&&document.querySelector('[data-act=next]').disabled")); b.click('[data-tab=video]')
     for w, h, kind in ((320, 640, 'touch'), (390, 844, 'touch'), (768, 1024, 'touch'), (1366, 768, 'mouse')):
         if WIDTH and w != WIDTH: continue
         b.size(w, h); open_(); top = b.js(TOP); b.shot('drift-start-%d' % w)
