@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Real-browser checks in headless Firefox. Needs firefox and the Python package websocket-client.
 
-usage: browser_test.py layout|flow|whale|penguin|dive|bear|sums [--shots DIR] [--width N]   (layout takes one width, so that five can run side by side)
+usage: browser_test.py layout|flow|whale|penguin|dive|bear|sums|build [--shots DIR] [--width N]   (layout takes one width, so that five can run side by side)
 """
 import base64, functools, http.server, json, os, shutil, socket, subprocess, sys, tempfile, threading, time
 import websocket
@@ -112,7 +112,7 @@ FILM = "new Promise(ok=>{setTimeout(()=>ok('no answer in 10 seconds'),10000);con
 
 
 def layout(b):
-    routes = ['home', 'habitats', 'countries', 'habitat/desert', 'album', 'animal/camel', 'animal/camel+game', 'animal/camel+facts', 'habitat/sea', 'animal/whale', 'animal/whale+game', 'animal/whale+facts', 'habitat/polar', 'animal/penguin', 'animal/penguin+game', 'animal/penguin+facts', 'habitat/forest', 'animal/bear', 'animal/bear+game', 'animal/bear+facts']
+    routes = ['home', 'habitats', 'countries', 'habitat/desert', 'album', 'animal/camel', 'animal/camel+game', 'animal/camel+facts', 'habitat/sea', 'animal/whale', 'animal/whale+game', 'animal/whale+facts', 'habitat/polar', 'animal/penguin', 'animal/penguin+game', 'animal/penguin+facts', 'habitat/forest', 'animal/bear', 'animal/bear+game', 'animal/bear+facts', 'continent/africa', 'animal/pyramids', 'animal/pyramids+game', 'animal/pyramids+facts']
     for w, h in [(320, 640), (390, 844), (768, 1024), (1024, 768), (1366, 768)]:
         if WIDTH and w != WIDTH: continue
         b.size(w, h)
@@ -354,10 +354,43 @@ def flow(b):
     check('blocked storage: message', b.js("!!document.querySelector('.album-panel .notice')"))
 
 
+def build(b):
+    P = 'PLACES[0].build'; TOP = "Math.round(document.querySelector('.build-board').getBoundingClientRect().top)"
+    where = lambda: b.js('location.hash'); laid = lambda: b.js("document.querySelectorAll('.build-stone.laid').length"); heard = lambda k: b.js("played.filter(x=>x===%s.%s).length" % (P, k))
+    stone, place = (lambda i: '[data-stone="%d"]' % i), (lambda i: '[data-place="%d"]' % i)
+    home = lambda i: b.js("(()=>{const e=document.querySelector('[data-stone=\"%d\"]'),t=Build.tray(%d);return Math.abs(parseFloat(e.style.left)-t.x/10)<.1&&Math.abs(parseFloat(e.style.top)-t.y/13)<.1})()" % (i, i))
+    def open_(): b.go('animal/pyramids'); b.click('[data-tab=game]'); b.js(FAKE); b.js("(document.querySelector('.build-board').scrollIntoView({block:'center'}),1)")
+    for w, h, kind in ((320, 640, 'touch'), (390, 844, 'touch'), (768, 1024, 'touch'), (1366, 768, 'mouse')):
+        if WIDTH and w != WIDTH: continue
+        b.size(w, h); open_(); top = b.js(TOP); b.shot('build-start-%d' % w)
+        inside = b.js("(()=>{const r=document.querySelector('.build-board').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight})()"); check('whole board fits the screen at %d' % w, inside)
+        b.drag(stone(3), place(9), kind); check('a stone in the air goes back, with the spoken hint, at %d' % w, laid() == 0 and home(3) and heard('hintAudio') == 1, str(b.js('played'))); b.shot('build-hint-%d' % w)
+        x, y = b.centre(stone(0), False); b.pointer(kind, [{'type': 'pointerMove', 'x': x, 'y': y}, {'type': 'pointerDown', 'button': 0}, {'type': 'pointerMove', 'x': x + 20, 'y': y + 6, 'duration': 40}, {'type': 'pointerUp', 'button': 0}]); check('dropped on the sand: back without a hint at %d' % w, laid() == 0 and home(0) and heard('hintAudio') == 1)
+        order = [7, 2, 9, 0, 4, 1, 8, 3, 6, 5]
+        for i, s in enumerate(order):
+            if i == 4: b.drag(stone(s), place(8), kind); check('still nothing in the air at %d' % w, laid() == 4 and home(s)); b.shot('build-middle-%d' % w)
+            b.drag(stone(s), place(i), kind); time.sleep(.34)
+        check('ten drags finish at %d' % w, laid() == 10 and b.js("!!document.querySelector('.build-board.done')"), str(laid())); check('the board never moved at %d' % w, top == b.js(TOP), '%s %s' % (top, b.js(TOP)))
+        check('well done, once, at %d' % w, heard('doneAudio') == 1 and where() == '#animal/pyramids'); time.sleep(3.3); b.shot('build-done-%d' % w)
+        b.click('[data-act=restart]'); check('restart at %d' % w, laid() == 0 and b.js("!document.querySelector('.build-board.done')"))
+        # Press a stone, then its place.
+        b.js("(document.querySelector('.build-board').scrollIntoView({block:'center'}),1)"); b.click(place(0), kind); check('a place without a stone shows the stones at %d' % w, laid() == 0 and b.js("document.querySelectorAll('.nudge').length") == 10)
+        b.click(stone(1), kind); check('pressed stone is marked at %d' % w, b.js("document.querySelector('[data-stone=\"1\"]').getAttribute('aria-pressed')") == 'true'); b.click(place(5), kind); check('pressed, wrong place at %d' % w, laid() == 0 and heard('hintAudio') == 3, str(heard('hintAudio')))
+        for i in range(10): b.click(stone(i), kind); b.click(place(i), kind)
+        check('ten presses finish at %d' % w, laid() == 10 and heard('doneAudio') == 2)
+    # Keyboard and screen readers click without a pointer; the focus leads from the stone to a free place and on to the next stone.
+    b.js("(document.querySelector('[data-act=restart]').click(),1)"); b.js("(document.querySelector('[data-stone=\"0\"]').focus(),1)")
+    path = [b.js("(()=>{document.activeElement.click();const e=document.activeElement;return e.dataset.place??('s'+e.dataset.stone)})()") for _ in range(19)]
+    check('keyboard-style clicks lead the focus', path == [v for i in range(9) for v in (str(i), 's%d' % (i + 1))] + ['9'], str(path)); b.js("(document.activeElement.click(),1)"); check('keyboard-style clicks finish', laid() == 10)
+    b.click('.puzzle-note .action'); check('pyramid sticker', where() == '#album' and b.js("document.querySelectorAll('.earned').length===1")); b.shot('album-pyramids')
+    b.size(390, 844); b.go('home'); b.click('.tile-countries', 'touch'); b.click('a.tile[href="#continent/africa"]', 'touch'); b.click('a.tile[href="#animal/pyramids"]', 'touch'); check('home, countries, Africa, pyramids', where() == '#animal/pyramids'); b.shot('pyramids-page')
+    b.js(FAKE); b.click('[data-say=screen]'); check('the title speaker says who they are', b.js("played.includes(PLACES[0].call.src)")); b.click('#back'); check('back to Africa', where() == '#continent/africa', where())
+
+
 profile = tempfile.mkdtemp(prefix='animals-test-')
 b = Browser(profile)
 try:
-    {'layout': layout, 'flow': flow, 'whale': whale, 'penguin': penguin, 'dive': dive, 'bear': bear, 'sums': sums}[PART](b)
+    {'layout': layout, 'flow': flow, 'whale': whale, 'penguin': penguin, 'dive': dive, 'bear': bear, 'sums': sums, 'build': build}[PART](b)
     check('no script errors', not b.errors, str(b.errors))
 finally:
     b.close(); shutil.rmtree(profile, ignore_errors=True)

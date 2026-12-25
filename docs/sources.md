@@ -30,6 +30,12 @@
 | bear-panda | הפנדה הענקית היא דוב אמיתי ואוכלת כמעט רק במבוק | [Wikipedia][15] | תואם |
 | bear-redpanda | הפנדה האדומה אינה דוב וקרובה יותר לדביבון | [Wikipedia][16] | תואם: משפחה משלה, בקבוצה של הדביבונים והסמורים |
 | סרטון הדוב | בקיץ אוכל עשב, שורשים ופירות יער | [NPS][17] | תואם, לפי תקציר חיפוש |
+| pyramids-tomb | הפירמידות: "לפני יותר מארבעת אלפים שנה, קברים של מלכים". הפירמידה הגדולה נבנתה סביב 2600 לפנה"ס, כקבר לפרעה חופו | [Wikipedia][18] | תואם |
+| pyramids-tallest | "הבניין הגבוה בעולם במשך יותר משלושת אלפים שנה". 146.6 מ', המבנה הגבוה בעולם יותר מ-3,700 שנה | [Wikipedia][18] | תואם |
+| pyramids-hieroglyphs | הירוגליפים: כתב של ציורים. סימנים בצורת חפצים ובעלי חיים; חלקם מייצגים צלילים. "כתבו בציורים" הוא פישוט | [Wikipedia][19] | תואם, בפישוט |
+| pyramids-sphinx | הספינקס: גוף אריה, ראש אדם, מסלע אחד. פסל אחד חצוב מסלע האם | [Wikipedia][20] | תואם |
+| pyramids-workers | הפועלים גרו בעיר קרובה, עם מאפייה. הארכאולוג Mark Lehner: עיר פועלים ליד הפירמידות, ובה המאפייה העתיקה ביותר שנמצאה במצרים; הבונים לא היו עבדים | [Harvard Magazine][21] | תואם |
+| pyramids-maya | פירמידות המאיה: מדרגות, ועל רבות מהן מקדש. פירמידות מדורגות במסו-אמריקה, רבות עם מקדש בראשן | [Wikipedia][22] | תואם |
 
 הניקוד והניסוח טרם נבדקו בידי אדם.
 
@@ -59,6 +65,11 @@
 [15]: https://en.wikipedia.org/wiki/Giant_panda
 [16]: https://en.wikipedia.org/wiki/Red_panda
 [17]: https://www.nps.gov/subjects/bears/brown-bears.htm
+[18]: https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza
+[19]: https://en.wikipedia.org/wiki/Egyptian_hieroglyphs
+[20]: https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza
+[21]: https://www.harvardmagazine.com/2003/07/who-built-the-pyramids-html
+[22]: https://en.wikipedia.org/wiki/Mesoamerican_pyramids
 
 ## מרשם מדיה
 | קובץ | תיאור | מקור | רישיון |
@@ -82,6 +93,9 @@
 | assets/video/bear-film.* | סרט מונפש ותמונת פתיחה | כנ"ל; בסרט משולבת הקלטת NPS | של הפרויקט |
 | assets/audio/fact-bear-*, bear-sums, bear-ask-*, bear-right-*, bear-miss, bear-done והקריינות בסרט הדוב | דיבור שנוצר במחשב בקולו של המשתמש, לבקשתו | כמו בלוויתן | של הפרויקט |
 | assets/audio/bear-call.m4a | הקלטה אמיתית של אימא דובה וגורים, פארק דנאלי, אלסקה. נחתכה ועוצמתה הותאמה | [NPS Sound Gallery](https://www.nps.gov/subjects/sound/sounds-bearcubs.htm), קרדיט: NPS | נחלת הכלל, לפי האתר |
+| assets/pyramids*.svg, assets/fact-pyramids-*.svg | איורי הפירמידות, אבני המשחק, הספינקס והכרטיסים | נוצרו בקוד עבור הפרויקט (Claude), מתוך tools/film/pyramids.py | של הפרויקט |
+| assets/video/pyramids-film.* | סרט מונפש ותמונת פתיחה | כנ"ל. סימני הכתב המצריים וסימני המאיה הם ציורים מקוריים ופשוטים, לא העתק של כתובת אמיתית | של הפרויקט |
+| assets/audio/fact-pyramids-*, pyramids-hello, pyramids-build, pyramids-hint, pyramids-done והקריינות בסרט הפירמידות | דיבור שנוצר במחשב בקולו של המשתמש, לבקשתו | כמו בלוויתן | של הפרויקט |
 | קווי החוף במפות הסרט | נתוני מפה 1:50m | [Natural Earth](https://www.naturalearthdata.com) | נחלת הכלל |
 
 אין בפרויקט צילומים, מוזיקה או גופנים חיצוניים. ההקלטות החיצוניות היחידות הן קול הלוויתן, קול הפינגווינים וקול הדובים. הכיתוב בסרט צויר בגופן DejaVu Sans. סמלי האמוג'י מוצגים מגופן המכשיר.

@@ -157,7 +157,43 @@ window.HABITATS = [
   { id: 'mountains', name: 'הָרִים', icon: '⛰️' }
 ];
 // Places, shaped like the animals but with a `continent` instead of a `habitat`. A continent without places is shown as coming later.
-window.PLACES = [];
+window.PLACES = [
+  {
+    id: 'pyramids',
+    name: 'פִּירָמִידוֹת',
+    title: 'הַפִּירָמִידוֹת',
+    continent: 'africa',
+    image: 'assets/pyramids.svg',
+    imageAlt: 'איור של פירמידות במדבר, הספינקס וגמל',
+    call: { src: 'assets/audio/pyramids-hello.m4a', label: 'מה זה? הקראה', note: 'הַפִּירָמִידוֹת שֶׁל מִצְרַיִם. בּוֹאוּ נְגַלֶּה מִי בָּנָה אוֹתָן, וְאֵיךְ!' },
+    video: { title: 'הַסּוֹד שֶׁל הַפִּירָמִידוֹת', duration: 'כִּשְׁתֵּי דַּקּוֹת', credit: 'הקריינות נוצרה במחשב',
+      sources: [
+        { src: 'assets/video/pyramids-film.webm', type: 'video/webm; codecs="vp8, vorbis"' },
+        { src: 'assets/video/pyramids-film.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
+      ],
+      poster: 'assets/video/pyramids-film.jpg' },
+    // The building game: ten stones, rows of 4, 3, 2 and 1. `#` in stone is the sign drawn on it.
+    build: { title: 'בּוֹנִים פִּירָמִידָה', stone: 'assets/pyramids-stone-#.svg', signs: ['bird', 'water', 'eye', 'sun', 'snake', 'reed', 'house', 'sun', 'water', 'bird'],
+      ground: 'assets/pyramids-ground.svg', sun: 'assets/pyramids-sun.svg', cap: 'assets/pyramids-cap.svg', sphinx: 'assets/pyramids-sphinx.svg', wink: 'assets/pyramids-sphinx-wink.svg',
+      say: 'בּוֹאוּ נִבְנֶה פִּירָמִידָה! גִּרְרוּ כָּל אֶבֶן לַמָּקוֹם שֶׁלָּהּ. מַתְחִילִים מִלְּמַטָּה, וְעוֹלִים לְמַעְלָה.', audio: 'assets/audio/pyramids-build.m4a',
+      hint: 'קֹדֶם שָׂמִים אֲבָנִים מִתַּחַת!', hintAudio: 'assets/audio/pyramids-hint.m4a',
+      done: 'כָּל הַכָּבוֹד! בְּנִיתֶם פִּירָמִידָה!', doneAudio: 'assets/audio/pyramids-done.m4a' },
+    facts: [
+      { id: 'pyramids-tomb', image: 'assets/fact-pyramids-tomb.svg', imageAlt: 'פירמידה, ובתוכה חדר עם ארון זהב של מלך', audio: 'assets/audio/fact-pyramids-tomb.m4a',
+        text: 'הַפִּירָמִידוֹת שֶׁל מִצְרַיִם נִבְנוּ לִפְנֵי יוֹתֵר מֵאַרְבַּעַת אֲלָפִים שָׁנָה. הֵן הָיוּ קְבָרִים שֶׁל מְלָכִים.' },
+      { id: 'pyramids-tallest', image: 'assets/fact-pyramids-tallest.svg', imageAlt: 'פירמידה ענקית עם כתר, ולידה בתים קטנים', audio: 'assets/audio/fact-pyramids-tallest.m4a',
+        text: 'הַפִּירָמִידָה הַגְּדוֹלָה הָיְתָה הַבִּנְיָן הַגָּבוֹהַּ בָּעוֹלָם בְּמֶשֶׁךְ יוֹתֵר מִשְּׁלוֹשֶׁת אֲלָפִים שָׁנָה!' },
+      { id: 'pyramids-hieroglyphs', image: 'assets/fact-pyramids-hieroglyphs.svg', imageAlt: 'מצרי קדום מצייר על קיר ציפור, עין, נחש, מים ושמש', audio: 'assets/audio/fact-pyramids-hieroglyphs.m4a',
+        text: 'הַמִּצְרִים הַקְּדוּמִים כָּתְבוּ בְּצִיּוּרִים. לַכְּתָב הַזֶּה קוֹרְאִים הִירוֹגְלִיפִים.' },
+      { id: 'pyramids-sphinx', image: 'assets/fact-pyramids-sphinx.svg', imageAlt: 'הספינקס: פסל עם גוף של אריה וראש של אדם', audio: 'assets/audio/fact-pyramids-sphinx.m4a',
+        text: 'לַסְּפִינְקְס יֵשׁ גּוּף שֶׁל אַרְיֵה וְרֹאשׁ שֶׁל אָדָם. פִּסְּלוּ אוֹתוֹ מִתּוֹךְ סֶלַע אֶחָד עֲנָקִי.' },
+      { id: 'pyramids-workers', image: 'assets/fact-pyramids-workers.svg', imageAlt: 'שני פועלים מצרים מחזיקים לחם ליד תנור', audio: 'assets/audio/fact-pyramids-workers.m4a',
+        text: 'הַפּוֹעֲלִים שֶׁבָּנוּ אֶת הַפִּירָמִידוֹת גָּרוּ בְּעִיר קְרוֹבָה. הָיְתָה שָׁם אֲפִלּוּ מַאֲפִיָּה שֶׁל לֶחֶם!' },
+      { id: 'pyramids-maya', image: 'assets/fact-pyramids-maya.svg', imageAlt: 'פירמידת מדרגות עם מקדש בראשה, בתוך ג\'ונגל', audio: 'assets/audio/fact-pyramids-maya.m4a',
+        text: 'גַּם בְּנֵי הַמָּאיָה, בְּאָמֶרִיקָה, בָּנוּ פִּירָמִידוֹת. לַפִּירָמִידוֹת שֶׁלָּהֶם הָיוּ מַדְרֵגוֹת, וְעַל רַבּוֹת מֵהֶן עָמַד מִקְדָּשׁ.' }
+    ]
+  }
+];
 window.CONTINENTS = [
   { id: 'africa', name: 'אַפְרִיקָה', icon: '🌍' },
   { id: 'asia', name: 'אַסְיָה', icon: '🏯' },

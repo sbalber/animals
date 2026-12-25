@@ -8,23 +8,30 @@ function load(files, extra = {}) {
   files.forEach(f => vm.runInContext(read(f), c));
   return c;
 }
-const c = load(['data/animals.js', 'js/puzzle.js', 'js/dive.js']);
+const c = load(['data/animals.js', 'js/puzzle.js', 'js/dive.js', 'js/build.js']);
 const voweled = (id, text) => { for (const word of text.match(/[א-ת\u05b0-\u05c7]+/g)) assert(/[\u05b0-\u05bc\u05c1\u05c2]/.test(word), `${id}: no vowel marks in ${word}`); };
 
 for (const a of c.ANIMALS.concat(c.PLACES)) {
   assert(a.habitat ? c.HABITATS.some(h => h.id === a.habitat) : c.CONTINENTS.some(h => h.id === a.continent), a.id + ': unknown habitat or continent');
-  for (const f of [a.image, a.call.src, a.puzzle?.image, a.dots?.image, a.dots?.audio, a.dots?.doneAudio, ...(a.dive ? [a.dive.image, a.dive.penguin, a.dive.fish, a.dive.chick, a.dive.adult, a.dive.audio, a.dive.doneAudio, ...a.dive.words.map((_, i) => a.dive.wordsAudio.replace('#', i + 1))] : []), ...(a.sums ? [...a.sums.cards.map(x => x.image), a.sums.audio, a.sums.missAudio, a.sums.doneAudio, ...a.sums.asks.map((_, i) => a.sums.asksAudio.replace('#', i + 1)), ...a.sums.rights.map((_, i) => a.sums.rightsAudio.replace('#', i + 1))] : []), ...a.video.sources.map(s => s.src), a.video.poster, ...a.facts.flatMap(x => [x.image, x.audio])].filter(Boolean)) assert(fs.existsSync(path.join(root, f)), 'missing ' + f);
+  for (const f of [a.image, a.call.src, a.puzzle?.image, a.dots?.image, a.dots?.audio, a.dots?.doneAudio, ...(a.dive ? [a.dive.image, a.dive.penguin, a.dive.fish, a.dive.chick, a.dive.adult, a.dive.audio, a.dive.doneAudio, ...a.dive.words.map((_, i) => a.dive.wordsAudio.replace('#', i + 1))] : []), ...(a.sums ? [...a.sums.cards.map(x => x.image), a.sums.audio, a.sums.missAudio, a.sums.doneAudio, ...a.sums.asks.map((_, i) => a.sums.asksAudio.replace('#', i + 1)), ...a.sums.rights.map((_, i) => a.sums.rightsAudio.replace('#', i + 1))] : []), ...(a.build ? [a.build.ground, a.build.sun, a.build.cap, a.build.sphinx, a.build.wink, a.build.audio, a.build.hintAudio, a.build.doneAudio, ...a.build.signs.map(x => a.build.stone.replace('#', x))] : []), ...a.video.sources.map(s => s.src), a.video.poster, ...a.facts.flatMap(x => [x.image, x.audio])].filter(Boolean)) assert(fs.existsSync(path.join(root, f)), 'missing ' + f);
   for (const f of a.facts) {
     assert(f.imageAlt, f.id + ': no alt text');
     voweled(f.id, f.text);
   }
-  assert.equal([a.puzzle, a.dots, a.dive, a.sums].filter(Boolean).length, 1, a.id + ': needs exactly one game');
+  assert.equal([a.puzzle, a.dots, a.dive, a.sums, a.build].filter(Boolean).length, 1, a.id + ': needs exactly one game');
   if (a.dive) {
     assert.equal(a.dive.words.length, a.dive.count); [a.dive.title, a.dive.say, a.dive.done, ...a.dive.words].forEach(t => voweled(a.id, t));
     for (const rnd of [() => 0, () => .999, Math.random, Math.random, Math.random]) {
       const p = c.Dive.spots(a.dive.count, rnd); assert.equal(p.length, a.dive.count);
       p.forEach(([x, y], i) => { assert(x > .08 && x < .92 && y > .42 && y < .86, 'fish outside the sea'); p.slice(0, i).forEach(q => assert(Math.hypot(q[0] - x, (q[1] - y) * .75) > .1, 'fish too close')); });
     }
+  }
+  if (a.build) {
+    const { places, tray, size: [w, h, sw, sh] } = c.Build, p = places(), box = q => assert(q.x >= 0 && q.y >= 0 && q.x + sw <= w && q.y + sh <= h, 'outside the board'), apart = (q, r) => Math.abs(q.x - r.x) >= sw || Math.abs(q.y - r.y) >= sh;
+    assert.deepEqual([0, 1, 2, 3].map(r => p.filter(q => q.row === r).length), [4, 3, 2, 1]); assert.equal(a.build.signs.length, p.length);
+    p.forEach((q, i) => { assert.equal(q.under.length, q.row ? 2 : 0); q.under.forEach(u => assert(p[u].row === q.row - 1 && p[u].y === q.y + sh && Math.abs(p[u].x - q.x) === sw / 2, 'no support')); p.slice(0, i).forEach(r => assert(apart(q, r))); });
+    const all = p.concat(a.build.signs.map((_, i) => tray(i))); all.forEach((q, i) => { box(q); all.slice(0, i).forEach(r => assert(apart(q, r), 'stones overlap')); });
+    [a.build.title, a.build.say, a.build.hint, a.build.done].forEach(t => voweled(a.id, t));
   }
   if (a.sums) {
     const { cards, tasks, asks, rights } = a.sums, n = Object.fromEntries(cards.map(x => [x.id, x.n])), words = { 2: 'שְׁתַּיִם', 3: 'שָׁלוֹשׁ', 4: 'אַרְבַּע', 7: 'שֶׁבַע', 9: 'תֵּשַׁע' };

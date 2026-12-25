@@ -15,7 +15,8 @@ const GAMES = {
   puzzle: { start: startPuzzle, invite: 'הַרְכִּיבוּ אֶת הַפָּאזֶל' },
   dots: { start: startDots, invite: 'חַבְּרוּ אֶת הַנְּקֻדּוֹת' },
   dive: { start: startDive, invite: 'עִזְרוּ לַפִּינְגְּוִין לִתְפֹּס דָּגִים' },
-  sums: { start: startSums, invite: 'פִּתְרוּ חֲמִשָּׁה תַּרְגִּילִים' }
+  sums: { start: startSums, invite: 'פִּתְרוּ חֲמִשָּׁה תַּרְגִּילִים' },
+  build: { start: startBuild, invite: 'בְּנוּ פִּירָמִידָה' }
 };
 const gameOf = a => Object.keys(GAMES).find(k => a[k]);
 let tab = 'video', factIndex = 0, bigText = false, hint = true;
@@ -129,6 +130,20 @@ function startDive(animal) {
     onStart() { Voice.say(d.say, d.audio); },
     onCatch(k) { show(k); note.textContent = d.words[k - 1]; Voice.say(d.words[k - 1], d.wordsAudio.replace('#', k)); },
     onDone() { celebrate(animal, note, d.done, d.doneAudio); }
+  });
+}
+
+function startBuild(item) {
+  const count = app.querySelector('#puzzle-count'), note = app.querySelector('#puzzle-note'), b = item.build;
+  const show = k => { count.textContent = `🧱 ${k} מִתּוֹךְ ${b.signs.length}`; };
+  show(0);
+  // The longest message keeps its room, so the board stays still during play.
+  note.textContent = b.say;
+  note.style.minHeight = note.offsetHeight + 'px';
+  Build.mount(app.querySelector('#build'), b, {
+    onLay(k) { show(k); note.textContent = '⭐ יֹפִי!'; },
+    onHint() { note.textContent = b.hint; Voice.say(b.hint, b.hintAudio); },
+    onDone() { celebrate(item, note, b.done, b.doneAudio); }
   });
 }
 

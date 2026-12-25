@@ -139,3 +139,38 @@ nav #mute{flex:0 0 52px;padding:0;width:52px;font-size:22px}
 .stars i.earned{filter:none;opacity:1;display:inline-block;animation:pop .5s ease-out}
 @keyframes count-me{to{transform:scale(1.5)}}
 @media(max-width:550px){.panel:has(.sums){padding:14px 10px}}
+
+/* v1.0: build a pyramid */
+.panel:has(.build){overflow-anchor:none}
+.build{margin-top:16px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.build-board{direction:ltr;position:relative;aspect-ratio:var(--ratio);width:min(100%,max(300px,calc((100vh - 150px)*var(--ratio))));margin-inline:auto;background:linear-gradient(#47408a,#c0719a 34%,#ffb870 56%);border-radius:12px;box-shadow:0 0 0 4px #c29a4b;overflow:hidden}
+.build-board img{display:block;width:100%;pointer-events:none}
+.build-day{position:absolute;inset:0;background:linear-gradient(#74c4ea,#fdf1d2 56%);opacity:0;transition:opacity 2.4s}
+.build-board .build-sun{position:absolute;width:24%;left:4%;top:56%;transition:top 2.6s ease-out}
+.build-layer{position:absolute;inset:0;height:100%}
+.build-cap{opacity:0;transition:opacity 1.2s .3s}
+.build-board .build-stone,.build-board .build-place{position:absolute;width:19%;height:13.54%;min-width:0;min-height:0;padding:0;border:0;border-radius:6px;background:none;opacity:1}
+.build-place{box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
+.build-board .build-place.open{background:rgba(255,248,226,.34);box-shadow:none;outline:3px dashed #fff;outline-offset:-5px;cursor:pointer}
+.build-board .build-place:disabled{visibility:hidden}
+.build-stone{cursor:grab;touch-action:none;transition:left .3s,top .3s}
+.build-stone img{height:100%}
+.build-stone.held{transition:none;z-index:3;cursor:grabbing;transform:scale(1.06);filter:drop-shadow(0 6px 5px rgba(70,40,10,.45))}
+.build-stone.picked{z-index:2;box-shadow:0 0 0 4px #fff,0 0 0 8px #d2452f}
+.build-stone.laid{pointer-events:none}
+.build-board .build-stone:focus-visible,.build-board .build-place:focus-visible{outline:4px solid #1d4f7a;outline-offset:1px;z-index:2}
+.build-board .build-place.need{animation:build-need .5s ease-in-out 3 alternate}
+.build-stone.nudge{animation:build-nudge .25s ease-in-out 4 alternate}
+.build-sphinx{position:absolute;left:18%;top:101%;width:64%;transition:top 1.6s ease-out 1.2s}
+.build-sphinx .build-wink{position:absolute;inset:0;visibility:hidden}
+.build-board.done{animation:none}
+.done .build-day,.done .build-cap{opacity:1}
+.build-board.done .build-sun{top:3%}
+.done .build-sphinx{top:75.5%}
+.done .build-wink{animation:build-wink 2.4s steps(1) 3.2s 3}
+@keyframes build-need{to{background:#ffdf6b;box-shadow:0 0 0 6px #ffc93f}}
+@keyframes build-nudge{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes build-wink{0%{visibility:visible}35%,100%{visibility:hidden}}
+@media(max-width:550px){.panel:has(.build){padding:14px 10px}}
+@media(max-width:360px){.panel:has(.build){padding:14px 5px}}
+@media(prefers-reduced-motion:reduce){.build-stone,.build-sun,.build-day,.build-cap,.build-sphinx{transition:none!important}.build-board .build-place.need{animation:none;background:#ffdf6b}.build-stone.nudge{animation:none}}
