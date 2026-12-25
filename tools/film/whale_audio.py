@@ -30,7 +30,8 @@ def soundtrack(name, first, last, call):
     """Lay every breath, the animal's call and the music into out/<name>-sound.wav; also writes <name>_timing.json."""
     B = {(k, i): breath(f'{k}-{i}') for k in range(first, last + 1) for i in range(20) if os.path.exists(f'{V}{k}-{i}.npz')}
     json.dump({str(k): [round(len(B[j]) / R, 3) for j in B if j[0] == k] for k in range(first, last + 1)}, open(f'{HERE}/{name}_timing.json', 'w'))
-    T = importlib.import_module(name + '_timeline'); N = int(T.END * R); voice = np.zeros(N)
+    T = importlib.reload(importlib.import_module(name + '_timeline'))  # read again: the caller may have loaded it with the old lengths
+    N = int(T.END * R); voice = np.zeros(N)
     for j, y in B.items(): i = int(T.START[j] * R); voice[i:i + len(y)] += y
     i = int(T.AT['song'] * R); voice[i:i + len(call)] += call; quiet = np.zeros(N); quiet[i - R // 2:i + len(call)] = 1
     active = uniform_filter1d((np.abs(voice) > .01).astype(float), R // 2) > .02

@@ -10,3 +10,5 @@ gst-launch-1.0 -q webmmux name=m ! filesink location=$OUT.webm \
 ffmpeg -v error -y -i $IN -i out/$SOUND -map 0:v -map 1:a -c:v copy -tag:v vp09 -c:a aac -b:a 128k -movflags +faststart -map_metadata -1 $OUT.mp4
 [ -z "$2" ] || ffmpeg -v error -y -ss $2 -i $IN -frames:v 1 -q:v 4 ../assets/video/$1-film.jpg
 wait
+# The picture and the sound must be equally long; if not, the soundtrack was built with old timing.
+ffprobe -v error -show_entries stream=duration -of csv=p=0 $OUT.mp4 | awk '{d[NR]=$1} END{x=d[1]-d[2]; if(x<0)x=-x; if(x>.5){print "picture and sound differ by " x " s"; exit 1}}'
