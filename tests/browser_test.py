@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Real-browser checks in headless Firefox. Needs firefox and the Python package websocket-client.
 
-usage: browser_test.py layout|flow|whale|penguin|dive|bear|sums|build|brush|hop|drift|trip [--shots DIR] [--width N]   (layout takes one width, so that five can run side by side)
+usage: browser_test.py layout|flow|whale|penguin|dive|bear|sums|build|brush|hop|drift|trip|opossum|jaguar|tarantula|rabbit|colosseum|temple [--shots DIR] [--width N]   (layout takes one width, so that five can run side by side)
 """
 import base64, functools, http.server, json, os, shutil, socket, subprocess, sys, tempfile, threading, time
 import websocket
@@ -112,7 +112,7 @@ FILM = "new Promise(ok=>{setTimeout(()=>ok('no answer in 10 seconds'),10000);con
 
 
 def layout(b):
-    routes = ['home', 'habitats', 'countries', 'habitat/desert', 'album', 'trip', 'animal/camel', 'animal/camel+game', 'animal/camel+facts', 'animal/kangaroo', 'animal/kangaroo+game', 'animal/kangaroo+facts', 'habitat/sea', 'animal/whale', 'animal/whale+game', 'animal/whale+facts', 'habitat/polar', 'animal/penguin', 'animal/penguin+game', 'animal/penguin+facts', 'habitat/forest', 'animal/bear', 'animal/bear+game', 'animal/bear+facts', 'habitat/savanna', 'animal/hippo', 'animal/hippo+game', 'animal/hippo+facts', 'continent/africa', 'animal/pyramids', 'animal/pyramids+game', 'animal/pyramids+facts', 'continent/world', 'animal/continents', 'animal/continents+game', 'animal/continents+facts']
+    routes = ['home', 'habitats', 'countries', 'habitat/desert', 'album', 'trip', 'animal/camel', 'animal/camel+game', 'animal/camel+facts', 'animal/kangaroo', 'animal/kangaroo+game', 'animal/kangaroo+facts', 'habitat/sea', 'animal/whale', 'animal/whale+game', 'animal/whale+facts', 'habitat/polar', 'animal/penguin', 'animal/penguin+game', 'animal/penguin+facts', 'habitat/forest', 'animal/bear', 'animal/bear+game', 'animal/bear+facts', 'habitat/savanna', 'animal/hippo', 'animal/hippo+game', 'animal/hippo+facts', 'continent/africa', 'animal/pyramids', 'animal/pyramids+game', 'animal/pyramids+facts', 'habitat/field', 'continent/europe', 'continent/asia', *['animal/%s%s' % (n, t) for n in ('opossum', 'tarantula', 'jaguar', 'rabbit', 'colosseum', 'temple') for t in ('', '+game', '+facts')], 'continent/world', 'animal/continents', 'animal/continents+game', 'animal/continents+facts']
     for w, h in [(320, 640), (390, 844), (768, 1024), (1024, 768), (1366, 768)]:
         if WIDTH and w != WIDTH: continue
         b.size(w, h)
@@ -513,7 +513,7 @@ def trip(b):
             time.sleep(.05)
         return False
     ready = "!!document.querySelector('.trip-game.ready')"; card = "document.querySelector('.trip-card.open[data-question]')"; at = "(()=>{const p=document.querySelector('.trip-pawn');return Trip.way.findIndex(([x,y])=>p.style.left===x+'px'&&p.style.top===y+'px')})()"; level = "+document.querySelector('.trip-volcano').dataset.level"
-    def face(i): J('(Trip.rnd=()=>%f,1)' % ((i + .5) / 6))   # 0-3 are the numbers 1-4, 4 is the question, 5 is the X
+    def face(i): J('(Trip.rnd=()=>%f,1)' % ((i + .5) / 7))   # 0-3 are the numbers 1-4, 4 is the question, 5 and 6 are the X
     def heard(n): return J("played.includes('assets/audio/trip-%s.m4a')" % n)
     def open_(calm=False): b.go('trip'); J(FAKE); J("(window.matchMedia=()=>({matches:%s}),document.querySelector('[data-act=restart]').click(),document.querySelector('.trip').scrollIntoView({block:'center'}),1)" % ('true' if calm else 'false'))
     def answer(kind, right=True):
@@ -546,7 +546,7 @@ def trip(b):
             time.sleep(.12)
         check('the trip ends in Antarctica', until("!!document.querySelector('.trip-game.won')") and J(at) == 30 and until("!!document.querySelector('.puzzle-note .action')") and heard('win') and asked > 0, 'square %s, %d questions' % (J(at), asked)); time.sleep(1); b.shot('trip-won-%d' % w); b.click('.trip-again', kind); check('another trip can start', J("document.querySelectorAll('[data-pawn]').length===4"))
         # Every question fits its card, with large answers and pictures that load.
-        bad = J("""(async()=>{const bad=[],all=TRIP.questions,pause=ms=>new Promise(r=>setTimeout(r,ms));Trip.rnd=()=>.75;
+        bad = J("""(async()=>{const bad=[],all=TRIP.questions,pause=ms=>new Promise(r=>setTimeout(r,ms));Trip.rnd=()=>.64;
           for(const q of all){TRIP.questions=[q];document.querySelector('[data-act=restart]').click();document.querySelector('[data-pawn=dog]').click();document.querySelector('.trip-die').click();for(let i=0;i<60&&!%s;i++)await pause(15);
             const c=%s,look=t=>{const r=c.getBoundingClientRect();for(const e of c.querySelectorAll('button,h3,p,img,.trip-emoji')){if(getComputedStyle(e).display==='none'||!e.offsetParent)continue;const x=e.getBoundingClientRect();if(x.left<r.left-1||x.right>r.right+1||x.top<r.top-1||x.bottom>r.bottom+1||e.scrollWidth>e.clientWidth+2&&e.clientWidth||e.tagName==='BUTTON'&&(x.width<47.5||x.height<47.5))bad.push(q.id+' '+t+' '+e.className+e.tagName)}};
             if(!c){bad.push(q.id+' did not open');continue}
@@ -567,7 +567,9 @@ def trip(b):
 profile = tempfile.mkdtemp(prefix='animals-test-')
 b = Browser(profile)
 try:
-    {'layout': layout, 'flow': flow, 'whale': whale, 'penguin': penguin, 'dive': dive, 'bear': bear, 'sums': sums, 'build': build, 'brush': brush, 'hop': hop, 'drift': drift, 'trip': trip}[PART](b)
+    if os.path.exists(os.path.join(ROOT, 'tests/parts', PART + '.py')):   # the pages of 1.3: each file has run(T, b), where T is this file
+        sys.path.insert(0, os.path.join(ROOT, 'tests/parts')); __import__(PART).run(sys.modules['__main__'], b)
+    else: {'layout': layout, 'flow': flow, 'whale': whale, 'penguin': penguin, 'dive': dive, 'bear': bear, 'sums': sums, 'build': build, 'brush': brush, 'hop': hop, 'drift': drift, 'trip': trip}[PART](b)
     check('no script errors', not b.errors, str(b.errors))
 finally:
     b.close(); shutil.rmtree(profile, ignore_errors=True)

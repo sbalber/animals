@@ -69,6 +69,48 @@
 | בית המקדש עמד בירושלים לפני אלפיים שנה; הכותל הוא חלק מהחומה שסביב הר הבית | [Wikipedia](https://en.wikipedia.org/wiki/Western_Wall), [Chabad.org](https://www.chabad.org/article.aspx?aid=6224524) | תואם, לפי תקציר חיפוש: הכותל הוא קיר תמך של ההר ולא קיר של המקדש |
 | הודו הייתה אי גדול לפני שהתנגשה באסיה | [USGS][42], [Geological Society][43] | תואם, לפי תקציר חיפוש: לפני כ-225 מיליון שנה, ליד אוסטרליה |
 
+## כרטיסי גרסה 1.3
+הטענות שבסרטים מופיעות, עם מקור לכל אחת, בטבלה שבכל תסריט: opossum, jaguar, tarantula, rabbit, colosseum, temple. רוב המקורות נקראו דרך תקצירי חיפוש.
+
+| כרטיס | טענה | מקור | מצב |
+|---|---|---|---|
+| opossum-kangaroo | האופוסום והקנגורו הם חיות כיס | [Florida Museum](https://www.floridamuseum.ufl.edu/science/uncovering-the-ancient-origins-of-modern-opossum) | תואם. "קרובי משפחה" במובן רחב: שתי קבוצות נפרדות של חיות כיס |
+| opossum-bridge | הגיע צפונה אחרי שנוצר הגשר של פנמה | [Florida Museum](https://www.floridamuseum.ufl.edu/science/uncovering-the-ancient-origins-of-modern-opossum) | תואם: הגשר נוצר לפני כ-3 מיליון שנה. בציור: מפה להמחשה |
+| opossum-bee | נולד בגודל של דבורה, זוחל לכיס | [Nature Conservancy](https://blog.nature.org/2021/05/11/strange-and-surprising-facts-about-opossums) | תואם |
+| opossum-back | הגורים רוכבים על הגב | [Missouri MDC](https://mdc.mo.gov/blogs/discover-nature-notes/missouris-marsupial-moms-0) | תואם: אחרי כחודשיים בכיס |
+| opossum-play | נופל ולא זז כשהוא נבהל | [Nature Conservancy](https://blog.nature.org/2021/05/11/strange-and-surprising-facts-about-opossums) | תואם: תגובה שאינה בשליטתו |
+| opossum-teeth | חמישים שיניים | [Nature Conservancy](https://blog.nature.org/2021/05/11/strange-and-surprising-facts-about-opossums), [Mass.gov](https://www.mass.gov/news/opossum-more-like-op-awesome) | תואם |
+| jaguar-biggest | החתול הגדול ביותר באמריקה | [Wikipedia](https://en.wikipedia.org/wiki/Jaguar) | תואם |
+| jaguar-bridge | האבות באו מאסיה על גשר יבשתי | [Florida Museum](https://www.floridamuseum.ufl.edu/florida-vertebrate-fossils/species/panthera-onca/) | תואם. המקור מסויג ("נראה ש..."); הכרטיס מפשט |
+| jaguar-spots | לכל יגואר דוגמה משלו | [Live Science](https://www.livescience.com/animals/cats/whats-the-difference-between-a-leopard-and-a-jaguar) | תואם |
+| jaguar-swim | שוחה מצוין ותופס דגים | [Cat Specialist Group](https://www.catsg.org/living-species-jaguar) | תואם |
+| jaguar-black | גם ליגואר שחור יש כתמים | [Panthera](https://panthera.org/blog-post/wild-cats-101-jaguars-vs-leopards) | תואם |
+| jaguar-cubs | עם אימא בערך שנה וחצי | [San Diego Zoo](https://ielc.libguides.com/sdzg/factsheets/jaguar/reproduction) | תואם: שנה וחצי עד שנתיים |
+| tarantula-legs | שמונה רגליים, שעירות | [Desert Museum](https://www.desertmuseum.org/kids/oz/long-fact-sheets/tarantula) | תואם |
+| tarantula-burrow | מחילה מרופדת בקורים | [National Geographic](https://www.nationalgeographic.com/animals/invertebrates/facts/tarantulas) | תואם. לא כל המינים: יש גם מינים שחיים על עצים |
+| tarantula-hair | שמונה עיניים, ראייה חלשה, השערות מרגישות רעידות | [Live Science](https://www.livescience.com/39963-tarantula.html) | תואם |
+| tarantula-molt | מחליפה את הקליפה כשהיא גדלה | [National Geographic](https://www.nationalgeographic.com/animals/invertebrates/facts/tarantulas) | תואם |
+| tarantula-old | המשפחה חייתה בימי הדינוזאורים | [Carnegie Mellon](https://www.cmu.edu/news/stories/archives/2021/april/tarantulas-traced-to-cretaceous.html) | תואם: כ-120 מיליון שנה |
+| tarantula-giant | הגדולה בעולם חיה בדרום אמריקה, כמו צלחת | [Discover Wildlife](https://www.discoverwildlife.com/animal-facts/insects-invertebrates/goliath-tarantula) | תואם: הגדולה ביותר לפי משקל |
+| rabbit-old | גומפוס, קרוב קדום, מונגוליה, 55 מיליון שנה, "כנראה קפץ" | [Science 2005](https://ui.adsabs.harvard.edu/abs/2005Sci...307.1091A/abstract), [bdnews24](https://bdnews24.com/world/oldest-fossil-rabbit-unearthed) | תואם, לפי תקציר ודיווח עיתונאי; המאמר עצמו לא נקרא |
+| rabbit-teeth | לא מכרסם; שתי שיניים קטנות נוספות | [Iowa DNR](https://www.iowadnr.gov/news-release/2016-10-05/8-cool-things-you-should-know-about-rabbits) | תואם |
+| rabbit-grow | השיניים גדלות כל החיים | [Skansen](https://skansen.se/en/mellerud-rabbit/) | תואם |
+| rabbit-city | חיים ביחד במחילות עם חדרים ויציאות | [Skansen](https://skansen.se/en/mellerud-rabbit/), [Wikipedia](https://en.wikipedia.org/wiki/European_rabbit) | תואם. לא כל הארנביים חיים במחילות |
+| rabbit-thump | דופק ברגל ומזהיר | [Scottish SPCA](https://www.scottishspca.org/advice/rabbits/why-do-rabbits-thump/) | תואם |
+| rabbit-kits | הגורים נולדים בלי פרווה ובעיניים עצומות | [Iowa DNR](https://www.iowadnr.gov/news-release/2016-10-05/8-cool-things-you-should-know-about-rabbits) | תואם |
+| colosseum-old | נבנה לפני כמעט אלפיים שנה | [Wikipedia](https://en.wikipedia.org/wiki/Colosseum) | תואם: בערך בשנים 72 עד 80 |
+| colosseum-seats | מקום לחמישים אלף איש | [Wikipedia](https://en.wikipedia.org/wiki/Colosseum) | תואם: ההערכות נעות בין 50 ל-80 אלף |
+| colosseum-ticket | כניסה בחינם, כרטיס עם מספר, ומספר מעל הקשת | [Smithsonian](https://www.smithsonianmag.com/smart-news/please-find-your-seats-evidence-seating-plan-discovered-colosseum-180954023/), [Gizmodo](https://gizmodo.com/pottery-shards-were-the-first-ever-ticket-stubs-5905254) | תואם |
+| colosseum-shade | מלחים פתחו בד לצל | [the-colosseum.net](https://the-colosseum.net/wp/?p=67) | תואם |
+| colosseum-lift | מעליות ודלתות ברצפה | [the-colosseum.net](https://the-colosseum.net/wp/?p=67) | תואם |
+| colosseum-arch | האבן שבאמצע הקשת היא אבן הראש | [Wikipedia](https://en.wikipedia.org/wiki/Keystone_(architecture)) | ידע כללי; הדף לא נקרא |
+| temple-first | לפי התנ"ך, שלמה בנה את הבית הראשון | [World History](https://www.worldhistory.org/article/852/the-temple-in-jerusalem/) | תואם. נאמר "בתנ"ך כתוב" |
+| temple-herod | הורדוס הגדיל את הבית השני והקיף אותו בקירות | [Wikipedia](https://en.wikipedia.org/wiki/Second_Temple) | תואם. הקירות מקיפים את ההר |
+| temple-trip | עלייה לרגל בפסח, שבועות וסוכות | [Wikipedia](https://en.wikipedia.org/wiki/Second_Temple) | תואם |
+| temple-music | הלוויים שרו וניגנו בנבלים ובכינורות | [Sefaria](https://www.sefaria.org/sheets/376525) | תואם |
+| temple-menorah | מנורה עם שבעה קנים, סמל מדינת ישראל | [Smarthistory](https://smarthistory.org/?p=5238), [Wikipedia](https://en.wikipedia.org/wiki/Emblem_of_Israel) | תואם. הסמל: ידע כללי; הדף לא נקרא |
+| temple-wall | הכותל הוא חלק מהקיר שהקיף את הר הבית | [Wikipedia](https://en.wikipedia.org/wiki/Western_Wall) | תואם |
+
 הניקוד והניסוח טרם נבדקו בידי אדם.
 
 ## תסריט הסרטון
@@ -163,6 +205,26 @@
 | assets/audio/fact-continents-*, continents-hello, continents-join, continents-name-*, continents-hint, continents-done והקריינות בסרט היבשות | דיבור שנוצר במחשב בקולו של המשתמש, לבקשתו | כמו בלוויתן | של הפרויקט |
 | assets/trip-*.svg, assets/trip-map.webp, docs/big-trip-map.png | לוח "הטיול הגדול", החיילים, הר הגעש, הכדור הפורח ותמונות התחנות החדשות. ציור בית המקדש הוא להמחשה: אין תמונה שלו מזמנו | נוצרו בקוד עבור הפרויקט (Claude), מתוך tools/film/bigtrip.py ומציורי האפליקציה. קווי החוף: Natural Earth | של הפרויקט |
 | assets/audio/trip-* | דיבור שנוצר במחשב בקולו של המשתמש, לבקשתו | כמו בלוויתן | של הפרויקט |
+| assets/opossum*.svg, assets/fact-opossum-*.svg | איורי האופוסום, המשחק והכרטיסים | נוצרו בקוד עבור הפרויקט (Claude), מתוך tools/film/opossum.py | של הפרויקט |
+| assets/video/opossum-film.* | סרט מונפש ותמונת פתיחה | כנ"ל. במפות, אם יש: קווי חוף של Natural Earth; מפות העבר סכמטיות | של הפרויקט |
+| assets/audio/opossum-*, fact-opossum-* והקריינות בסרט | דיבור שנוצר במחשב בקולו של המשתמש, לבקשתו | כמו בלוויתן | של הפרויקט |
+| assets/jaguar*.svg, assets/fact-jaguar-*.svg | איורי היגואר, המשחק והכרטיסים | נוצרו בקוד עבור הפרויקט (Claude), מתוך tools/film/jaguar.py | של הפרויקט |
+| assets/video/jaguar-film.* | סרט מונפש ותמונת פתיחה | כנ"ל. במפות, אם יש: קווי חוף של Natural Earth; מפות העבר סכמטיות | של הפרויקט |
+| assets/audio/jaguar-*, fact-jaguar-* והקריינות בסרט | דיבור שנוצר במחשב בקולו של המשתמש, לבקשתו | כמו בלוויתן | של הפרויקט |
+| assets/tarantula*.svg, assets/fact-tarantula-*.svg | איורי הטרנטולה, המשחק והכרטיסים | נוצרו בקוד עבור הפרויקט (Claude), מתוך tools/film/tarantula.py | של הפרויקט |
+| assets/video/tarantula-film.* | סרט מונפש ותמונת פתיחה | כנ"ל. במפות, אם יש: קווי חוף של Natural Earth; מפות העבר סכמטיות | של הפרויקט |
+| assets/audio/tarantula-*, fact-tarantula-* והקריינות בסרט | דיבור שנוצר במחשב בקולו של המשתמש, לבקשתו | כמו בלוויתן | של הפרויקט |
+| assets/rabbit*.svg, assets/fact-rabbit-*.svg | איורי הארנבון, המשחק והכרטיסים | נוצרו בקוד עבור הפרויקט (Claude), מתוך tools/film/rabbit.py | של הפרויקט |
+| assets/video/rabbit-film.* | סרט מונפש ותמונת פתיחה | כנ"ל. במפות, אם יש: קווי חוף של Natural Earth; מפות העבר סכמטיות | של הפרויקט |
+| assets/audio/rabbit-*, fact-rabbit-* והקריינות בסרט | דיבור שנוצר במחשב בקולו של המשתמש, לבקשתו | כמו בלוויתן | של הפרויקט |
+| assets/colosseum*.svg, assets/fact-colosseum-*.svg | איורי הקולוסיאום, המשחק והכרטיסים | נוצרו בקוד עבור הפרויקט (Claude), מתוך tools/film/colosseum.py | של הפרויקט |
+| assets/video/colosseum-film.* | סרט מונפש ותמונת פתיחה | כנ"ל. במפות, אם יש: קווי חוף של Natural Earth; מפות העבר סכמטיות | של הפרויקט |
+| assets/audio/colosseum-*, fact-colosseum-* והקריינות בסרט | דיבור שנוצר במחשב בקולו של המשתמש, לבקשתו | כמו בלוויתן | של הפרויקט |
+| assets/temple*.svg, assets/fact-temple-*.svg | איורי בית המקדש, המשחק והכרטיסים. ציורי בית המקדש הם להמחשה: אין תמונה שלו מזמנו | נוצרו בקוד עבור הפרויקט (Claude), מתוך tools/film/temple.py | של הפרויקט |
+| assets/video/temple-film.* | סרט מונפש ותמונת פתיחה | כנ"ל. במפות, אם יש: קווי חוף של Natural Earth; מפות העבר סכמטיות | של הפרויקט |
+| assets/audio/temple-*, fact-temple-* והקריינות בסרט | דיבור שנוצר במחשב בקולו של המשתמש, לבקשתו | כמו בלוויתן | של הפרויקט |
+| assets/audio/rabbit-thump.m4a | דפיקות רגל סינתטיות, מוצגות עם "קול להמחשה" | נוצר בקוד עבור הפרויקט (Claude), מתוך tools/film/rabbit_audio.py | של הפרויקט |
+| assets/audio/temple-note-*.m4a | צלילי ארבעה כלים, סינתטיים, מוצגים עם "צלילים להמחשה". איש אינו יודע איך נשמעו בדיוק הכלים של אז | נוצרו בקוד עבור הפרויקט (Claude), מתוך tools/film/temple_audio.py | של הפרויקט |
 | קווי החוף במפות הסרט | נתוני מפה 1:50m | [Natural Earth](https://www.naturalearthdata.com) | נחלת הכלל |
 
 אין בפרויקט צילומים, מוזיקה או גופנים חיצוניים. ההקלטות החיצוניות היחידות הן קול הלוויתן, קול הפינגווינים וקול הדובים. הכיתוב בסרט צויר בגופן DejaVu Sans. סמלי האמוג'י מוצגים מגופן המכשיר.

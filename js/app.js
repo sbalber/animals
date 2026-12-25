@@ -19,7 +19,13 @@ const GAMES = {
   build: { start: startBuild, invite: 'בְּנוּ פִּירָמִידָה' },
   brush: { start: startBrush, invite: 'נַקּוּ אֶת הַשִּׁנַּיִם' },
   hop: { start: startHop, invite: 'קִפְצוּ עַל הַצּוּרוֹת' },
-  drift: { start: startDrift, invite: 'חַבְּרוּ אֶת הַיַּבָּשׁוֹת' }
+  drift: { start: startDrift, invite: 'חַבְּרוּ אֶת הַיַּבָּשׁוֹת' },
+  lamp: { start: startGame, invite: 'מִצְאוּ אֶת הַגּוּרִים' },
+  maze: { start: startGame, invite: 'עִבְרוּ אֶת הַמָּבוֹךְ' },
+  pairs: { start: startGame, invite: 'מִצְאוּ אֶת הַזּוּגוֹת' },
+  listen: { start: startGame, invite: 'גַּלּוּ מִי הִשְׁמִיעַ קוֹל' },
+  mosaic: { start: startGame, invite: 'הַשְׁלִימוּ אֶת הַפְּסֵיפָס' },
+  band: { start: startGame, invite: 'נַגְּנוּ עִם הַלְוִיִּם' }
 };
 const gameOf = a => Object.keys(GAMES).find(k => a[k]);
 let tab = 'video', factIndex = 0, bigText = false, hint = true;
@@ -127,6 +133,30 @@ function celebrate(animal, note, text, audio) {
   const first = Store.addSticker(animal.id);
   note.innerHTML = `<span class="celebrate"><span aria-hidden="true">🎉</span> ${text}</span><a class="action" href="#album">📒 ${first ? 'קִבַּלְתֶּם מַדְבֵּקָה!' : 'לָאַלְבּוֹם שֶׁלִּי'}</a>`;
   Voice.say(text + (first ? ' קִבַּלְתֶּם מַדְבֵּקָה!' : ''), audio);
+}
+
+// The games of 1.3 share one start. Each script gives window.Lamp, window.Maze and so on, with mount(root, cfg, ui).
+function startGame(item) {
+  const k = gameOf(item), g = item[k], count = app.querySelector('#puzzle-count'), note = app.querySelector('#puzzle-note');
+  let spoken = 0; // counts what was said, so a line that was cut off does not bring the next one with it
+  const ui = {
+    // How far the child is: k of n.
+    show(done, n = g.total) { count.textContent = `${g.icon} ${done} מִתּוֹךְ ${n}`; },
+    note(text) { note.textContent = text; },
+    // Writes a line under the board and says it. `then` runs after it was heard to its end, or at once when the sound is off; never when something else was pressed meanwhile.
+    say(text, file, then) { note.textContent = text; ui.sound(file, then, text); },
+    // Plays a recording without writing anything. `text` is for the device's voice if the file fails.
+    sound(file, then, text = '') { const mine = ++spoken; Voice.say(text, file, () => { if (mine === spoken && then && note.isConnected && !app.querySelector('.playing')) then(); }); },
+    quiet() { spoken++; Voice.stop(); },
+    done() { spoken++; celebrate(item, note, g.done, g.doneAudio); }
+  };
+  ui.show(0);
+  // Room for the longest message, the ending with its album link too, so the board never moves under the finger.
+  note.innerHTML = `<span class="celebrate">🎉 ${g.done}</span><a class="action">📒 קִבַּלְתֶּם מַדְבֵּקָה!</a>`;
+  const room = note.offsetHeight;
+  note.textContent = g.say;
+  note.style.minHeight = Math.max(room, note.offsetHeight) + 'px';
+  window[k[0].toUpperCase() + k.slice(1)].mount(app.querySelector('#' + k), g, ui);
 }
 
 let dots = null;

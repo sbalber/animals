@@ -1,0 +1,43 @@
+/* v1.3: the opossum's young hide in a dark forest */
+.panel:has(.lamp){overflow-anchor:none}
+.lamp{margin-top:16px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.lamp-board{--x:50%;--y:43%;--r:72px;direction:ltr;position:relative;aspect-ratio:1000/1300;width:min(100%,max(260px,calc((100vh - 150px)*.7692)));margin-inline:auto;background:#1d484c 0 0/100% 100% no-repeat;border-radius:12px;box-shadow:0 0 0 4px #c29a4b;overflow:hidden;touch-action:none}
+.lamp-board img{display:block;width:100%;pointer-events:none}
+.lamp-board .lamp-spot{position:absolute;z-index:1;width:max(20%,50px);height:auto;aspect-ratio:1;min-width:0;min-height:0;padding:0;border:0;border-radius:50%;background:none;opacity:1;display:block;cursor:pointer;transform:translate(-50%,-50%)}
+.lamp-spot:focus{outline:none}
+.lamp-box{position:absolute;left:50%;top:50%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%)}
+.lamp-box img{position:absolute;inset:0}
+.lamp-box .lamp-baby{transform:translateY(34%) scale(.8);opacity:0;transition:transform .3s cubic-bezier(.3,1.5,.6,1),opacity .15s}
+.open .lamp-baby{transform:none;opacity:1}
+.lamp-box .lamp-guest{left:20%;top:8%;width:60%;transform:translateY(60%) scale(.7);opacity:0}
+.empty .lamp-baby{display:none}
+.boo .lamp-guest{animation:lamp-boo 1.6s ease-in-out}
+.boo .lamp-hide{animation:lamp-rustle .3s 3}
+.lamp-dark{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle var(--r) at var(--x) var(--y),rgba(255,236,160,.16) 0,rgba(255,236,160,.1) 74%,rgba(255,236,160,.34) 80%,rgba(6,10,36,.86) 100%);transition:opacity 1.2s}
+.waiting .lamp-dark{opacity:.75}
+.lamp-board.done{animation:none}
+.done .lamp-dark{opacity:0}
+.lamp-eyes{position:absolute;z-index:3;width:8.4%;height:2.2%;transform:translate(-50%,-50%);pointer-events:none;opacity:.6;background:radial-gradient(circle closest-side,#fff0a8 0 62%,transparent) 0 0/34% 100% no-repeat,radial-gradient(circle closest-side,#fff0a8 0 62%,transparent) 100% 0/34% 100% no-repeat;animation:lamp-blink 5s var(--late) infinite}
+.waiting .lamp-eyes,.lamp-eyes.off,.done .lamp-eyes{visibility:hidden}
+.lamp-eyes.hint{opacity:1;border-radius:50%;animation:beacon-soft 1s ease-out infinite}
+.open::after{content:"";position:absolute;inset:4%;border-radius:50%;animation:beacon-soft 1.4s ease-out infinite}
+.lamp-spot:focus-visible::before{content:"";position:absolute;inset:-4%;border-radius:50%;border:5px solid #ffdf6b;box-shadow:0 0 0 3px #17254a}
+.lamp-spot:focus-visible{z-index:3}
+.lamp-board .lamp-torch{position:absolute;z-index:4;width:10%;left:var(--x);top:calc(var(--y) + var(--r)*.94);transform:translateX(-50%)}
+.waiting .lamp-torch,.done .lamp-torch{visibility:hidden}
+.lamp-mother{position:absolute;z-index:6;left:0;bottom:0;width:100%;pointer-events:none}
+.lamp-glad{position:absolute;inset:0;visibility:hidden}
+.glad .lamp-glad{animation:lamp-glad .9s}
+.done .lamp-glad{visibility:visible}
+.done .lamp-mother img:first-child{visibility:hidden}
+.lamp-board .lamp-rider{position:absolute;width:18.9%;pointer-events:none;transform:translate(-44%,-95%);transition:left .8s linear,top .8s cubic-bezier(.4,-.5,.7,1)}
+.done .lamp-rider{animation:lamp-cheer .4s ease-in-out 6 alternate}
+.done .lamp-rider:nth-of-type(even){animation-delay:.2s}
+.lamp-start{position:absolute;z-index:9;inset:0;margin:auto;width:max-content;height:72px;padding:0 30px;font-size:26px;font-weight:bold;gap:12px;background:#ffdf9b;border:0;box-shadow:0 0 0 3px #c29a4b;border-radius:36px;direction:rtl}
+@keyframes lamp-boo{25%,75%{opacity:1;transform:none}40%{transform:translateY(-6%)}50%{transform:none}}
+@keyframes lamp-rustle{30%{transform:rotate(-4deg)}70%{transform:rotate(4deg)}}
+@keyframes lamp-blink{0%,92%,100%{transform:translate(-50%,-50%)}96%{transform:translate(-50%,-50%) scaleY(.1)}}
+@keyframes lamp-glad{0%,90%{visibility:visible}}
+@keyframes lamp-cheer{to{margin-top:-2%}}
+@media(max-width:550px){.panel:has(.lamp){padding:14px 10px}}
+@media(prefers-reduced-motion:reduce){.lamp-box .lamp-baby,.lamp-board .lamp-rider,.lamp-dark{transition:none!important}.boo .lamp-guest{opacity:1;transform:none}.open::after,.lamp-eyes.hint{box-shadow:0 0 0 5px #ffc93f}}

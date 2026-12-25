@@ -9,7 +9,8 @@ function load(files, extra = {}) {
   files.forEach(f => vm.runInContext(read(f), c));
   return c;
 }
-const c = load(['data/animals.js', 'data/trip.js', 'js/trip.js', 'js/puzzle.js', 'js/dive.js', 'js/build.js', 'js/brush.js', 'js/hop.js', 'js/drift.js']);
+const NEW = ['opossum', 'tarantula', 'jaguar', 'rabbit', 'colosseum', 'temple'], NEW_GAMES = ['lamp', 'maze', 'pairs', 'listen', 'mosaic', 'band'];
+const c = load(['data/animals.js', ...NEW.map(n => `data/items/${n}.js`), ...NEW_GAMES.map(g => `js/${g}.js`), 'data/trip.js', 'js/trip.js', 'js/puzzle.js', 'js/dive.js', 'js/build.js', 'js/brush.js', 'js/hop.js', 'js/drift.js']);
 const voweled = (id, text) => { for (const word of text.match(/[א-ת\u05b0-\u05c7]+/g)) assert(/[\u05b0-\u05bc\u05c1\u05c2]/.test(word), `${id}: no vowel marks in ${word}`); };
 
 for (const a of c.ANIMALS.concat(c.PLACES)) {
@@ -19,7 +20,15 @@ for (const a of c.ANIMALS.concat(c.PLACES)) {
     assert(f.imageAlt, f.id + ': no alt text');
     voweled(f.id, f.text);
   }
-  assert.equal([a.puzzle, a.dots, a.dive, a.sums, a.build, a.brush, a.hop, a.drift].filter(Boolean).length, 1, a.id + ': needs exactly one game');
+  assert.equal([a.puzzle, a.dots, a.dive, a.sums, a.build, a.brush, a.hop, a.drift, ...NEW_GAMES.map(g => a[g])].filter(Boolean).length, 1, a.id + ': needs exactly one game');
+  const g = NEW_GAMES.map(k => a[k]).find(Boolean);
+  if (g) {
+    // Every picture and sound that the game's settings name must exist; `#` stands for each member of one of its lists.
+    const lists = [...Object.values(g).filter(Array.isArray), ...Object.values(g).filter(v => v && typeof v === 'object' && !Array.isArray(v)).map(Object.keys)], all = v => typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(all) : [];
+    for (const f of all(g).filter(v => v.startsWith('assets/'))) assert(f.includes('#') ? lists.some(q => q.length && (q.every(x => typeof x === 'string' && exists(f.replace('#', x))) || q.every((_, i) => exists(f.replace('#', i + 1))))) : exists(f), `${a.id}: missing ${f}`);
+    [g.title, g.say, g.done, ...(g.words || [])].forEach(t => voweled(a.id, t));
+    require(`./parts/${a.id}.cjs`)(a, c, assert);
+  }
   if (a.dive) {
     assert.equal(a.dive.words.length, a.dive.count); [a.dive.title, a.dive.say, a.dive.done, ...a.dive.words].forEach(t => voweled(a.id, t));
     for (const rnd of [() => 0, () => .999, Math.random, Math.random, Math.random]) {
@@ -87,6 +96,7 @@ for (const a of c.ANIMALS.concat(c.PLACES)) {
 
 // The big trip: a path inside the map, stops and questions that are complete, and sounds and pictures that exist.
 {
+  assert.equal(c.Trip.rolls.join(), '1,2,3,4,?,X,X', 'an X comes up twice in seven');
   const t = c.TRIP, { way, ask, size: [w, h], full } = c.Trip, facts = c.ANIMALS.concat(c.PLACES).flatMap(a => a.facts), sound = n => assert(exists(t.audio.replace('#', n)), 'no sound: ' + n);
   assert.equal(way.length, 31); assert.equal(ask.length, 4); assert.equal(full, 5);
   way.forEach(([x, y], i) => { assert(x > 30 && x < w - 30 && y > 30 && y < h - 30, 'square outside the map'); way.slice(0, i).forEach(q => assert(Math.hypot(q[0] - x, q[1] - y) > 75, 'squares too close: ' + i)); });

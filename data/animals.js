@@ -222,6 +222,7 @@ window.ANIMALS = [
 window.HABITATS = [
   { id: 'desert', name: 'מִדְבָּר', icon: '🏜️' },
   { id: 'forest', name: 'יַעַר', icon: '🌳' },
+  { id: 'field', name: 'שָׂדֶה', icon: '🌼' },
   { id: 'sea', name: 'יָם', icon: '🌊' },
   { id: 'savanna', name: 'סָוָאנָה', icon: '🌾' },
   { id: 'polar', name: 'אֵזוֹרֵי הַקֹּטֶב', icon: '❄️' },

@@ -1,0 +1,26 @@
+/* jaguar: the game "pairs". Three cards in a row on tall screens, four on wide ones. */
+.panel:has(.pairs){overflow-anchor:none}
+.pairs{margin-top:16px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pairs-board{--ratio:.75;--gap:clamp(7px,1.6vmin,14px);direction:ltr;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);padding:var(--gap);width:min(100%,max(270px,calc((100vh - 150px)*var(--ratio))));margin-inline:auto;background:#cfe3b4;border-radius:14px;box-shadow:0 0 0 4px #c29a4b}
+.pairs-board .pairs-card{position:relative;aspect-ratio:1;width:100%;min-width:48px;min-height:48px;padding:0;border:0;border-radius:10%;background:none;opacity:1;display:block;perspective:900px;cursor:pointer}
+.pairs-turn{position:absolute;inset:0;display:block;transform-style:preserve-3d;transition:transform .4s ease-in-out}
+.pairs-turn img{position:absolute;inset:0;width:100%;height:100%;border-radius:10%;backface-visibility:hidden;-webkit-backface-visibility:hidden;pointer-events:none;box-shadow:0 2px 6px #3b241355}
+.pairs-face{transform:rotateY(180deg)}
+.pairs-card.open .pairs-turn{transform:rotateY(180deg)}
+.pairs-board .pairs-card:focus-visible{outline:5px solid #1d4f7a;outline-offset:2px;z-index:2}
+.pairs-card.found{cursor:default}
+.pairs-card.found .pairs-face{box-shadow:0 0 0 max(4px,.5vmin) #ffc93f,0 2px 8px #3b241355}
+.pairs-card.found{animation:pairs-cheer .3s ease-in-out .35s 2 alternate}
+.pairs-card.hint .pairs-back{animation:pairs-glow 1s ease-in-out infinite alternate}
+.waiting .pairs-card{opacity:.5}
+.pairs-board.done{animation:none}
+.pairs-board.done .pairs-card{animation:pairs-hop .45s ease-in-out 4 alternate}
+.pairs-board.done .pairs-card:nth-child(3n+1){animation-delay:.12s}
+.pairs-board.done .pairs-card:nth-child(3n+2){animation-delay:.24s}
+.pairs-start{position:absolute;inset:0;margin:auto;width:max-content;height:72px;padding:0 30px;font-size:26px;font-weight:bold;gap:12px;background:#ffdf9b;border:0;box-shadow:0 0 0 3px #c29a4b;border-radius:36px;direction:rtl;z-index:3}
+@keyframes pairs-cheer{to{transform:scale(1.07)}}
+@keyframes pairs-hop{to{transform:translateY(-7%)}}
+@keyframes pairs-glow{from{box-shadow:0 0 0 3px #ffc93f}to{box-shadow:0 0 0 9px #ffc93f}}
+@media(orientation:landscape){.pairs-board{--ratio:1.3333;grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:550px){.panel:has(.pairs){padding:14px 10px}}
+@media(prefers-reduced-motion:reduce){.pairs-turn{transition:none}.pairs-board .pairs-card.found,.pairs-board.done .pairs-card{animation:none}.pairs-card.hint .pairs-back{animation:none;box-shadow:0 0 0 7px #ffc93f}}

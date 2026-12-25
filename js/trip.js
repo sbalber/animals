@@ -3,9 +3,9 @@
 window.Trip = (() => {
   // The board's units, the middle of every square and the question squares; the next line is written by tools/film/bigtrip.py, do not edit it by hand.
   const WAY = [[462, 686], [498, 582], [516, 489], [444, 416], [364, 343], [413, 250], [280, 270], [316, 177], [200, 146], [89, 104], [302, 78], [578, 57], [609, 270], [831, 120], [820, 218], [982, 182], [889, 307], [782, 317], [751, 395], [858, 437], [907, 541], [1076, 530], [1111, 364], [1151, 265], [1102, 156], [1222, 135], [1271, 250], [1289, 400], [1360, 562], [1289, 697], [1138, 790]], ASK = [6, 18, 25, 29];
-  const W = 1600, H = 850, FULL = 5, FACES = [1, 2, 3, 4, '?', 'X'];
+  const W = 1600, H = 850, FULL = 5, ROLLS = [1, 2, 3, 4, '?', 'X', 'X']; // seven equal chances, two of them an X (the user's choice)
   const AGAIN = '<button class="action trip-again">🎈 יוֹצְאִים לְטִיּוּל חָדָשׁ</button>';
-  const api = { rnd: Math.random, way: WAY, ask: ASK, size: [W, H], full: FULL, mount };
+  const api = { rnd: Math.random, way: WAY, ask: ASK, size: [W, H], full: FULL, rolls: ROLLS, mount };
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), pickOne = n => Math.floor(api.rnd() * n);
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = pickOne(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const face = f => `<b>${f === 'X' ? '✖' : f}</b>${typeof f === 'number' ? `<i>${'●'.repeat(f)}</i>` : ''}`;
@@ -50,8 +50,8 @@ window.Trip = (() => {
     function roll() {
       if (busy) return;
       lock(); ring.hidden = true; if (whole) { whole = false; look(); }
-      const f = FACES[pickOne(6)]; let n = 0; die.classList.add('rolling');
-      const spin = () => { if (!calm && n++ < 9) { show(FACES[n % 6]); wait(90, spin); } else { die.classList.remove('rolling'); show(f); wait(350, () => land(f)); } };
+      const f = ROLLS[pickOne(ROLLS.length)]; let n = 0; die.classList.add('rolling');
+      const spin = () => { if (!calm && n++ < 9) { show(ROLLS[n % 6]); wait(90, spin); } else { die.classList.remove('rolling'); show(f); wait(350, () => land(f)); } };
       spin();
     }
     function land(f) {

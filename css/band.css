@@ -1,0 +1,43 @@
+/* temple: the game "band" */
+.panel:has(.band){overflow-anchor:none}
+.band{margin-top:16px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.band-board{direction:ltr;position:relative;aspect-ratio:var(--ratio);width:min(100%,max(280px,calc((100vh - 170px)*var(--ratio))));margin-inline:auto;background:#eadbb4 0 0/100% 100% no-repeat;border-radius:12px;box-shadow:0 0 0 4px #c29a4b;overflow:hidden;touch-action:manipulation}
+.band-board img{pointer-events:none}
+.band-board .band-tool{--c:#e0a33c;position:absolute;width:46%;height:32%;min-width:0;min-height:0;padding:0;border:0;border-radius:22px;background:rgba(255,250,236,.72);box-shadow:inset 0 0 0 4px var(--c);opacity:1;display:block;cursor:pointer;transition:background .15s}
+.band-board .band-lyre{--c:#3f9d8f}
+.band-board .band-cymbals{--c:#d9693f}
+.band-board .band-trumpet{--c:#3f7fc0}
+.band-tool img{position:absolute;left:50%;bottom:2%;height:96%;width:auto;max-width:none;transform:translateX(-50%);transform-origin:50% 100%}
+.band-play{visibility:hidden}
+.band-tool.on{background:#fff0b8;background:color-mix(in srgb,var(--c) 45%,#fffbe8);box-shadow:inset 0 0 0 7px var(--c),0 0 0 5px #fff,0 0 24px 10px #ffe07a;z-index:1}
+.band-tool.on .band-rest{visibility:hidden}
+.band-tool.on .band-play{visibility:visible;animation:band-sway .27s ease-in-out 2 alternate}
+.band-tool::after{content:'';position:absolute;right:7%;top:6%;width:17%;aspect-ratio:1;opacity:0;background:no-repeat 50%/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M26 44V8c4 12 20 10 18 28' fill='none' stroke='%23c8483f' stroke-width='7' stroke-linecap='round'/%3E%3Cellipse cx='17' cy='46' rx='12' ry='9' fill='%23c8483f'/%3E%3C/svg%3E")}
+.band-tool.on::after{opacity:1;animation:band-note .55s ease-out}
+.band-tool.miss{animation:shake .35s 2}
+.band-tool.hint{animation:beacon-soft 1s ease-out infinite}
+.band-board .band-tool:focus-visible,.band-bar button:focus-visible{outline:5px solid #1d4f7a;outline-offset:1px;z-index:2}
+[data-mode=wait] .band-tool{opacity:.6}
+[data-mode=listen] .band-tool,[data-mode=talk] .band-tool{cursor:default}
+.band-bar{position:absolute;left:0;right:0;bottom:0;height:16%;padding:0 2.5%;display:flex;align-items:center;justify-content:space-between}
+.band-bar button{flex:none;width:max(48px,11.5%);aspect-ratio:1;height:auto;min-width:0;min-height:0;padding:0;font-size:24px;border-radius:50%;background:#ffdf9b;border:0;box-shadow:0 0 0 3px #c29a4b;display:grid;place-items:center}
+.band-free svg{width:62%}
+.band-bar .band-free[aria-pressed=true]{background:#fff;box-shadow:0 0 0 6px #3f9d8f}
+.band-signs{flex:none;width:58%;height:62%;display:flex;align-items:center;justify-content:center;gap:4%;padding:0 3%;border-radius:99px;background:rgba(255,250,236,.92);box-shadow:0 0 0 3px #c4ad78}
+.band-signs svg{width:20%;height:86%;display:none}
+[data-mode=listen] .band-ear,[data-mode=talk] .band-ear,[data-mode=turn] .band-hand,[data-mode=rest] .band-hand{display:block}
+[data-mode=turn] .band-hand{animation:band-tap .5s ease-in-out 4 alternate}
+.band-dots{flex:1;display:flex;justify-content:center;gap:4%}
+.band-dots i{width:15%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px #c29a4b}
+.band-dots i.full{background:#f2b632;box-shadow:inset 0 0 0 3px #a9701a}
+.band-dots i.none{display:none}
+[data-mode=wait] .band-bar,[data-mode=done] .band-bar,[data-mode=free] .band-signs{visibility:hidden}
+.band-board .band-start{position:absolute;inset:0;margin:auto;width:max-content;height:72px;padding:0 30px;font-size:26px;font-weight:bold;gap:12px;background:#ffdf9b;border:0;box-shadow:0 0 0 3px #c29a4b;border-radius:36px;direction:rtl;z-index:2}
+[data-mode=done] .band-rest{animation:band-sway .4s ease-in-out 6 alternate}
+.band-made{margin:8px 0 0;text-align:center;font-size:14px;line-height:1.5;color:#6b5232}
+@keyframes band-sway{from{transform:translateX(-50%) rotate(-3deg)}to{transform:translateX(-50%) rotate(3deg) scale(1.05)}}
+@keyframes band-note{from{transform:translateY(60%) scale(.5)}}
+@keyframes band-tap{to{transform:translateY(-14%)}}
+@media(max-width:550px){.panel:has(.band){padding:14px 10px}}
+@media(max-width:360px){.panel:has(.band){padding:14px 5px}.band-board .band-tool{border-radius:16px}}
+@media(prefers-reduced-motion:reduce){.band-tool img,.band-tool::after,.band-tool.miss,.band-hand{animation:none!important}.band-tool.miss{box-shadow:inset 0 0 0 7px #b8413a}.band-tool.hint{animation:none;box-shadow:inset 0 0 0 4px var(--c),0 0 0 7px #ffc93f}}

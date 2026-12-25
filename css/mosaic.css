@@ -1,0 +1,55 @@
+/* colosseum: the game "mosaic". Sizes are parts of the board, 1000 x 1350 (js/mosaic.js) */
+.panel:has(.mosaic){overflow-anchor:none}
+.mosaic{margin-top:16px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.mosaic-board{direction:ltr;position:relative;aspect-ratio:var(--ratio);width:min(100%,max(280px,calc((100vh - 150px)*var(--ratio))));margin-inline:auto;background:#cdb58a;border-radius:12px;box-shadow:0 0 0 4px #c29a4b;overflow:hidden}
+.mosaic-board:focus{outline:none}
+.mosaic-picture{position:absolute;inset:0}
+.mosaic-board svg{display:block;width:100%;height:100%;pointer-events:none}
+.mosaic-tile,.mosaic-fall{position:absolute;width:12%;height:8.889%}
+.mosaic-line{position:absolute;left:50%;top:1%;width:0;height:80.2%;border-left:3px dashed #fff8ea;transform:translateX(-50%);filter:drop-shadow(0 0 2px #7a5230);pointer-events:none}
+.mosaic-board .mosaic-hole{position:absolute;width:12%;height:8.889%;min-width:48px;min-height:48px;padding:0;border:0;background:none;opacity:1;border-radius:10px;transform:translate(-50%,-50%);cursor:pointer}
+/* the button is never smaller than a finger; the square itself is drawn by the gap after it */
+.mosaic-gap{position:absolute;width:12%;height:8.889%;pointer-events:none}
+.mosaic-gap::before{content:'';position:absolute;inset:7%;border-radius:14%;background:#8f7449;box-shadow:inset 0 3px 5px #4a3317,0 0 0 2px #f3e3bd}
+.choosing .mosaic-gap::before{background:#a98a58}
+.mosaic-hole.over + .mosaic-gap::before{background:#ffe9a3;box-shadow:0 0 0 4px #ffc93f}
+.mosaic-hole.miss + .mosaic-gap{animation:mosaic-no .3s 2}
+.mosaic-board .mosaic-hole:focus-visible{outline:4px solid #1d4f7a;outline-offset:-3px}
+.mosaic-tray{position:absolute;left:0;right:0;top:82.6%;bottom:0;background:#8a5f3a;border-top:5px solid #6b4526;box-shadow:inset 0 6px 10px rgba(0,0,0,.3)}
+.mosaic-board .mosaic-stone{position:absolute;top:50%;width:19.6%;aspect-ratio:1;min-width:48px;min-height:48px;padding:1.6%;border:0;border-radius:16px;background:#a9764a;opacity:1;transform:translateY(-50%);cursor:grab;touch-action:none;transition:transform .15s}
+.mosaic-board .mosaic-stone.picked{background:#fff3c4;box-shadow:0 0 0 5px #ffc93f;transform:translateY(-58%)}
+.mosaic-board .mosaic-stone:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.mosaic-stone.hint{animation:mosaic-hint 1s ease-in-out infinite}
+.mosaic-stone.nudge{animation:mosaic-nudge .3s 3}
+.mosaic-tile.glow{z-index:2;border-radius:18%;animation:mosaic-glow .65s ease-in-out 4}
+.mosaic-tile.laid{animation:mosaic-lay .3s ease-out}
+.mosaic-fall{z-index:3;transition:left .5s ease-in,top .5s cubic-bezier(.5,-.3,.8,.7),transform .5s;pointer-events:none;filter:drop-shadow(0 4px 3px rgba(0,0,0,.35))}
+.mosaic-fall.held{transition:none;transform:scale(1.25)}
+.waiting .mosaic-picture,.waiting .mosaic-tray{opacity:.75}
+.mosaic-start{position:absolute;inset:0;margin:auto;width:max-content;height:72px;padding:0 30px;font-size:26px;font-weight:bold;gap:12px;background:#ffdf9b;border:0;box-shadow:0 0 0 3px #c29a4b;border-radius:36px;direction:rtl}
+/* a finished picture comes alive */
+.mosaic-board.done{animation:none}
+.alive .mosaic-line{opacity:0;transition:opacity .4s}
+.mosaic-star{position:absolute;width:11%;height:8.1%;transform:translate(-50%,-50%) scale(0);animation:mosaic-star 1.1s ease-in-out 3}
+.alive[data-picture=fish] .fig{animation:mosaic-swim 1.1s ease-in-out infinite alternate;animation-delay:calc(var(--row)*-.16s)}
+.mosaic-bubble{position:absolute;width:5.5%;height:4.07%;border-radius:50%;border:3px solid #fff;background:rgba(255,255,255,.35);opacity:0;animation:mosaic-bubble 1.8s ease-in infinite}
+.alive[data-picture=flower] .fig{animation:mosaic-sway 1.2s ease-in-out infinite alternate;--far:calc((8 - var(--row))*2.6%)}
+.mosaic-bee{position:absolute;width:15%!important;height:9%!important;animation:mosaic-bee 3.2s ease-in-out infinite}
+.alive[data-picture=cat] .fig{animation:mosaic-nod 1.3s ease-in-out infinite alternate}
+.alive[data-picture=cat] [data-cell='34'],.alive[data-picture=cat] [data-cell='37']{animation:mosaic-blink 1.6s ease-in-out infinite}
+.mosaic-whiskers{position:absolute;width:96%!important;height:80%!important;animation:mosaic-nod 1.3s ease-in-out infinite alternate}
+@keyframes mosaic-no{25%{transform:translateX(-12%)}75%{transform:translateX(12%)}}
+@keyframes mosaic-hint{50%{background:#fff3c4;box-shadow:0 0 0 7px #ffc93f;transform:translateY(-50%) scale(1.06)}}
+@keyframes mosaic-nudge{50%{transform:translateY(-62%)}}
+@keyframes mosaic-glow{50%{transform:scale(1.22);box-shadow:0 0 0 5px #ffc93f,0 0 18px 8px #fff3a0}}
+@keyframes mosaic-lay{from{transform:scale(1.5);opacity:.4}}
+@keyframes mosaic-star{50%{transform:translate(-50%,-50%) scale(1) rotate(40deg)}}
+@keyframes mosaic-swim{from{transform:translateX(-13%)}to{transform:translateX(13%)}}
+@keyframes mosaic-bubble{10%{opacity:1}to{transform:translateY(-420%);opacity:0}}
+@keyframes mosaic-sway{from{transform:translateX(calc(var(--far)*-1))}to{transform:translateX(var(--far))}}
+@keyframes mosaic-bee{25%{transform:translate(-190%,70%)}50%{transform:translate(-330%,-10%) scaleX(-1)}75%{transform:translate(-160%,40%) scaleX(-1)}}
+@keyframes mosaic-nod{to{transform:translateY(-9%)}}
+@keyframes mosaic-blink{42%,58%{transform:none}50%{transform:scaleY(.12)}}
+@media(max-width:550px){.panel:has(.mosaic){padding:14px 10px}}
+@media(max-width:360px){.panel:has(.mosaic){padding:14px 5px}}
+@media(prefers-reduced-motion:reduce){.mosaic-board *{animation:none!important;transition:none!important}.mosaic-star,.mosaic-bubble{display:none}.mosaic-tile.glow,.mosaic-stone.hint{box-shadow:0 0 0 6px #ffc93f}}
