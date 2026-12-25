@@ -74,7 +74,7 @@ function render() {
     html = `<section class="hero"><div><div class="heading"><h1>${esc(animal.title)}</h1>${callSpeaker('screen', animal)}</div><p>בּוֹאוּ נְגַלֶּה!</p></div>${photo(animal)}</section><div class="tabs" role="group" aria-label="פעילויות">${TABS.map(([k, l]) => `<button data-tab="${k}" aria-pressed="${tab === k}">${l}</button>`).join('')}</div><section class="panel">${panels[tab](animal)}</section>`;
   } else html = '<h1>הָעַמּוּד לֹא נִמְצָא</h1><a class="action" href="#home">חֲזָרָה לַבַּיִת</a>';
   app.innerHTML = html;
-  document.title = (app.querySelector('h1')?.textContent || '') + ' | טיולי';
+  document.title = (app.querySelector('h1')?.textContent || '') + ' | טיול-לי';
   back.hidden = page === 'home';
   back.onclick = () => { location.hash = parent; };
   if (animal && tab === 'game') (animal.dive ? startDive : animal.dots ? startDots : startPuzzle)(animal);

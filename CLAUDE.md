@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-"Tiyuli" (טיולי): a non-commercial, Hebrew (RTL) educational website for children aged 5-8, about animals and, from version 1.0, places around the world. Three animals so far: the camel, the whale and the penguin. Repo: https://github.com/sbalber/animals. Hosted on GitHub Pages at https://sbalber.github.io/animals/, served from the root of `main`, so every push to `main` publishes to the live site.
+"Tiyul-li" (טיול-לי): a non-commercial, Hebrew (RTL) educational website for children aged 5-8, about animals and, from version 1.0, places around the world. Three animals so far: the camel, the whale and the penguin. Repo: https://github.com/sbalber/animals. Hosted on GitHub Pages at https://sbalber.github.io/animals/, served from the root of `main`, so every push to `main` publishes to the live site.
 
 ## Commands
 
@@ -34,7 +34,7 @@ The docs are in Hebrew and drive the work:
 - `docs/camel-video-script.md`: narration script for the first video, approved by the user with its timeline checked (AN-014).
 - `docs/whale-video-script.md`: the same for the whale film.
 - `docs/penguin-video-script.md`: the same for the penguin film.
-- `docs/bear-video-script.md`, `docs/pyramids-video-script.md`: drafts for version 1.0; check the status line at the top before producing.
+- `docs/bear-video-script.md`, `docs/pyramids-video-script.md`: the scripts of the version 1.0 films, approved.
 - `docs/sources.md`: sources for every fact, the media register, and privacy notes. Update it whenever a fact or media file is added.
 
 ## Architecture
