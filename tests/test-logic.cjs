@@ -107,7 +107,7 @@ for (const a of c.ANIMALS.concat(c.PLACES)) {
   [t.sticker.image, 'assets/trip-map.webp'].forEach(f => assert(exists(f), f));
   assert.equal(new Set(t.questions.map(q => q.id)).size, t.questions.length); assert(t.questions.length >= 40);
   for (const q of t.questions) {
-    assert(q.answers.length >= 2 && q.answers.length <= 3 && q.answers[q.right], q.id); sound('ask-' + q.id); voweled(q.id, q.text);
+    assert(q.answers.length === 3 && q.answers[q.right] && new Set(q.answers.map(a => a[1])).size === 3, q.id + ': three different answers'); sound('ask-' + q.id); voweled(q.id, q.text);
     assert(!q.fact !== !q.why, q.id + ': one explanation'); if (q.fact) assert(facts.some(f => f.id === q.fact), q.id + ': no such card'); else { voweled(q.id, q.why); sound('why-' + q.id); }
     q.answers.forEach(([p, a]) => { voweled(q.id, a); if (p[0] === '@') assert(exists(`assets/${p.slice(1)}.svg`), p); });
     const cues = c.TRIP_CUES[q.id]; assert(cues && cues.length === q.answers.length && cues.every((x, i) => x > (i ? cues[i - 1] : .5)), q.id + ': times of the answers');
