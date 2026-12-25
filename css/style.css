@@ -59,7 +59,7 @@ nav #mute{flex:0 0 52px;padding:0;width:52px;font-size:22px}
 /* v0.4: film */
 .film{display:block;width:min(100%,calc((100vh - 190px)*16/9));min-width:min(100%,280px);aspect-ratio:16/9;margin:14px auto;border-radius:18px;background:#fff8ea}
 .film[hidden]{display:none}
-.film-link{text-decoration:underline;font-weight:bold}
+.film-link{display:inline-flex;align-items:center;min-height:48px;text-decoration:underline;font-weight:bold}
 
 /* v0.6: the diving game */
 .panel:has(.dive){overflow-anchor:none}

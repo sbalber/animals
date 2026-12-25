@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Real-browser checks in headless Firefox. Needs firefox and the Python package websocket-client.
 
-usage: browser_test.py layout|flow|whale|penguin|dive|bear|sums [--shots DIR]
+usage: browser_test.py layout|flow|whale|penguin|dive|bear|sums [--shots DIR] [--width N]   (layout takes one width, so that five can run side by side)
 """
 import base64, functools, http.server, json, os, shutil, socket, subprocess, sys, tempfile, threading, time
 import websocket
@@ -9,6 +9,7 @@ import websocket
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PART = sys.argv[1] if len(sys.argv) > 1 else sys.exit(__doc__)
 SHOTS = sys.argv[sys.argv.index('--shots') + 1] if '--shots' in sys.argv else None
+WIDTH = int(sys.argv[sys.argv.index('--width') + 1]) if '--width' in sys.argv else None
 ENTER, TAB = '\ue007', '\ue004'
 
 
@@ -36,6 +37,7 @@ class Browser:
         self.cmd('session.new', capabilities={})
         self.cmd('session.subscribe', events=['log.entryAdded'])
         self.ctx = self.cmd('browsingContext.getTree')['contexts'][0]['context']
+        self.cmd('browsingContext.navigate', context=self.ctx, url='about:blank', wait='complete')  # the first page may still be loading
 
     def close(self):
         self.proc.terminate()
@@ -112,6 +114,7 @@ FILM = "new Promise(ok=>{setTimeout(()=>ok('no answer in 10 seconds'),10000);con
 def layout(b):
     routes = ['home', 'habitats', 'countries', 'habitat/desert', 'album', 'animal/camel', 'animal/camel+game', 'animal/camel+facts', 'habitat/sea', 'animal/whale', 'animal/whale+game', 'animal/whale+facts', 'habitat/polar', 'animal/penguin', 'animal/penguin+game', 'animal/penguin+facts', 'habitat/forest', 'animal/bear', 'animal/bear+game', 'animal/bear+facts']
     for w, h in [(320, 640), (390, 844), (768, 1024), (1024, 768), (1366, 768)]:
+        if WIDTH and w != WIDTH: continue
         b.size(w, h)
         for r in routes:
             route, _, tab = r.partition('+')

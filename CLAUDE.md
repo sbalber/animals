@@ -15,7 +15,7 @@ python3 -m http.server 8000     # serve at http://localhost:8000 (or open index.
 node --check js/app.js          # syntax check
 node --check data/animals.js
 node tests/test-logic.cjs       # data, puzzle geometry, storage
-python3 tests/browser_test.py layout   # real Firefox, five widths; add --shots DIR for screenshots
+python3 tests/browser_test.py layout   # real Firefox, five widths; add --shots DIR for screenshots, --width 320 (390, 768, 1024, 1366) for one of them
 python3 tests/browser_test.py flow     # real Firefox: navigation, narration logic, full puzzle, album
 python3 tests/browser_test.py whale    # real Firefox: whale page, join-the-dots game
 python3 tests/browser_test.py penguin  # real Firefox: penguin page, diving game with a mouse
