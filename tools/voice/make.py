@@ -18,7 +18,14 @@ def rough(y):
     """Median pitch jitter in cents; the narrator's own recordings give 6 to 9."""
     import smooth; f, r, e = smooth.pitch(y); v = (r > .75) & (e > e.max() * .06); d = np.diff(1200 * np.log2(f), 2)[v[2:] & v[1:-1] & v[:-2]]; return float(np.median(np.abs(d))) if len(d) else 99.
 def line(job):
-    name, (ph, text), takes, to = job; import convert, check, hebrew, smooth; from scipy.signal import resample_poly
+    """One breath. A '|' in both its phonemes and its text marks where a hard one is said in two parts, which are then joined with a short gap."""
+    name, (ph, text), takes, to = job; from scipy.ndimage import uniform_filter1d; B = [speak(name, a, b, takes) for a, b in zip(ph.split('|'), text.split('|'))]; out, out48 = [], []
+    for _, _, _, w, y, _, _, z in B:
+        if len(B) > 1: e = np.sqrt(uniform_filter1d(y.astype(float) ** 2, 320)); i = np.flatnonzero(e > e.max() * .035); a, b = max(0, i[0] - 500), i[-1] + 900; y, z = y[a:b], z[3 * a:3 * b]
+        out += [y, np.zeros(1600, np.float32)]; out48 += [z, np.zeros(4800, np.float32)]
+    np.savez(f'voice/{to}/{name}.npz', src=np.concatenate([b[3] for b in B]), out=np.concatenate(out[:-1]), out48=np.concatenate(out48[:-1])); return '\n'.join(f'{name} heard {b[1]:.2f} voice {b[2]:.2f} jitter {b[6]:.1f} | {b[5]} | {q}' for b, q in zip(B, text.split('|')))
+def speak(name, ph, text, takes):
+    import convert, check, hebrew, smooth; from scipy.signal import resample_poly
     if not convert.W: convert.init()
     pool, tune, ref = np.load('voice/pool.npy'), np.load('voice/pitch.npy'), np.load('voice/ref.npy'); st = hebrew.voice('male1'); r = []
     score = lambda x: (lambda h: (difflib.SequenceMatcher(None, plain(h), plain(text), autojunk=False).ratio(), h))(check.hear(x))
@@ -30,7 +37,7 @@ def line(job):
         F = convert.features(x); p, c, _ = smooth.pitch(x, hop=320); n = min(len(F), len(p)); y = convert.vocode(convert.match_pitch(F[:n], np.stack([p, c], 1)[:n], pool, tune)); y = smooth.steady(y, lively=1.2)
         b, h = score(y); near = float(ref @ check.speaker(y)); j = rough(y); v = b + .3 * near - .01 * max(0, j - 6)
         if best is None or v > best[0]: best = (v, b, near, w, y, h, j)
-    np.savez(f'voice/{to}/{name}.npz', src=best[3], out=best[4], out48=smooth.treble(best[4], best[3]).astype(np.float32)); return f'{name} heard {best[1]:.2f} voice {best[2]:.2f} jitter {best[6]:.1f} | {best[5]} | {text}'
+    return best + (smooth.treble(best[4], best[3]).astype(np.float32),)
 if __name__ == '__main__':
     os.nice(10); a = sys.argv[2:]; to = a.pop(a.index('--to') + 1) if '--to' in a else 'lines2'; os.makedirs('voice/' + to, exist_ok=True)
     with get_context('spawn').Pool(10) as p:

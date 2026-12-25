@@ -19,7 +19,7 @@ def whale_call():
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', 'recordings/nps-humpback-glba.mp3', '-f', 'f32le', '-ar', str(R), '-ac', '1', '-'], capture_output=True, check=True).stdout
     x = sosfiltfilt(butter(3, (95, 5000), 'band', fs=R, output='sos'), np.frombuffer(raw, np.float32)); n = R // 5; x[:n] *= np.linspace(0, 1, n); x[-2 * n:] *= np.linspace(1, 0, 2 * n)
     return np.tanh(x / np.abs(x).max() * 1.6) * .62
-def m4a(name, y): save('out/tmp.wav', y); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'out/tmp.wav', '-c:a', 'aac', '-b:a', '80k', '-movflags', '+faststart', f'../assets/audio/{name}.m4a'], check=True); os.remove('out/tmp.wav')
+def m4a(name, y): tmp = f'out/tmp-{name}.wav'; save(tmp, y); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-c:a', 'aac', '-b:a', '80k', '-movflags', '+faststart', f'../assets/audio/{name}.m4a'], check=True); os.remove(tmp)
 def joined(k, gap=.42):
     o = []
     for i in range(20):
