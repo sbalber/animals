@@ -200,7 +200,7 @@ window.ANIMALS = [
       names: { circle: 'עיגול', triangle: 'משולש', square: 'ריבוע', star: 'כוכב', heart: 'לב', moon: 'ירח' },
       shape: 'assets/kangaroo-shape-#.svg', stone: 'assets/kangaroo-stone.svg', ground: 'assets/kangaroo-ground.svg', sit: 'assets/kangaroo-sit.svg', air: 'assets/kangaroo-air.svg', home: 'assets/kangaroo-home.svg', joey: 'assets/kangaroo-joey.svg',
       say: 'בּוֹאוּ נִקְפֹּץ עִם הַקֶּנְגּוּרוּ! הַקְשִׁיבוּ, וְקִפְצוּ עַל הַצּוּרָה הַנְּכוֹנָה. בַּסּוֹף מְחַכֶּה הַגּוּר!', audio: 'assets/audio/kangaroo-hop.m4a',
-      asks: { circle: 'קִפְצוּ עַל הָעִגּוּל!', triangle: 'קִפְצוּ עַל הַמְּשֻׁלָּשׁ!', square: 'קִפְצוּ עַל הָרִבּוּעַ!', star: 'קִפְצוּ עַל הַכּוֹכָב!', heart: 'קִפְצוּ עַל הַלֵּב!', moon: 'קִפְצוּ עַל הַיָּרֵחַ!' }, asksAudio: 'assets/audio/kangaroo-hop-#.m4a',
+      asks: { circle: 'עַכְשָׁו קִפְצוּ עַל הָעִגּוּל!', triangle: 'עַכְשָׁו קִפְצוּ עַל הַמְּשֻׁלָּשׁ!', square: 'עַכְשָׁו קִפְצוּ עַל הָרִבּוּעַ!', star: 'עַכְשָׁו קִפְצוּ עַל הַכּוֹכָב!', heart: 'עַכְשָׁו קִפְצוּ עַל הַלֵּב!', moon: 'עַכְשָׁו קִפְצוּ עַל הַיָּרֵחַ!' }, asksAudio: 'assets/audio/kangaroo-hop-#.m4a',
       miss: 'כִּמְעַט! נַסּוּ אֶבֶן אַחֶרֶת.', missAudio: 'assets/audio/kangaroo-miss.m4a',
       done: 'כָּל הַכָּבוֹד! הִגַּעְתֶּם אֶל הַגּוּר, וְהַגּוּר קָפַץ לַכִּיס!', doneAudio: 'assets/audio/kangaroo-done.m4a' },
     facts: [
@@ -209,13 +209,13 @@ window.ANIMALS = [
       { id: 'kangaroo-jump', image: 'assets/fact-kangaroo-jump.svg', imageAlt: 'קנגורו קופץ מעל שתי מכוניות, ומתחתיהן סרגל של שמונה מטרים', audio: 'assets/audio/fact-kangaroo-jump.m4a',
         text: 'בִּקְפִיצָה אַחַת הַקֶּנְגּוּרוּ הָאָדֹם עוֹבֵר שְׁמוֹנָה מֶטְרִים. זֶה כְּמוֹ שְׁתֵּי מְכוֹנִיּוֹת!' },
       { id: 'kangaroo-bean', image: 'assets/fact-kangaroo-bean.svg', imageAlt: 'כף יד, ועליה גור קנגורו זעיר ולידו שעועית', audio: 'assets/audio/fact-kangaroo-bean.m4a',
-        text: 'גּוּר קֶנְגּוּרוּ נוֹלָד קָטָן כְּמוֹ שְׁעוּעִית. הוּא מְטַפֵּס לְבַד עַד לַכִּיס שֶׁל אִמָּא.' },
+        text: 'גּוּר קֶנְגּוּרוּ נוֹלָד קָטָן, קָטָן כְּמוֹ שְׁעוּעִית. הוּא מְטַפֵּס לְבַד עַד לַכִּיס שֶׁל אִמָּא.' },
       { id: 'kangaroo-pouch', image: 'assets/fact-kangaroo-pouch.svg', imageAlt: 'גור קנגורו מציץ מתוך הכיס', audio: 'assets/audio/fact-kangaroo-pouch.m4a',
         text: 'הַגּוּר גָּר בַּכִּיס בְּעֵרֶךְ שְׁמוֹנָה חֳדָשִׁים. שָׁם הוּא שׁוֹתֶה חָלָב וְגָדֵל.' },
       { id: 'kangaroo-giant', image: 'assets/fact-kangaroo-giant.svg', imageAlt: 'פרוקופטודון, קנגורו ענק וקדום, גבוה יותר מהאדם שלידו', audio: 'assets/audio/fact-kangaroo-giant.m4a',
         text: 'הַפְּרוֹקוֹפְּטוֹדוֹן הָיָה קֶנְגּוּרוּ עֲנָק. הוּא הָיָה גָּבוֹהַּ יוֹתֵר מֵאַבָּא וְאִמָּא, וּבְכָל רֶגֶל הָיְתָה לוֹ אֶצְבַּע אַחַת גְּדוֹלָה.' },
       { id: 'kangaroo-family', image: 'assets/fact-kangaroo-family.svg', imageAlt: 'קנגורו עם גור בכיס, קואלה ווומבט', audio: 'assets/audio/fact-kangaroo-family.m4a',
-        text: 'גַּם לַקּוֹאָלָה וְלַוּוֹמְבָּט יֵשׁ כִּיס. לְכֻלָּם קוֹרְאִים חַיּוֹת כִּיס.' }
+        text: 'גַּם לַקּוֹאָלָה וְגַם לַוּוֹמְבָּט יֵשׁ כִּיס. לְכֻלָּם קוֹרְאִים חַיּוֹת כִּיס.' }
     ]
   }
 ];
