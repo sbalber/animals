@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-"Tiyul-li" (טיול-לי): a non-commercial, Hebrew (RTL) educational website for children aged 5-8, about animals and, from version 1.0, places around the world. Four animals so far: the camel, the whale, the penguin and the bear (the bear from 1.0). One place: the pyramids of Egypt, from 1.0. Repo: https://github.com/sbalber/animals. Hosted on GitHub Pages at https://sbalber.github.io/animals/, served from the root of `main`, so every push to `main` publishes to the live site.
+"Tiyul-li" (טיול-לי): a non-commercial, Hebrew (RTL) educational website for children aged 5-8, about animals and, from version 1.0, places around the world. Six animals: the camel, the whale, the penguin, the bear (from 1.0), the hippo and the kangaroo (from 1.1). Two places: the pyramids of Egypt (1.0) and the story of the continents splitting (1.1). Repo: https://github.com/sbalber/animals. Hosted on GitHub Pages at https://sbalber.github.io/animals/, served from the root of `main`, so every push to `main` publishes to the live site.
 
 ## Commands
 
@@ -23,9 +23,12 @@ python3 tests/browser_test.py dive     # real Firefox: diving game played to the
 python3 tests/browser_test.py bear     # real Firefox: bear page, sums with a mouse and the keyboard
 python3 tests/browser_test.py sums     # real Firefox: all five sums at four widths, pressed and dragged
 python3 tests/browser_test.py build    # real Firefox: the pyramid game at four widths; takes --width too
+python3 tests/browser_test.py brush    # real Firefox: hippo page, tooth cleaning at four widths
+python3 tests/browser_test.py hop      # real Firefox: kangaroo page, jumping on shapes; takes --width too
+python3 tests/browser_test.py drift    # real Firefox: joining the continents; takes --width too
 ```
 
-The eight browser parts are independent; run them in parallel. They need `firefox` and the Python package `websocket-client`. Headless Firefox ignores synthetic Enter/Space on buttons, so keyboard activation must be checked by hand.
+The eleven browser parts are independent; run them in parallel. They need `firefox` and the Python package `websocket-client`. Headless Firefox ignores synthetic Enter/Space on buttons, so keyboard activation must be checked by hand.
 
 ## Source of truth: docs/
 
@@ -38,12 +41,14 @@ The docs are in Hebrew and drive the work:
 - `docs/whale-video-script.md`: the same for the whale film.
 - `docs/penguin-video-script.md`: the same for the penguin film.
 - `docs/bear-video-script.md`, `docs/pyramids-video-script.md`: the scripts of the version 1.0 films, approved.
+- `docs/hippo-video-script.md`, `docs/kangaroo-video-script.md`, `docs/continents-video-script.md`: the scripts of the version 1.1 films.
+- `docs/big-trip-game.md` (sketch: `big-trip-map.png`, drawn by `tools/film/bigtrip.py`): an idea for a board game on the home screen. Only an idea: do not build it until the user asks.
 - `docs/sources.md`: sources for every fact, the media register, and privacy notes. Update it whenever a fact or media file is added.
 
 ## Architecture
 
-- `index.html` is only a shell. It loads `data/animals.js`, then `js/storage.js`, `voice.js`, `puzzle.js`, `dots.js`, `dive.js`, `sums.js`, `build.js` and `app.js`, as deferred classic scripts that share globals (`ANIMALS`, `HABITATS`, `Store`, `Voice`, `Puzzle`, `Dots`, `Dive`, `Sums`, `Build`). Order matters; no ES modules, so the site also works from `file://`.
-- `data/animals.js` holds all content. An animal's `habitat` refers to a habitat `id`; habitats with no animals are shown as non-clickable "coming later" tiles. Each animal has exactly one game: `puzzle`, `dots`, `dive`, `sums` or `build`; `GAMES` in `js/app.js` lists them with their start function and album text. Adding an animal should need only data and assets (the home hero shows `animals[0]`).
+- `index.html` is only a shell. It loads `data/animals.js`, then `js/storage.js`, `voice.js`, `puzzle.js`, `dots.js`, `dive.js`, `sums.js`, `build.js`, `brush.js`, `hop.js`, `drift.js` and `app.js`, as deferred classic scripts that share globals (`ANIMALS`, `HABITATS`, `Store`, `Voice`, `Puzzle`, `Dots`, `Dive`, `Sums`, `Build`, `Brush`, `Hop`, `Drift`). Order matters; no ES modules, so the site also works from `file://`.
+- `data/animals.js` holds all content. An animal's `habitat` refers to a habitat `id`; habitats with no animals are shown as non-clickable "coming later" tiles. Each animal has exactly one game: `puzzle`, `dots`, `dive`, `sums`, `build`, `brush`, `hop` or `drift`; `GAMES` in `js/app.js` lists them with their start function and album text. Adding an animal should need only data and assets (the home hero shows `animals[0]`).
 - `js/app.js` is a hash router. `render()` parses `#page/id`, builds an HTML string, and replaces `#app`'s contents. `WORLDS` describes the two ways in: animals by habitat and `PLACES` by continent; both use the same item page (`#animal/id`), and back goes to the item's habitat or continent. `#gallery` is an old route that now shows the habitats. Clicks are delegated through `data-tab`, `data-act` and `data-say`; after a re-render, focus is restored by hand. Any `render()` restarts the puzzle, so puzzle controls such as the hint must not call it.
 - `js/voice.js` (one shared `Audio` element, for iPhones) plays a recorded file when the content has one (`audio`), otherwise the device's Hebrew speech voice. Speaker buttons register their text in `narration` through `speaker()`.
 - `js/puzzle.js` draws each piece as an inline SVG clipped from the full picture. Board geometry is LTR although the page is RTL. Pieces lock only in the right place. The tray uses `touch-action` so swiping along it scrolls while dragging toward the board moves a piece.
@@ -51,11 +56,14 @@ The docs are in Hebrew and drive the work:
 - `js/dive.js` is the diving game: a finger, mouse or fish button sets a goal and the penguin swims towards it; catches are tested along the whole path between frames. The start button plays the instructions and also unlocks sound for the counting that follows without a press. Keep the note's height fixed: when it changed, the browser moved the board under the finger.
 - `js/sums.js` is the bear's arithmetic: a card is pressed or dragged onto the question mark. Sums run left to right, so its board is LTR. The logic test checks each sum against its spoken question and answer.
 - `js/build.js` is the pyramid game: a stone rests only where the two places under it are full. Its units (1000 x 1300) are shared with the pictures drawn by `pyramids.py`.
+- `js/brush.js` is the hippo's tooth cleaning: movement over a tooth is measured along the whole path, a press counts as a third. The places of the teeth fit the picture drawn by `hippo.py`.
+- `js/hop.js` is the kangaroo's game: a shape is asked aloud and the child picks its stone.
+- `js/drift.js` joins the continents into Pangaea. `continents.py art` writes its `MAP` line, so do not edit that by hand.
 - `js/storage.js` keeps stickers and mute in Local Storage and falls back to memory when it is blocked.
-- `tools/film/` builds the film in `assets/video/`: `timeline.py` (cuts and cues), `audio.py` (narration clean-up, synthetic camel call, music), `film.py` (each frame is a pure function of time). Run from `video-work/`, which is local only and holds the raw recordings in `recordings/` and Natural Earth's `map/land50.json`: `python3.11 ../tools/film/audio.py`, then `python3.11 ../tools/film/film.py render` (or `sheet 2,10,30` for a preview), then `../tools/film/package.sh camel`. The whale film: `whale_audio.py` (also writes `whale_timing.json` and the page's sounds), `whale.py render`, `package.sh whale 2.6`; `whale.py art` draws the whale page's SVG files, so do not edit those by hand. `whale.py` reuses `film.py`. The penguin film works the same way with `penguin_audio.py`, `penguin.py render`, `package.sh penguin 2.6` and `penguin.py art`; `penguin.py` reuses `whale.py`, and all soundtracks go through `whale_audio.soundtrack()`. The bear film: `bear_audio.py`, `bear.py render`, `package.sh bear`, `bear.py art` (which also draws the cards of the sums). The pyramids film: the same with `pyramids`; it has no call.
+- `tools/film/` builds the film in `assets/video/`: `timeline.py` (cuts and cues), `audio.py` (narration clean-up, synthetic camel call, music), `film.py` (each frame is a pure function of time). Run from `video-work/`, which is local only and holds the raw recordings in `recordings/` and Natural Earth's `map/land50.json`: `python3.11 ../tools/film/audio.py`, then `python3.11 ../tools/film/film.py render` (or `sheet 2,10,30` for a preview), then `../tools/film/package.sh camel`. The whale film: `whale_audio.py` (also writes `whale_timing.json` and the page's sounds), `whale.py render`, `package.sh whale 2.6`; `whale.py art` draws the whale page's SVG files, so do not edit those by hand. `whale.py` reuses `film.py`. The penguin film works the same way with `penguin_audio.py`, `penguin.py render`, `package.sh penguin 2.6` and `penguin.py art`; `penguin.py` reuses `whale.py`, and all soundtracks go through `whale_audio.soundtrack()`. The bear film: `bear_audio.py`, `bear.py render`, `package.sh bear`, `bear.py art` (which also draws the cards of the sums). The pyramids film: the same with `pyramids`; it has no call. The films of 1.1 work the same way with `hippo`, `kangaroo` and `continents`; maps of the past are schematic and must say "מפה להמחשה".
 - `tools/voice/` speaks Hebrew in the user's own voice, at the user's request: BlueTTS from hand-written phonemes, then kNN-VC conversion, scored by a speech recogniser. `smooth.py` then steadies the pitch, which had sounded robotic. A `|` inside a line makes it speak in two parts, for lines that come out unclear; single words come out badly. `get_models.sh DIR` downloads the models (keep them off the small home disk) and `VOICE_MODELS` points to them. `video-work/voice/pool.npy` is the user's voice: never commit it, and never describe the generated speech as a recording. Give new film files a new name so browsers do not use a cached copy.
 - The first published film (VP9/Opus WebM) failed in the user's Chrome on Android and on a laptop, though it played in Firefox 128 and Chromium 87 here; the cause was never found. Passing local tests does not prove that video works in current Chrome. VS Code's bundled Chromium cannot help: it plays neither WebM nor VP9.
-- The camel call is synthetic and must never be described as a real recording.
+- The camel call and the hippo call are synthetic and must never be described as real recordings.
 - `index.html` loads CSS and JS with a `?v=NN` suffix to get past browser caching. Raise it, and the version in the footer, with each release.
 
 ## Project-specific constraints
