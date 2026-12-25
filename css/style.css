@@ -174,3 +174,24 @@ nav #mute{flex:0 0 52px;padding:0;width:52px;font-size:22px}
 @media(max-width:550px){.panel:has(.build){padding:14px 10px}}
 @media(max-width:360px){.panel:has(.build){padding:14px 5px}}
 @media(prefers-reduced-motion:reduce){.build-stone,.build-sun,.build-day,.build-cap,.build-sphinx{transition:none!important}.build-board .build-place.need{animation:none;background:#ffdf6b}.build-stone.nudge{animation:none}}
+/* v1.1: the hippo's teeth */
+.panel:has(.brush){overflow-anchor:none}
+.brush{margin-top:16px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.brush-board{direction:ltr;position:relative;aspect-ratio:1;width:min(100%,max(290px,calc(100vh - 150px)));margin-inline:auto;border-radius:12px;box-shadow:0 0 0 4px #c29a4b;overflow:hidden;touch-action:none;cursor:pointer}
+.brush-board img{display:block;width:100%;pointer-events:none}
+.brush-back,.brush-smile{position:absolute;inset:0;height:100%}
+.brush-board .brush-tooth{position:absolute;width:max(48px,17.6%);height:19.6%;min-height:0;padding:0;border:0;border-radius:12px;background:none;opacity:1;transform:translate(-50%,-50%);display:block}
+.brush-board button:disabled{pointer-events:none}
+.brush-tooth img{position:absolute;inset:0;height:100%;object-fit:contain}
+.brush-tooth.lower img{transform:scaleY(-1)}
+.brush-dirt{transition:opacity .15s}
+.brush-tooth.clean .brush-dirt{opacity:0!important}
+.brush-tooth.clean::after{content:'✨';position:absolute;inset:auto 0 4%;text-align:center;font-size:clamp(18px,4vw,34px);animation:cheer .5s ease-in-out 3 alternate}
+.brush-number{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(32px,7vw,60px);font-weight:bold;line-height:1;color:#6b4a1e;text-shadow:0 0 6px #fff,0 0 3px #fff;pointer-events:none;animation:rise 1.3s ease-out forwards}
+.brush-fish{position:absolute;width:15%;transform:translate(-50%,-50%);pointer-events:none;will-change:left,top}
+.brush-start{position:absolute;inset:0;margin:auto;width:max-content;height:72px;padding:0 30px;font-size:26px;font-weight:bold;gap:12px;background:#ffdf9b;border:0;box-shadow:0 0 0 3px #c29a4b;border-radius:36px;direction:rtl}
+.brush-board.done{cursor:default}
+.brush-smile{animation:brush-close .6s ease-out .7s backwards}
+@keyframes brush-close{from{opacity:0;transform:scaleY(.8)}}
+@media(max-width:550px){.panel:has(.brush){padding:14px 10px}}
+@media(prefers-reduced-motion:reduce){.brush-number{opacity:0}}

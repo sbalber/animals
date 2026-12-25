@@ -146,6 +146,40 @@ window.ANIMALS = [
       { id: 'bear-redpanda', image: 'assets/fact-bear-redpanda.svg', imageAlt: 'פנדה אדומה עם זנב ארוך ומפוספס', audio: 'assets/audio/fact-bear-redpanda.m4a',
         text: 'הַפַּנְדָּה הָאֲדֻמָּה הִיא לֹא דֻּבָּה. הִיא קְרוֹבָה יוֹתֵר לַדְּבִיבוֹן!' }
     ]
+  },
+  {
+    id: 'hippo',
+    name: 'הִיפּוֹפּוֹטָם',
+    title: 'הַהִיפּוֹפּוֹטָם',
+    habitat: 'savanna',
+    image: 'assets/hippo.svg',
+    imageAlt: 'איור של היפופוטם וגור במים',
+    call: { src: 'assets/audio/hippo-call.m4a', label: 'קול ההיפופוטם, להמחשה', note: 'קוֹל לְהַמְחָשָׁה' },
+    video: { title: 'הַהִיפּוֹפּוֹטָם וּבֶן הַדּוֹד מֵהַבֹּץ', duration: 'כִּשְׁתֵּי דַּקּוֹת', credit: 'הקריינות נוצרה במחשב. קול ההיפופוטם: להמחשה',
+      sources: [
+        { src: 'assets/video/hippo-film.webm', type: 'video/webm; codecs="vp8, vorbis"' },
+        { src: 'assets/video/hippo-film.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
+      ],
+      poster: 'assets/video/hippo-film.jpg' },
+    // The tooth-cleaning game: eight teeth. words are said after each of the first seven, done after the last.
+    brush: { title: 'דָּגִים מְנַקִּים שִׁנַּיִם', image: 'assets/hippo-mouth.svg', tooth: 'assets/hippo-tooth.svg', dirt: 'assets/hippo-dirt.svg', fish: 'assets/hippo-fish.svg', smile: 'assets/hippo-smile.svg',
+      say: 'עִזְרוּ לַדָּג לְנַקּוֹת אֶת הַשִּׁנַּיִם! הָזִיזוּ אוֹתוֹ הָלוֹךְ וָשׁוֹב עַל כָּל שֵׁן, עַד שֶׁהִיא מַבְרִיקָה.', audio: 'assets/audio/hippo-brush.m4a',
+      words: ['שֵׁן אַחַת נְקִיָּה!', 'שְׁתֵּי שִׁנַּיִם נְקִיּוֹת!', 'שָׁלוֹשׁ שִׁנַּיִם נְקִיּוֹת!', 'אַרְבַּע שִׁנַּיִם נְקִיּוֹת!', 'חָמֵשׁ שִׁנַּיִם נְקִיּוֹת!', 'שֵׁשׁ שִׁנַּיִם נְקִיּוֹת!', 'שֶׁבַע שִׁנַּיִם נְקִיּוֹת!'], wordsAudio: 'assets/audio/hippo-count-#.m4a',
+      done: 'שְׁמוֹנֶה שִׁנַּיִם נְקִיּוֹת! כָּל הַכָּבוֹד! הַהִיפּוֹפּוֹטָם מְחַיֵּךְ!', doneAudio: 'assets/audio/hippo-done.m4a' },
+    facts: [
+      { id: 'hippo-elomeryx', image: 'assets/fact-hippo-elomeryx.svg', imageAlt: 'אלומריקס, חיה חומה עם ראש ארוך, ליד ביצה', audio: 'assets/audio/fact-hippo-elomeryx.m4a',
+        text: 'אֱלוֹמֶרִיקְס חַי לִפְנֵי יוֹתֵר מִשְּׁלוֹשִׁים מִילְיוֹן שָׁנָה. מֵהַמִּשְׁפָּחָה שֶׁלּוֹ בָּאוּ הַהִיפּוֹפּוֹטָמִים.' },
+      { id: 'hippo-whale', image: 'assets/fact-hippo-whale.svg', imageAlt: 'היפופוטם, לווייתן ודולפין יחד', audio: 'assets/audio/fact-hippo-whale.m4a',
+        text: 'הַקְּרוֹבִים בְּיוֹתֵר לַהִיפּוֹפּוֹטָם הֵם הַלִּוְיְתָנִים וְהַדּוֹלְפִינִים. לֹא הַסּוּס, וְלֹא הַפִּיל!' },
+      { id: 'hippo-walk', image: 'assets/fact-hippo-walk.svg', imageAlt: 'היפופוטם הולך על קרקעית הנהר', audio: 'assets/audio/fact-hippo-walk.m4a',
+        text: 'הַהִיפּוֹפּוֹטָם כִּמְעַט לֹא שׂוֹחֶה. הוּא הוֹלֵךְ וּמְקַפֵּץ עַל קַרְקָעִית הַנָּהָר.' },
+      { id: 'hippo-mouth', image: 'assets/fact-hippo-mouth.svg', imageAlt: 'היפופוטם פותח פה ענקי, ובתוכו יושב אדם, להמחשת הגודל', audio: 'assets/audio/fact-hippo-mouth.m4a',
+        text: 'הַפֶּה שֶׁל הַהִיפּוֹפּוֹטָם נִפְתָּח לְגֹבַהּ שֶׁל יוֹתֵר מִמֶּטֶר. אֲפִלּוּ אָדָם מְבֻגָּר, בִּישִׁיבָה, הָיָה נִכְנָס שָׁם!' },
+      { id: 'hippo-fish', image: 'assets/fact-hippo-fish.svg', imageAlt: 'דגים קטנים שוחים ליד הפה הפתוח של ההיפופוטם', audio: 'assets/audio/fact-hippo-fish.m4a',
+        text: 'יֵשׁ דָּגִים שֶׁשּׂוֹחִים לְתוֹךְ הַפֶּה שֶׁל הַהִיפּוֹפּוֹטָם, וּמְנַקִּים לוֹ אֶת הַשִּׁנַּיִם!' },
+      { id: 'hippo-sunscreen', image: 'assets/fact-hippo-sunscreen.svg', imageAlt: 'היפופוטם בשמש, ועל העור שלו טיפות אדומות', audio: 'assets/audio/fact-hippo-sunscreen.m4a',
+        text: 'לָעוֹר שֶׁל הַהִיפּוֹפּוֹטָם יֵשׁ קְרֵם הֲגָנָה מִשֶּׁלּוֹ: נוֹזֵל אָדֹם, שֶׁשּׁוֹמֵר עָלָיו מֵהַשֶּׁמֶשׁ.' }
+    ]
   }
 ];
 window.HABITATS = [

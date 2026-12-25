@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Real-browser checks in headless Firefox. Needs firefox and the Python package websocket-client.
 
-usage: browser_test.py layout|flow|whale|penguin|dive|bear|sums|build [--shots DIR] [--width N]   (layout takes one width, so that five can run side by side)
+usage: browser_test.py layout|flow|whale|penguin|dive|bear|sums|build|brush [--shots DIR] [--width N]   (layout takes one width, so that five can run side by side)
 """
 import base64, functools, http.server, json, os, shutil, socket, subprocess, sys, tempfile, threading, time
 import websocket
@@ -112,7 +112,7 @@ FILM = "new Promise(ok=>{setTimeout(()=>ok('no answer in 10 seconds'),10000);con
 
 
 def layout(b):
-    routes = ['home', 'habitats', 'countries', 'habitat/desert', 'album', 'animal/camel', 'animal/camel+game', 'animal/camel+facts', 'habitat/sea', 'animal/whale', 'animal/whale+game', 'animal/whale+facts', 'habitat/polar', 'animal/penguin', 'animal/penguin+game', 'animal/penguin+facts', 'habitat/forest', 'animal/bear', 'animal/bear+game', 'animal/bear+facts', 'continent/africa', 'animal/pyramids', 'animal/pyramids+game', 'animal/pyramids+facts']
+    routes = ['home', 'habitats', 'countries', 'habitat/desert', 'album', 'animal/camel', 'animal/camel+game', 'animal/camel+facts', 'habitat/sea', 'animal/whale', 'animal/whale+game', 'animal/whale+facts', 'habitat/polar', 'animal/penguin', 'animal/penguin+game', 'animal/penguin+facts', 'habitat/forest', 'animal/bear', 'animal/bear+game', 'animal/bear+facts', 'habitat/savanna', 'animal/hippo', 'animal/hippo+game', 'animal/hippo+facts', 'continent/africa', 'animal/pyramids', 'animal/pyramids+game', 'animal/pyramids+facts']
     for w, h in [(320, 640), (390, 844), (768, 1024), (1024, 768), (1366, 768)]:
         if WIDTH and w != WIDTH: continue
         b.size(w, h)
@@ -212,6 +212,35 @@ def penguin(b):
     b.js("(location.hash='habitats',1)"); time.sleep(.3); check('leaving the game is clean', where() == '#habitats')
 
 
+def brush(b):
+    """The hippo page, and the teeth cleaned at four widths: rubbed with a finger, led by a mouse, pressed."""
+    where, H = (lambda: b.js('location.hash')), "ANIMALS.find(a=>a.id==='hippo')"
+    clean = lambda: b.js("document.querySelectorAll('.brush-tooth.clean').length"); has = lambda sel: b.js("!!document.querySelector('%s')" % sel); tooth = '[data-tooth="{}"]'.format; TOP = "Math.round(document.querySelector('.brush-board').getBoundingClientRect().top)"
+    def open_(): b.go('animal/hippo'); b.click('[data-tab=game]'); b.js(FAKE); b.js("(document.querySelector('.brush-board').scrollIntoView({block:'center'}),1)")
+    def rub(i, kind, times=5):
+        x, y = b.centre(tooth(i), False); d = b.js("document.querySelector('.brush-board').offsetWidth") * .06
+        b.pointer(kind, [{'type': 'pointerMove', 'x': x, 'y': round(y - d)}] + ([{'type': 'pointerDown', 'button': 0}] if kind == 'touch' else []) + [{'type': 'pointerMove', 'x': x, 'y': round(y + (d if k % 2 == 0 else -d)), 'duration': 40} for k in range(times)] + ([{'type': 'pointerUp', 'button': 0}] if kind == 'touch' else []))
+    b.size(1024, 768); b.go('home'); b.click('.tile-habitats'); b.click('main a.tile[href="#habitat/savanna"]'); b.click('main a.tile'); check('savanna to hippo', where() == '#animal/hippo', where())
+    b.click('#back'); check('back to the savanna', where() == '#habitat/savanna', where())
+    b.go('animal/hippo'); film = b.js(FILM); check('hippo film plays and seeks', isinstance(film, list) and film[0] > .2 and 110 < film[1] < 190 and film[2] >= 59 and film[3] == 1280, str(film))
+    b.click('[data-tab=facts]'); [b.click('[data-act=next]') for _ in range(5)]; check('six hippo facts', b.js("document.querySelector('.count').textContent.startsWith('6 ')&&document.querySelector('[data-act=next]').disabled"))
+    open_(); b.click('.hero [data-say=screen]'); check('name speaker plays the hippo, marked as made up', b.js('played.includes(%s.call.src)' % H) and 'לְהַמְחָשָׁה' in b.js(H + '.call.note')); b.js('(Voice.stop(),played.length=0,1)')
+    b.js("(document.querySelector('.brush-board').scrollIntoView({block:'center'}),1)"); rub(0, 'touch'); check('nothing is cleaned before the start button', clean() == 0)
+    b.click('.brush-start'); check('start explains aloud', b.js('played.join()===%s.brush.audio' % H), str(b.js('played')))
+    b.js("(document.querySelector('%s').click(),1)" % tooth(2)); check('one press is not enough', clean() == 0); [b.js("(document.querySelector('%s').click(),1)" % tooth(2)) for _ in range(2)]; check('three presses clean a tooth, and it is counted', clean() == 1 and b.js("played.at(-1)==='assets/audio/hippo-count-1.m4a'"))
+    b.js("(document.querySelector('%s').click(),1)" % tooth(2)); check('a clean tooth is not counted twice', clean() == 1); b.click('[data-act=restart]'); check('restart', clean() == 0 and has('.brush-start'))
+    b.js("(document.querySelector('.brush-start').click(),[...document.querySelectorAll('.brush-tooth')].forEach(t=>{t.click();t.click();t.click()}),1)"); check('keyboard-style clicks finish', clean() == 8 and has('.brush-board.done') and has('.brush-smile'))
+    for w, h, kind in ((320, 640, 'touch'), (390, 844, 'touch'), (768, 1024, 'touch'), (1366, 768, 'mouse')):
+        b.size(w, h); open_(); b.shot('brush-start-%d' % w); b.click('.brush-start', kind); top = b.js(TOP)
+        for i in range(8):
+            rub(i, kind)
+            if i == 3: b.shot('brush-middle-%d' % w)
+            if i == 6: check('the board stays put while playing at %d' % w, b.js(TOP) == top, '%s %s' % (top, b.js(TOP)))
+        check('eight teeth, counted in order at %d' % w, clean() == 8 and b.js("played.filter(x=>x.includes('count')).join()===Array.from({length:7},(_,i)=>`assets/audio/hippo-count-${i+1}.m4a`).join()"), '%s %s' % (clean(), b.js('played')))
+        check('well done at %d' % w, b.js('played.at(-1)===%s.brush.doneAudio' % H) and where() == '#animal/hippo'); time.sleep(1.5); b.shot('brush-done-%d' % w)
+    b.click('.puzzle-note .action'); check('the hippo sticker', where() == '#album' and b.js("document.querySelectorAll('.earned').length===1"))
+
+
 def dive(b):
     TOP = "Math.round(document.querySelector('.dive-board').getBoundingClientRect().top)"
     where, d = (lambda: b.js('location.hash')), Dive(b)
@@ -289,7 +318,7 @@ def flow(b):
         b.click('#back', kind); check(kind + ' back home', where() == '#home', where())
         b.click('.brand', kind); b.click('.tile-habitats', kind); b.click('.tile.future', kind); check(kind + ' unavailable habitat is inert', where() == '#habitats', where())
         b.click('main a.tile[href="#habitat/desert"]', kind); b.click('main a.tile', kind); b.click('#back', kind); check(kind + ' back to desert', where() == '#habitat/desert', where()); b.click('#back', kind); check(kind + ' back to the habitats', where() == '#habitats', where())
-    b.go('habitat/savanna'); check('empty habitat route', b.js("document.querySelector('h1').textContent.includes('לֹא נִמְצָא')"))
+    b.go('habitat/mountains'); check('empty habitat route', b.js("document.querySelector('h1').textContent.includes('לֹא נִמְצָא')"))
 
     b.go('animal/camel'); b.click('[data-tab=facts]')
     for _ in range(5): b.click('[data-act=next]')
@@ -390,7 +419,7 @@ def build(b):
 profile = tempfile.mkdtemp(prefix='animals-test-')
 b = Browser(profile)
 try:
-    {'layout': layout, 'flow': flow, 'whale': whale, 'penguin': penguin, 'dive': dive, 'bear': bear, 'sums': sums, 'build': build}[PART](b)
+    {'layout': layout, 'flow': flow, 'whale': whale, 'penguin': penguin, 'dive': dive, 'bear': bear, 'sums': sums, 'build': build, 'brush': brush}[PART](b)
     check('no script errors', not b.errors, str(b.errors))
 finally:
     b.close(); shutil.rmtree(profile, ignore_errors=True)

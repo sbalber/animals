@@ -68,7 +68,7 @@
 | דגים מנקים את השיניים (מעיינות מזימה, קניה) | [The Standard][6], [PBS][7] | תואם |
 | נוזל אדום שמגן מהשמש | [Wikipedia][4] | תואם. אינו דם ואינו זיעה |
 | כ-40 ק"ג עשב בלילה | [Wikipedia][4], לפי תקציר | תואם |
-| יונק מתחת למים; נח על גב האם | [Wikipedia][4] | יניקה: לפי תקציר. גב האם: להשלים מקור לפני פרסום |
+| יונק מתחת למים; נח על גב האם | [Wildlife Safari][8] | תואם: "suckles underwater, then sleeps and rests on his mother's back" |
 
 [1]: https://en.wikipedia.org/wiki/Elomeryx
 [2]: https://www.scientificamerican.com/article/rooting-the-river-horse/
@@ -77,6 +77,7 @@
 [5]: https://a-z-animals.com/blog/hippo-mouth-size-and-facts/
 [6]: https://www.standardmedia.co.ke/article/2001454849/mzima-springs-where-fish-groom-hippos
 [7]: https://www.pbs.org/wnet/nature/perfect-partners-hippos-get-clean/14200
+[8]: https://wildlifesafari.info/how-the-hippo-raises-its-young.html
 
 ## משחק: דגים מנקים שיניים
 פה פתוח של היפופוטם, ובו שמונה שיניים עם בוץ ועשב. הילד מעביר את הדג הלוך וחזור על כל שן עד שהיא מבריקה. כל שן נקייה נספרת בקול. בסוף ההיפופוטם סוגר את הפה ומחייך. אפשר גם ללחוץ על שן כמה פעמים. בלי זמן ובלי הפסד.

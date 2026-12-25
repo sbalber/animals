@@ -8,23 +8,29 @@ function load(files, extra = {}) {
   files.forEach(f => vm.runInContext(read(f), c));
   return c;
 }
-const c = load(['data/animals.js', 'js/puzzle.js', 'js/dive.js', 'js/build.js']);
+const c = load(['data/animals.js', 'js/puzzle.js', 'js/dive.js', 'js/build.js', 'js/brush.js']);
 const voweled = (id, text) => { for (const word of text.match(/[א-ת\u05b0-\u05c7]+/g)) assert(/[\u05b0-\u05bc\u05c1\u05c2]/.test(word), `${id}: no vowel marks in ${word}`); };
 
 for (const a of c.ANIMALS.concat(c.PLACES)) {
   assert(a.habitat ? c.HABITATS.some(h => h.id === a.habitat) : c.CONTINENTS.some(h => h.id === a.continent), a.id + ': unknown habitat or continent');
-  for (const f of [a.image, a.call.src, a.puzzle?.image, a.dots?.image, a.dots?.audio, a.dots?.doneAudio, ...(a.dive ? [a.dive.image, a.dive.penguin, a.dive.fish, a.dive.chick, a.dive.adult, a.dive.audio, a.dive.doneAudio, ...a.dive.words.map((_, i) => a.dive.wordsAudio.replace('#', i + 1))] : []), ...(a.sums ? [...a.sums.cards.map(x => x.image), a.sums.audio, a.sums.missAudio, a.sums.doneAudio, ...a.sums.asks.map((_, i) => a.sums.asksAudio.replace('#', i + 1)), ...a.sums.rights.map((_, i) => a.sums.rightsAudio.replace('#', i + 1))] : []), ...(a.build ? [a.build.ground, a.build.sun, a.build.cap, a.build.sphinx, a.build.wink, a.build.audio, a.build.hintAudio, a.build.doneAudio, ...a.build.signs.map(x => a.build.stone.replace('#', x))] : []), ...a.video.sources.map(s => s.src), a.video.poster, ...a.facts.flatMap(x => [x.image, x.audio])].filter(Boolean)) assert(fs.existsSync(path.join(root, f)), 'missing ' + f);
+  for (const f of [a.image, a.call.src, a.puzzle?.image, a.dots?.image, a.dots?.audio, a.dots?.doneAudio, ...(a.dive ? [a.dive.image, a.dive.penguin, a.dive.fish, a.dive.chick, a.dive.adult, a.dive.audio, a.dive.doneAudio, ...a.dive.words.map((_, i) => a.dive.wordsAudio.replace('#', i + 1))] : []), ...(a.brush ? [a.brush.image, a.brush.tooth, a.brush.dirt, a.brush.fish, a.brush.smile, a.brush.audio, a.brush.doneAudio, ...a.brush.words.map((_, i) => a.brush.wordsAudio.replace('#', i + 1))] : []), ...(a.sums ? [...a.sums.cards.map(x => x.image), a.sums.audio, a.sums.missAudio, a.sums.doneAudio, ...a.sums.asks.map((_, i) => a.sums.asksAudio.replace('#', i + 1)), ...a.sums.rights.map((_, i) => a.sums.rightsAudio.replace('#', i + 1))] : []), ...(a.build ? [a.build.ground, a.build.sun, a.build.cap, a.build.sphinx, a.build.wink, a.build.audio, a.build.hintAudio, a.build.doneAudio, ...a.build.signs.map(x => a.build.stone.replace('#', x))] : []), ...a.video.sources.map(s => s.src), a.video.poster, ...a.facts.flatMap(x => [x.image, x.audio])].filter(Boolean)) assert(fs.existsSync(path.join(root, f)), 'missing ' + f);
   for (const f of a.facts) {
     assert(f.imageAlt, f.id + ': no alt text');
     voweled(f.id, f.text);
   }
-  assert.equal([a.puzzle, a.dots, a.dive, a.sums, a.build].filter(Boolean).length, 1, a.id + ': needs exactly one game');
+  assert.equal([a.puzzle, a.dots, a.dive, a.sums, a.build, a.brush].filter(Boolean).length, 1, a.id + ': needs exactly one game');
   if (a.dive) {
     assert.equal(a.dive.words.length, a.dive.count); [a.dive.title, a.dive.say, a.dive.done, ...a.dive.words].forEach(t => voweled(a.id, t));
     for (const rnd of [() => 0, () => .999, Math.random, Math.random, Math.random]) {
       const p = c.Dive.spots(a.dive.count, rnd); assert.equal(p.length, a.dive.count);
       p.forEach(([x, y], i) => { assert(x > .08 && x < .92 && y > .42 && y < .86, 'fish outside the sea'); p.slice(0, i).forEach(q => assert(Math.hypot(q[0] - x, (q[1] - y) * .75) > .1, 'fish too close')); });
     }
+  }
+  if (a.brush) {
+    const { teeth, rubbed, rub } = c.Brush, sum = (a, b) => rubbed(a, b).reduce((s, x) => s + x, 0);
+    assert.equal(a.brush.words.length, teeth.length - 1); [a.brush.title, a.brush.say, a.brush.done, ...a.brush.words].forEach(t => voweled(a.id, t));
+    teeth.forEach(([x, y], i) => { const r = rubbed([x, y - 60], [x, y + 60]); assert(Math.abs(r[i] - 120) < 1 && Math.abs(sum([x, y - 60], [x, y + 60]) - 120) < 1, 'a rub counts for its own tooth only'); });
+    assert.equal(sum([500, 557], [520, 557]), 0, 'the tongue is not a tooth'); assert(rubbed([100, 429], [900, 429]).slice(0, 4).every(d => d > 150 && d < rub / 2), 'one quick pass is not enough');
   }
   if (a.build) {
     const { places, tray, size: [w, h, sw, sh] } = c.Build, p = places(), box = q => assert(q.x >= 0 && q.y >= 0 && q.x + sw <= w && q.y + sh <= h, 'outside the board'), apart = (q, r) => Math.abs(q.x - r.x) >= sw || Math.abs(q.y - r.y) >= sh;
@@ -71,4 +77,4 @@ mem['animals-app-v1'] = '{broken'; assert(!load(['js/storage.js'], { localStorag
 const blocked = { getItem() { throw new Error(); }, setItem() { throw new Error(); } };
 s = load(['js/storage.js'], { localStorage: blocked }).Store;
 assert(!s.persistent && s.addSticker('camel') && s.hasSticker('camel'), 'must work when storage is blocked');
-console.log('Data, puzzle, dots and dive geometry, sums, storage: PASS');
+console.log('Data, puzzle, dots and dive geometry, brushing, sums, storage: PASS');

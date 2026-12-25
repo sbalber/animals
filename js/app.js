@@ -16,7 +16,8 @@ const GAMES = {
   dots: { start: startDots, invite: 'חַבְּרוּ אֶת הַנְּקֻדּוֹת' },
   dive: { start: startDive, invite: 'עִזְרוּ לַפִּינְגְּוִין לִתְפֹּס דָּגִים' },
   sums: { start: startSums, invite: 'פִּתְרוּ חֲמִשָּׁה תַּרְגִּילִים' },
-  build: { start: startBuild, invite: 'בְּנוּ פִּירָמִידָה' }
+  build: { start: startBuild, invite: 'בְּנוּ פִּירָמִידָה' },
+  brush: { start: startBrush, invite: 'נַקּוּ אֶת הַשִּׁנַּיִם' }
 };
 const gameOf = a => Object.keys(GAMES).find(k => a[k]);
 let tab = 'video', factIndex = 0, bigText = false, hint = true;
@@ -147,6 +148,18 @@ function startBuild(item) {
   });
 }
 
+function startBrush(animal) {
+  const count = app.querySelector('#puzzle-count'), note = app.querySelector('#puzzle-note'), b = animal.brush, n = b.words.length + 1;
+  const show = k => { count.textContent = `🦷 ${k} מִתּוֹךְ ${n}`; };
+  show(0);
+  note.textContent = b.say;
+  note.style.minHeight = note.offsetHeight + 'px';
+  Brush.mount(app.querySelector('#brush'), b, {
+    onStart() { Voice.say(b.say, b.audio); },
+    onClean(k) { show(k); note.textContent = b.words[k - 1]; Voice.say(b.words[k - 1], b.wordsAudio.replace('#', k)); },
+    onDone() { show(n); celebrate(animal, note, b.done, b.doneAudio); }
+  });
+}
 function startSums(animal) {
   const count = app.querySelector('#puzzle-count'), note = app.querySelector('#puzzle-note'), s = animal.sums, n = s.tasks.length;
   const stars = k => { count.className = 'count stars'; count.setAttribute('role', 'img'); count.setAttribute('aria-label', `${k} כוכבים מתוך ${n}`); count.innerHTML = Array.from({ length: n }, (_, i) => `<i${i < k ? ' class="earned"' : ''}>⭐</i>`).join(''); };

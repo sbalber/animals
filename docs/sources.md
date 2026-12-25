@@ -36,6 +36,12 @@
 | pyramids-sphinx | הספינקס: גוף אריה, ראש אדם, מסלע אחד. פסל אחד חצוב מסלע האם | [Wikipedia][20] | תואם |
 | pyramids-workers | הפועלים גרו בעיר קרובה, עם מאפייה. הארכאולוג Mark Lehner: עיר פועלים ליד הפירמידות, ובה המאפייה העתיקה ביותר שנמצאה במצרים; הבונים לא היו עבדים | [Harvard Magazine][21] | תואם |
 | pyramids-maya | פירמידות המאיה: מדרגות, ועל רבות מהן מקדש. פירמידות מדורגות במסו-אמריקה, רבות עם מקדש בראשן | [Wikipedia][22] | תואם |
+| hippo-elomeryx (היפופוטם) | אלומריקס חי לפני יותר מ-30 מיליון שנה; ההיפופוטמים באו מהמשפחה שלו | [Wikipedia][23], [Scientific American][24] | תואם. האנתרקותרידים נחשבים למשפחת המוצא; אין הוכחה שאלומריקס עצמו אב ישיר, ולכן "מהמשפחה שלו" |
+| hippo-whale | הקרובים החיים הקרובים ביותר: לוויתנים ודולפינים | [Wikipedia][25], [Scientific American][24] | תואם |
+| hippo-walk | כמעט לא שוחה, הולך ומקפץ על הקרקעית | [Wikipedia][25] | תואם. יש ויכוח אם הוא מסוגל לשחות |
+| hippo-mouth | הפה נפתח ליותר ממטר; אדם בישיבה היה נכנס | [A-Z Animals][26] | תואם: כ-1.2 מ'. ההשוואה לאדם יושב (כ-90 ס"מ) היא חישוב שלנו |
+| hippo-fish | דגים מנקים את השיניים | [The Standard][27], [PBS][28] | תואם: מעיינות מזימה, קניה |
+| hippo-sunscreen | נוזל אדום שמגן על העור מהשמש | [Wikipedia][25] | תואם. אינו דם ואינו זיעה |
 
 הניקוד והניסוח טרם נבדקו בידי אדם.
 
@@ -70,6 +76,12 @@
 [20]: https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza
 [21]: https://www.harvardmagazine.com/2003/07/who-built-the-pyramids-html
 [22]: https://en.wikipedia.org/wiki/Mesoamerican_pyramids
+[23]: https://en.wikipedia.org/wiki/Elomeryx
+[24]: https://www.scientificamerican.com/article/rooting-the-river-horse/
+[25]: https://en.wikipedia.org/wiki/Hippopotamus
+[26]: https://a-z-animals.com/blog/hippo-mouth-size-and-facts/
+[27]: https://www.standardmedia.co.ke/article/2001454849/mzima-springs-where-fish-groom-hippos
+[28]: https://www.pbs.org/wnet/nature/perfect-partners-hippos-get-clean/14200
 
 ## מרשם מדיה
 | קובץ | תיאור | מקור | רישיון |
@@ -96,6 +108,10 @@
 | assets/pyramids*.svg, assets/fact-pyramids-*.svg | איורי הפירמידות, אבני המשחק, הספינקס והכרטיסים | נוצרו בקוד עבור הפרויקט (Claude), מתוך tools/film/pyramids.py | של הפרויקט |
 | assets/video/pyramids-film.* | סרט מונפש ותמונת פתיחה | כנ"ל. סימני הכתב המצריים וסימני המאיה הם ציורים מקוריים ופשוטים, לא העתק של כתובת אמיתית | של הפרויקט |
 | assets/audio/fact-pyramids-*, pyramids-hello, pyramids-build, pyramids-hint, pyramids-done והקריינות בסרט הפירמידות | דיבור שנוצר במחשב בקולו של המשתמש, לבקשתו | כמו בלוויתן | של הפרויקט |
+| assets/hippo*.svg, assets/fact-hippo-*.svg | איורי ההיפופוטם, משחק השיניים והכרטיסים | נוצרו בקוד עבור הפרויקט (Claude), מתוך tools/film/hippo.py | של הפרויקט |
+| assets/video/hippo-film.* | סרט מונפש ותמונת פתיחה | כנ"ל; קול ההיפופוטם בסרט סינתטי ומסומן "קול להמחשה" | של הפרויקט |
+| assets/audio/fact-hippo-*, hippo-brush, hippo-count-*, hippo-done והקריינות בסרט ההיפופוטם | דיבור שנוצר במחשב בקולו של המשתמש, לבקשתו | כמו בלוויתן | של הפרויקט |
+| assets/audio/hippo-call.m4a | קול היפופוטם סינתטי, מוצג תמיד עם "קול להמחשה". לא נמצאה הקלטה אמיתית ברישיון מתאים | נוצר בקוד עבור הפרויקט (Claude), מתוך tools/film/hippo_audio.py | של הפרויקט |
 | קווי החוף במפות הסרט | נתוני מפה 1:50m | [Natural Earth](https://www.naturalearthdata.com) | נחלת הכלל |
 
 אין בפרויקט צילומים, מוזיקה או גופנים חיצוניים. ההקלטות החיצוניות היחידות הן קול הלוויתן, קול הפינגווינים וקול הדובים. הכיתוב בסרט צויר בגופן DejaVu Sans. סמלי האמוג'י מוצגים מגופן המכשיר.
