@@ -56,6 +56,19 @@
 | continents-nails | היבשות זזות במהירות שבה גדלות הציפורניים | [USGS][44] | תואם, לפי תקציר חיפוש: האתר חוסם קריאה אוטומטית: USGS |
 | continents-atlantic | האוקיינוס האטלנטי נפתח כשאמריקה ואפריקה התרחקו, וממשיך להתרחב | [USGS][45] | תואם: כ-2.5 ס"מ בשנה ברכס האמצעי |
 
+## "הטיול הגדול": עובדות שאין להן כרטיס
+שאר השאלות מבוססות על הכרטיסים שלמעלה. התחנות מספרות רק מה שכתוב בכרטיסים, נאמר בסרטים או מופיע כאן.
+
+| עובדה | מקור | מצב |
+|---|---|---|
+| האופוסום הוא חיית כיס, והגורים גדלים בכיס של אימא; חי בצפון אמריקה | [National Zoo](https://nationalzoo.si.edu/animals/common-opossum), [Wikipedia](https://en.wikipedia.org/wiki/Virginia_opossum) | תואם, לפי תקציר חיפוש. חיית הכיס היחידה בצפון אמריקה מצפון למקסיקו |
+| לטרנטולה שמונה רגליים שעירות; חיה גם בדרום אמריקה | [Desert Museum](https://www.desertmuseum.org/kids/oz/long-fact-sheets/tarantula), [National Zoo](https://nationalzoo.si.edu/animals/goliath-bird-eating-tarantula) | תואם, לפי תקציר חיפוש |
+| היגואר הוא החתול הגדול ביותר באמריקה, שוחה מצוין ותופס דגים; חי בקולומביה | [Cat Specialist Group](https://www.catsg.org/living-species-jaguar), [Panthera](https://panthera.org/cat/jaguar) | תואם, לפי תקציר חיפוש |
+| השיניים של הארנב גדלות כל החיים ונשחקות בלעיסה; ארנבים חיים באירופה | [Skansen](https://skansen.se/en/mellerud-rabbit/), [Wikipedia](https://en.wikipedia.org/wiki/European_rabbit) | תואם, לפי תקציר חיפוש. ארנב הבר מוצאו בספרד, ולשוודיה הביאו אותו בני אדם |
+| הקולוסיאום עומד ברומא כמעט אלפיים שנה, ועשרות אלפי אנשים באו לראות בו מופעים | [World History](https://www.worldhistory.org/Colosseum/), [History.com](https://www.history.com/articles/colosseum) | תואם, לפי תקציר חיפוש: נבנה בשנים 72 עד 80, כ-50,000 צופים. לילדים לא מספרים על קרבות |
+| בית המקדש עמד בירושלים לפני אלפיים שנה; הכותל הוא חלק מהחומה שסביב הר הבית | [Wikipedia](https://en.wikipedia.org/wiki/Western_Wall), [Chabad.org](https://www.chabad.org/article.aspx?aid=6224524) | תואם, לפי תקציר חיפוש: הכותל הוא קיר תמך של ההר ולא קיר של המקדש |
+| הודו הייתה אי גדול לפני שהתנגשה באסיה | [Geological Society](https://www.geolsoc.org.uk/Plate-Tectonics/Chap3-Plate-Margins/Convergent/Continental-Collision) | תואם. אותו מקור כמו בסרט היבשות |
+
 הניקוד והניסוח טרם נבדקו בידי אדם.
 
 ## תסריט הסרטון
@@ -148,7 +161,8 @@
 | assets/continents*.svg, assets/fact-continents-*.svg, הצורות בתוך js/drift.js | איורי היבשות, המפות, הכרטיסים וחלקי המשחק | נוצרו בקוד עבור הפרויקט (Claude), מתוך tools/film/continents.py. קווי החוף: Natural Earth 1:50m, נחלת הכלל | של הפרויקט |
 | assets/video/continents-film.* | סרט מונפש ותמונת פתיחה | כנ"ל. מפת היום מדויקת. מפות העבר סכמטיות: קווי החוף של היום, מוזזים כגופים קשיחים לפי שחזור מקובל (ההתאמה של Bullard לדרום אמריקה; שאר הסיבובים לפי ערכים מקובלים וכוונון בעין), עם סיבוב כללי של העולם כדי שהכול ייכנס לדף. לכן כתוב עליהן "מפה להמחשה" | של הפרויקט |
 | assets/audio/fact-continents-*, continents-hello, continents-join, continents-name-*, continents-hint, continents-done והקריינות בסרט היבשות | דיבור שנוצר במחשב בקולו של המשתמש, לבקשתו | כמו בלוויתן | של הפרויקט |
-| assets/big-trip-sketch.webp, docs/big-trip-map.png | סקיצה של המשחק "הטיול הגדול" | נוצרה בקוד עבור הפרויקט (Claude), מתוך tools/film/bigtrip.py ומציורי האפליקציה. קווי החוף: Natural Earth | של הפרויקט |
+| assets/trip-*.svg, assets/trip-map.webp, docs/big-trip-map.png | לוח "הטיול הגדול", החיילים, הר הגעש, הכדור הפורח ותמונות התחנות החדשות. ציור בית המקדש הוא להמחשה: אין תמונה שלו מזמנו | נוצרו בקוד עבור הפרויקט (Claude), מתוך tools/film/bigtrip.py ומציורי האפליקציה. קווי החוף: Natural Earth | של הפרויקט |
+| assets/audio/trip-* | דיבור שנוצר במחשב בקולו של המשתמש, לבקשתו | כמו בלוויתן | של הפרויקט |
 | קווי החוף במפות הסרט | נתוני מפה 1:50m | [Natural Earth](https://www.naturalearthdata.com) | נחלת הכלל |
 
 אין בפרויקט צילומים, מוזיקה או גופנים חיצוניים. ההקלטות החיצוניות היחידות הן קול הלוויתן, קול הפינגווינים וקול הדובים. הכיתוב בסרט צויר בגופן DejaVu Sans. סמלי האמוג'י מוצגים מגופן המכשיר.

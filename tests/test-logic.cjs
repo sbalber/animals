@@ -2,13 +2,14 @@
 // Data and puzzle-geometry checks without a browser. Screens and interaction are covered by browser_test.py.
 const fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert');
 const root = path.join(__dirname, '..');
+const exists = f => fs.existsSync(path.join(root, f)) && fs.statSync(path.join(root, f)).size > 0;
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 function load(files, extra = {}) {
   const c = vm.createContext({ ...extra }); c.window = c;
   files.forEach(f => vm.runInContext(read(f), c));
   return c;
 }
-const c = load(['data/animals.js', 'js/puzzle.js', 'js/dive.js', 'js/build.js', 'js/brush.js', 'js/hop.js', 'js/drift.js']);
+const c = load(['data/animals.js', 'data/trip.js', 'js/trip.js', 'js/puzzle.js', 'js/dive.js', 'js/build.js', 'js/brush.js', 'js/hop.js', 'js/drift.js']);
 const voweled = (id, text) => { for (const word of text.match(/[א-ת\u05b0-\u05c7]+/g)) assert(/[\u05b0-\u05bc\u05c1\u05c2]/.test(word), `${id}: no vowel marks in ${word}`); };
 
 for (const a of c.ANIMALS.concat(c.PLACES)) {
@@ -84,6 +85,27 @@ for (const a of c.ANIMALS.concat(c.PLACES)) {
   }
 }
 
+// The big trip: a path inside the map, stops and questions that are complete, and sounds and pictures that exist.
+{
+  const t = c.TRIP, { way, ask, size: [w, h], full } = c.Trip, facts = c.ANIMALS.concat(c.PLACES).flatMap(a => a.facts), sound = n => assert(exists(t.audio.replace('#', n)), 'no sound: ' + n);
+  assert.equal(way.length, 31); assert.equal(ask.length, 4); assert.equal(full, 5);
+  way.forEach(([x, y], i) => { assert(x > 30 && x < w - 30 && y > 30 && y < h - 30, 'square outside the map'); way.slice(0, i).forEach(q => assert(Math.hypot(q[0] - x, q[1] - y) > 75, 'squares too close: ' + i)); });
+  for (const [i, [name, text]] of Object.entries(t.stops)) { assert(+i > 0 && +i < 30 && !ask.includes(+i), 'stop on a wrong square'); voweled('stop ' + i, name + ' ' + text); sound('stop-' + i); }
+  for (const [n, text] of Object.entries(t.lines)) { voweled(n, text); sound(n); }
+  Object.keys(t.pawns).forEach(k => { assert(t.lines[k]); assert(exists(`assets/trip-pawn-${k}.svg`) && exists(`assets/trip-balloon-${k}.svg`)); });
+  for (let i = 0; i <= full; i++) assert(exists(`assets/trip-volcano-${i}.svg`));
+  [t.sticker.image, 'assets/trip-map.webp'].forEach(f => assert(exists(f), f));
+  assert.equal(new Set(t.questions.map(q => q.id)).size, t.questions.length); assert(t.questions.length >= 40);
+  for (const q of t.questions) {
+    assert(q.answers.length >= 2 && q.answers.length <= 3 && q.answers[q.right], q.id); sound('ask-' + q.id); voweled(q.id, q.text);
+    assert(!q.fact !== !q.why, q.id + ': one explanation'); if (q.fact) assert(facts.some(f => f.id === q.fact), q.id + ': no such card'); else { voweled(q.id, q.why); sound('why-' + q.id); }
+    q.answers.forEach(([p, a]) => { voweled(q.id, a); if (p[0] === '@') assert(exists(`assets/${p.slice(1)}.svg`), p); });
+    const cues = c.TRIP_CUES[q.id]; assert(cues && cues.length === q.answers.length && cues.every((x, i) => x > (i ? cues[i - 1] : .5)), q.id + ': times of the answers');
+  }
+  assert.equal(c.TRIP_CUES.boom.length, 4);
+  const right = [0, 1, 2].map(i => t.questions.filter(q => q.right === i).length); assert(Math.min(...right) > 5, 'the right answer is always in the same place: ' + right);
+}
+
 const [cols, rows] = [6, 5];
 for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) {
   const s = c.Puzzle.sides(k, r, cols, rows);
@@ -102,4 +124,4 @@ mem['animals-app-v1'] = '{broken'; assert(!load(['js/storage.js'], { localStorag
 const blocked = { getItem() { throw new Error(); }, setItem() { throw new Error(); } };
 s = load(['js/storage.js'], { localStorage: blocked }).Store;
 assert(!s.persistent && s.addSticker('camel') && s.hasSticker('camel'), 'must work when storage is blocked');
-console.log('Data, puzzle, dots and dive geometry, brushing, sums, storage: PASS');
+console.log('Data, puzzle, dots and dive geometry, brushing, sums, the big trip, storage: PASS');

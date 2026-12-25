@@ -3,7 +3,7 @@ const app = document.querySelector('#app');
 const back = document.querySelector('#back');
 const mute = document.querySelector('#mute');
 const status = document.querySelector('#status');
-const animals = window.ANIMALS, places = window.PLACES, items = animals.concat(places);
+const animals = window.ANIMALS, places = window.PLACES, items = animals.concat(places), trip = window.TRIP;
 // The two ways into the content: animals by where they live, and places by continent.
 const WORLDS = {
   habitats: { page: 'habitat', groups: window.HABITATS, of: animals, title: 'בַּעֲלֵי הַחַיִּים', text: 'אֵיפֹה הַחַיּוֹת גָּרוֹת? בַּחֲרוּ מָקוֹם.', ask: 'מִי גָּר כָּאן? לַחֲצוּ עַל הַחַיָּה.' },
@@ -56,18 +56,29 @@ const panels = {
 };
 
 function albumScreen() {
-  const slots = items.map(a => Store.hasSticker(a.id)
+  const slots = items.concat(trip.sticker).map(a => Store.hasSticker(a.id)
     ? `<div class="sticker"><div class="sticker-slot earned">${photo(a)}</div><h2>${esc(a.name)}</h2></div>`
-    : `<a class="sticker" href="#animal/${a.id}"><div class="sticker-slot" aria-hidden="true">🐾</div><h2>${esc(a.name)}</h2><p>${GAMES[gameOf(a)].invite} וְקַבְּלוּ מַדְבֵּקָה!</p></a>`).join('');
-  const any = items.some(a => Store.hasSticker(a.id));
+    : `<a class="sticker" href="#${a === trip.sticker ? 'trip' : 'animal/' + a.id}"><div class="sticker-slot" aria-hidden="true">🐾</div><h2>${esc(a.name)}</h2><p>${a === trip.sticker ? 'טַיְּלוּ בְּכָל הָעוֹלָם' : GAMES[gameOf(a)].invite} וְקַבְּלוּ מַדְבֵּקָה!</p></a>`).join('');
+  const any = items.concat(trip.sticker).some(a => Store.hasSticker(a.id));
   return heading('הָאַלְבּוֹם שֶׁלִּי', any ? 'כָּל הַכָּבוֹד! יֵשׁ לָכֶם מַדְבֵּקוֹת בָּאַלְבּוֹם.' : 'כָּאן יוֹפִיעוּ הַמַּדְבֵּקוֹת. שַׂחֲקוּ בַּמִּשְׂחָק שֶׁל כָּל חַיָּה כְּדֵי לְקַבֵּל אוֹתָן.')
     + `<section class="panel album-panel">${slots}${Store.persistent ? '' : '<p class="notice">אי אפשר לשמור מדבקות בדפדפן הזה. הן יופיעו רק עד סגירת הדף.</p>'}</section>`;
 }
 
-// A game that is still only an idea: its sketch, clearly marked as not ready.
+// The board game of the home screen. Its note keeps the room of the longest line, so the board stays still.
 function tripScreen() {
-  return heading('הַטִּיּוּל הַגָּדוֹל', 'הַטִּיּוּל הַגָּדוֹל. הַמִּשְׂחָק הַזֶּה עֲדַיִן בַּהֲכָנָה. כָּאן אֶפְשָׁר לִרְאוֹת אֵיךְ הוּא יֵרָאֶה.')
-    + `<section class="panel"><p class="notice">🚧 הַמִּשְׂחָק עֲדַיִן בַּהֲכָנָה. כָּכָה הוּא יֵרָאֶה:</p><div class="sketch" tabindex="0" role="group" aria-label="סקיצה של לוח המשחק"><img src="assets/big-trip-sketch.webp" width="1600" height="1446" alt="סקיצה: מפת העולם ועליה מסלול של 30 צעדים, הר געש, קובייה, וארבעה חיילים: חתול, כלב, ארנב וקיפוד"></div></section>`;
+  return `<div class="heading"><h1>הַטִּיּוּל הַגָּדוֹל</h1>${speaker('screen', trip.lines.choose, trip.audio.replace('#', 'choose'))}</div>
+    <section class="panel"><div class="controls"><button data-act="restart">🔄 מֵהַתְחָלָה</button></div><div id="trip" class="trip"></div><p id="puzzle-note" class="puzzle-note" aria-live="polite"></p></section>`;
+}
+function startTrip() {
+  const note = app.querySelector('#puzzle-note'), facts = items.flatMap(a => a.facts);
+  note.textContent = trip.lines.boom; note.style.minHeight = note.offsetHeight + 'px'; note.textContent = trip.lines.choose;
+  Trip.mount(app.querySelector('#trip'), trip, window.TRIP_CUES, {
+    // A line that was cut off by a speaker button does not bring the next one with it.
+    say(text, file, onend, quiet) { if (!quiet) note.textContent = text; Voice.say(text, file, error => onend && onend(error || (app.querySelector('.playing') ? 'stopped' : undefined))); },
+    time: Voice.time,
+    fact: id => facts.find(f => f.id === id),
+    onWin(text, audio) { celebrate(trip.sticker, note, text, audio); }
+  });
 }
 
 function render() {
@@ -80,7 +91,7 @@ function render() {
   const world = WORLDS[page], [up, inside] = Object.entries(WORLDS).find(([, w]) => w.page === page) || [];
   const group = inside && inGroup(inside, id).length && inside.groups.find(h => h.id === id);
   let parent = 'home', html;
-  if (page === 'home') html = `<section class="hero"><div>${heading('בּוֹאוּ נֵצֵא לְטִיּוּל!', 'שָׁלוֹם, מְטַיְּלִים! אֶפְשָׁר לִפְגֹּשׁ אֶת בַּעֲלֵי הַחַיִּים, לְטַיֵּל בַּאֲרָצוֹת, אוֹ לִפְתֹּחַ אֶת אַלְבּוֹם הַמַּדְבֵּקוֹת.')}<p>מַה נִּרְצֶה לְגַלּוֹת הַיּוֹם?</p></div>${photo(animals[0])}</section><div class="tiles">${tile('habitats', 'בַּעֲלֵי הַחַיִּים', '🐾')}${tile('countries', 'אֲרָצוֹת', '🌍')}${tile('album', 'הָאַלְבּוֹם שֶׁלִּי', '📒')}${tile('trip', 'הַטִּיּוּל הַגָּדוֹל', '🎲', 'בַּהֲכָנָה')}</div>`;
+  if (page === 'home') html = `<section class="hero"><div>${heading('בּוֹאוּ נֵצֵא לְטִיּוּל!', 'שָׁלוֹם, מְטַיְּלִים! אֶפְשָׁר לִפְגֹּשׁ אֶת בַּעֲלֵי הַחַיִּים, לְטַיֵּל בַּאֲרָצוֹת, לְשַׂחֵק בַּטִּיּוּל הַגָּדוֹל, אוֹ לִפְתֹּחַ אֶת אַלְבּוֹם הַמַּדְבֵּקוֹת.')}<p>מַה נִּרְצֶה לְגַלּוֹת הַיּוֹם?</p></div>${photo(animals[0])}</section><div class="tiles">${tile('habitats', 'בַּעֲלֵי הַחַיִּים', '🐾')}${tile('countries', 'אֲרָצוֹת', '🌍')}${tile('album', 'הָאַלְבּוֹם שֶׁלִּי', '📒')}${tile('trip', 'הַטִּיּוּל הַגָּדוֹל', '🎲')}</div>`;
   else if (world) html = `${heading(world.title, world.text)}<div class="tiles">${world.groups.map(h => inGroup(world, h.id).length ? tile(world.page + '/' + h.id, h.name, h.icon) : `<div class="tile future"><span class="emoji" aria-hidden="true">${h.icon}</span>${h.name}<small>בְּהֶמְשֵׁךְ</small></div>`).join('')}</div>`;
   else if (group) {
     parent = up;
@@ -95,6 +106,7 @@ function render() {
   document.title = (app.querySelector('h1')?.textContent || '') + ' | טיול-לי';
   back.hidden = page === 'home';
   back.onclick = () => { location.hash = parent; };
+  if (page === 'trip') startTrip();
   if (animal && tab === 'game') GAMES[gameOf(animal)].start(animal);
   const film = app.querySelector('#film');
   if (film) {

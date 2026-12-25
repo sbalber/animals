@@ -26,9 +26,10 @@ python3 tests/browser_test.py build    # real Firefox: the pyramid game at four 
 python3 tests/browser_test.py brush    # real Firefox: hippo page, tooth cleaning at four widths
 python3 tests/browser_test.py hop      # real Firefox: kangaroo page, jumping on shapes; takes --width too
 python3 tests/browser_test.py drift    # real Firefox: joining the continents; takes --width too
+python3 tests/browser_test.py trip     # real Firefox: the big trip board game, every question; takes --width too
 ```
 
-The eleven browser parts are independent; run them in parallel. They need `firefox` and the Python package `websocket-client`. Headless Firefox ignores synthetic Enter/Space on buttons, so keyboard activation must be checked by hand.
+The twelve browser parts are independent; run them in parallel. They need `firefox` and the Python package `websocket-client`. Headless Firefox ignores synthetic Enter/Space on buttons, so keyboard activation must be checked by hand.
 
 ## Source of truth: docs/
 
@@ -42,12 +43,12 @@ The docs are in Hebrew and drive the work:
 - `docs/penguin-video-script.md`: the same for the penguin film.
 - `docs/bear-video-script.md`, `docs/pyramids-video-script.md`: the scripts of the version 1.0 films, approved.
 - `docs/hippo-video-script.md`, `docs/kangaroo-video-script.md`, `docs/continents-video-script.md`: the scripts of the version 1.1 films.
-- `docs/big-trip-game.md` (sketch: `big-trip-map.png`, drawn by `tools/film/bigtrip.py`): an idea for a board game on the home screen. Only an idea: do not build it until the user asks.
+- `docs/big-trip-game.md` (board: `big-trip-map.png`): the rules of the board game on the home screen, from 1.2.
 - `docs/sources.md`: sources for every fact, the media register, and privacy notes. Update it whenever a fact or media file is added.
 
 ## Architecture
 
-- `index.html` is only a shell. It loads `data/animals.js`, then `js/storage.js`, `voice.js`, `puzzle.js`, `dots.js`, `dive.js`, `sums.js`, `build.js`, `brush.js`, `hop.js`, `drift.js` and `app.js`, as deferred classic scripts that share globals (`ANIMALS`, `HABITATS`, `Store`, `Voice`, `Puzzle`, `Dots`, `Dive`, `Sums`, `Build`, `Brush`, `Hop`, `Drift`). Order matters; no ES modules, so the site also works from `file://`.
+- `index.html` is only a shell. It loads `data/animals.js` and `data/trip.js`, then `js/storage.js`, `voice.js`, `puzzle.js`, `dots.js`, `dive.js`, `sums.js`, `build.js`, `brush.js`, `hop.js`, `drift.js`, `trip.js` and `app.js`, as deferred classic scripts that share globals (`ANIMALS`, `HABITATS`, `Store`, `Voice`, `Puzzle`, `Dots`, `Dive`, `Sums`, `Build`, `Brush`, `Hop`, `Drift`, `Trip`). Order matters; no ES modules, so the site also works from `file://`.
 - `data/animals.js` holds all content. An animal's `habitat` refers to a habitat `id`; habitats with no animals are shown as non-clickable "coming later" tiles. Each animal has exactly one game: `puzzle`, `dots`, `dive`, `sums`, `build`, `brush`, `hop` or `drift`; `GAMES` in `js/app.js` lists them with their start function and album text. Adding an animal should need only data and assets (the home hero shows `animals[0]`).
 - `js/app.js` is a hash router. `render()` parses `#page/id`, builds an HTML string, and replaces `#app`'s contents. `WORLDS` describes the two ways in: animals by habitat and `PLACES` by continent; both use the same item page (`#animal/id`), and back goes to the item's habitat or continent. `#gallery` is an old route that now shows the habitats. Clicks are delegated through `data-tab`, `data-act` and `data-say`; after a re-render, focus is restored by hand. Any `render()` restarts the puzzle, so puzzle controls such as the hint must not call it.
 - `js/voice.js` (one shared `Audio` element, for iPhones) plays a recorded file when the content has one (`audio`), otherwise the device's Hebrew speech voice. Speaker buttons register their text in `narration` through `speaker()`.
@@ -59,6 +60,7 @@ The docs are in Hebrew and drive the work:
 - `js/brush.js` is the hippo's tooth cleaning: movement over a tooth is measured along the whole path, a press counts as a third. The places of the teeth fit the picture drawn by `hippo.py`.
 - `js/hop.js` is the kangaroo's game: a shape is asked aloud and the child picks its stone.
 - `js/drift.js` joins the continents into Pangaea. `continents.py art` writes its `MAP` line, so do not edit that by hand.
+- `js/trip.js` is the big trip (`#trip`, not tied to an item; its album sticker is `TRIP.sticker`). `data/trip.js` holds its stops, lines and questions; a question with `fact` is explained by that card, so changing a card's text or sound changes the game too. `bigtrip.py` draws the board and writes the `WAY` line; `trip_audio.py` makes the sounds and writes `TRIP_CUES`; edit neither by hand. Set `Trip.rnd` to control the die in tests.
 - `js/storage.js` keeps stickers and mute in Local Storage and falls back to memory when it is blocked.
 - `tools/film/` builds the film in `assets/video/`: `timeline.py` (cuts and cues), `audio.py` (narration clean-up, synthetic camel call, music), `film.py` (each frame is a pure function of time). Run from `video-work/`, which is local only and holds the raw recordings in `recordings/` and Natural Earth's `map/land50.json`: `python3.11 ../tools/film/audio.py`, then `python3.11 ../tools/film/film.py render` (or `sheet 2,10,30` for a preview), then `../tools/film/package.sh camel`. The whale film: `whale_audio.py` (also writes `whale_timing.json` and the page's sounds), `whale.py render`, `package.sh whale 2.6`; `whale.py art` draws the whale page's SVG files, so do not edit those by hand. `whale.py` reuses `film.py`. The penguin film works the same way with `penguin_audio.py`, `penguin.py render`, `package.sh penguin 2.6` and `penguin.py art`; `penguin.py` reuses `whale.py`, and all soundtracks go through `whale_audio.soundtrack()`. The bear film: `bear_audio.py`, `bear.py render`, `package.sh bear`, `bear.py art` (which also draws the cards of the sums). The pyramids film: the same with `pyramids`; it has no call. The films of 1.1 work the same way with `hippo`, `kangaroo` and `continents`; maps of the past are schematic and must say "מפה להמחשה".
 - `tools/voice/` speaks Hebrew in the user's own voice, at the user's request: BlueTTS from hand-written phonemes, then kNN-VC conversion, scored by a speech recogniser. `smooth.py` then steadies the pitch, which had sounded robotic. A `|` inside a line makes it speak in two parts, for lines that come out unclear; single words come out badly. `get_models.sh DIR` downloads the models (keep them off the small home disk) and `VOICE_MODELS` points to them. `video-work/voice/pool.npy` is the user's voice: never commit it, and never describe the generated speech as a recording. Give new film files a new name so browsers do not use a cached copy.
@@ -71,7 +73,7 @@ The docs are in Hebrew and drive the work:
 - Child-facing Hebrew text carries vowel marks (niqqud). Facts and niqqud must be verified before publishing; the wording and niqqud of the current cards still await human review (AN-010).
 - Children who cannot read must be able to use the site: large touch targets (at least 48px), icons, and audio instructions. Audio plays only after a user interaction.
 - Never show missing content as available; say clearly that it is in preparation.
-- The puzzle has one level, 30 pieces (user decision). Games have no timer, losing, or scores (the bear's arithmetic game gives a star per exercise, at the user's request; a star is never taken away). Do not lock learning content behind rewards.
+- The puzzle has one level, 30 pieces (user decision). Games have no timer, losing, or scores (the big trip can be lost, at the user's request: the volcano erupts at five; the bear's arithmetic game gives a star per exercise, at the user's request; a star is never taken away). Do not lock learning content behind rewards.
 - Use relative paths only, since GitHub Pages serves the site from the `/animals/` subfolder.
 - No ads, analytics, sign-up, collection of children's data, or uncontrolled external links. Progress is saved only in Local Storage, and the site must still work when that is blocked.
 - Record the source, license, and attribution of every image, video, sound, and music file.

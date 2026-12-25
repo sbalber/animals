@@ -265,7 +265,77 @@ nav #mute{flex:0 0 52px;padding:0;width:52px;font-size:22px}
 @media(max-width:550px){.panel:has(.drift){padding:14px 10px}}
 @media(max-width:360px){.panel:has(.drift){padding:14px 5px}}
 @media(prefers-reduced-motion:reduce){.drift-piece,.drift-globe{transition:none!important}.drift-land.on,.whole .drift-land,.drift-piece.nudge{animation:none}.drift-shade.here{animation:none;fill:#ffdf6b;fill-opacity:1}}
-/* The sketch of the big trip: on a narrow screen it slides sideways inside its frame, so it stays readable */
 .tile small{display:block;font-size:.75em;font-weight:normal}.tile-trip{background:#fbe3e0}
-.sketch{margin-top:14px;overflow-x:auto;border-radius:12px;box-shadow:0 0 0 4px #c29a4b}
-.sketch img{display:block;width:100%;min-width:760px;height:auto}
+/* The big trip: the board with a camera, the volcano and the die beside it (below it on a phone), and a card that covers them all */
+.panel:has(.trip){overflow-anchor:none}
+.trip{margin-top:16px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.trip-game{display:grid;grid-template:auto/minmax(0,1fr) 190px;gap:16px;align-items:stretch}
+.trip-view{grid-area:1/1;direction:ltr;position:relative;height:clamp(300px,calc(100vh - 190px),560px);overflow:hidden;border-radius:14px;box-shadow:0 0 0 4px #c29a4b;background:#84c7e6}
+.trip-map{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .7s ease-in-out;background:url(../assets/trip-map.webp) 0 0/100% 100%}
+.trip-pawn{position:absolute;width:66px;height:93px;margin:-46px 0 0 2px;transition:left .5s ease-in-out,top .5s ease-in-out;transform-origin:50% 91%;filter:drop-shadow(0 3px 2px rgba(40,25,10,.35))}
+.whole .trip-pawn{transform:scale(1.7)}
+.trip-pawn[hidden],.trip-ring[hidden]{display:none}
+.trip-pawn.hop{animation:trip-hop .5s ease-in-out}
+.trip-pawn.glad{animation:trip-glad .5s ease-in-out infinite alternate}
+.trip-ring{position:absolute;width:112px;height:112px;margin:-56px 0 0 -56px;border:9px solid #fff;border-radius:50%;box-shadow:0 0 0 5px #ffc93f,0 0 26px 8px #ffe28a;animation:trip-ring .6s ease-in-out 4 alternate}
+.trip-whole{position:absolute;left:10px;top:10px;width:56px;min-height:56px;padding:0;font-size:28px;border:2px solid #c29a4b;background:#fff8ea}
+.trip-whole[aria-pressed=true]{background:#ffdf9b}
+.trip-side{grid-area:1/2;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:14px;padding-bottom:9px}
+.trip-volcano{width:100%;height:210px;display:flex;align-items:flex-end;justify-content:center;border-radius:14px;background:linear-gradient(#dff0f8 78%,#d8c48e 78%)}
+.trip-volcano img{width:96%;height:96%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%}
+.trip-volcano.up img{animation:trip-shake .12s linear 8 alternate}
+.trip-volcano[data-level="4"]{box-shadow:0 0 0 4px #f0592b}
+.trip-die{width:148px;height:148px;padding:0;border-radius:32px;border:0;background:#fffdf6;opacity:.55;box-shadow:inset 0 0 0 6px #2f6fb0,0 7px 0 #21507f}
+.ready .trip-die{opacity:1;animation:trip-call .7s ease-in-out infinite alternate}
+.trip-die:active{transform:translateY(4px)}
+.trip-die[data-face="?"]{box-shadow:inset 0 0 0 6px #d2452f,0 7px 0 #97301f}.trip-die[data-face="X"]{box-shadow:inset 0 0 0 6px #3a2a1c,0 7px 0 #1f160e}
+.trip-face{display:grid;place-items:center;line-height:1;color:#2f6fb0}.trip-face b{font-size:78px}.trip-face i{font-style:normal;font-size:20px;letter-spacing:4px;margin:4px -4px 0 0}
+[data-face="?"] .trip-face{color:#d2452f}[data-face="X"] .trip-face{color:#3a2a1c}
+.rolling .trip-face{animation:trip-roll .18s linear infinite alternate}
+.trip-card{display:none;grid-area:1/1/-1/-1;z-index:3;background:#fffaf0;border-radius:14px;box-shadow:0 0 0 4px #c29a4b;padding:18px;align-content:center;justify-items:center;gap:14px}
+.trip-card.open{display:grid}
+.trip-card h3{margin:0;font-size:30px;line-height:1.5;text-align:center;outline:none}
+.trip-card .heading{flex-wrap:nowrap;justify-content:center}
+.trip-pawns,.trip-answers{display:flex;justify-content:center;gap:16px;width:100%}
+.trip-pawns button,.trip-answers button{flex-direction:column;gap:10px;flex:1 1 0;max-width:260px;min-width:0;padding:16px 10px;border:2px solid #d9c08a;border-radius:20px;background:#fff;font-size:25px;font-weight:bold;line-height:1.4}
+.trip-pawns img{height:130px}
+.trip-answers img{width:112px;height:112px;object-fit:cover;border-radius:16px;flex:none}
+.trip-emoji{display:grid;place-items:center;height:112px;font-size:72px;line-height:1;flex:none;white-space:nowrap}
+.trip-emoji.trip-number{font-weight:bold;color:#2f6fb0;font-size:84px}
+.trip-answers button:disabled{opacity:1}
+.trip-answers .now{border-color:#e8962e;background:#fff0cf;box-shadow:0 0 0 5px #ffd98a}
+.trip-answers .right{border-color:#2f8f46;background:#e3f5e2;box-shadow:0 0 0 5px #9fd8a4}
+.trip-answers .wrong{border-style:dashed;opacity:.5!important}
+.trip-answers .other{display:none}
+.trip-verdict{margin:0;font-size:26px;font-weight:bold;text-align:center}
+.trip-why{display:flex;align-items:center;justify-content:center;gap:16px;max-width:760px}
+.trip-why img{width:180px;border-radius:12px;flex:none}
+.trip-why p{margin:0;font-size:23px;line-height:1.6}
+.trip-next,.trip-again{background:#ffdf9b;border:2px solid #c29a4b;font-size:24px;font-weight:bold;min-height:60px;padding:8px 30px}
+.trip-again{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:2;direction:rtl;white-space:nowrap;animation:pop .5s ease-out}
+.trip-side .trip-again{position:static;transform:none;white-space:normal;padding:8px 12px}
+.won .trip-die{display:none}
+.boom .trip-whole{visibility:hidden}
+.trip-lava{position:absolute;inset:0;display:none;background:radial-gradient(circle at 20% 30%,#ffd34f 0 7%,transparent 8%),radial-gradient(circle at 70% 55%,#ffd34f 0 5%,transparent 6%),radial-gradient(circle at 45% 80%,#ffb02e 0 9%,transparent 10%),radial-gradient(circle at 85% 20%,#ffb02e 0 6%,transparent 7%),#f0592b;border-radius:0 0 50% 50%/0 0 14% 14%}
+.boom .trip-lava{display:block;animation:trip-lava 2.6s ease-in 1s backwards}
+.boom .trip-lava::before,.boom .trip-lava::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity 1.8s}
+.trip-lava::before{background:#6b5348}.trip-lava::after{background:linear-gradient(#bfe2f4 45%,#7dbb5f 45%)}
+.cool .trip-lava::before,.green .trip-lava::after{opacity:1}
+.trip-big{position:absolute;left:50%;bottom:0;height:82%;transform:translateX(-50%);transition:opacity 1s;animation:trip-big .1s linear 12 alternate}
+.cool .trip-big{opacity:0}
+.trip-balloon{position:absolute;left:50%;top:3%;height:74%;transform:translateX(-50%);animation:trip-balloon 3.4s ease-out 1.2s backwards}
+.trip-plants span{position:absolute;font-size:46px;transform:scale(0);transition:transform .8s}
+.trip-plants span:nth-child(2n){transition-delay:.4s}.trip-plants span:nth-child(3n){transition-delay:.7s}
+.green .trip-plants span{transform:none}
+@keyframes trip-hop{40%{transform:translateY(-34px)}}
+@keyframes trip-glad{to{transform:scale(1.7) translateY(-20px)}}
+@keyframes trip-ring{to{transform:scale(1.14)}}
+@keyframes trip-shake{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+@keyframes trip-call{to{transform:scale(1.05)}}
+@keyframes trip-roll{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+@keyframes trip-lava{from{transform:translateY(-105%)}}
+@keyframes trip-big{from{transform:translateX(-51%)}to{transform:translateX(-49%)}}
+@keyframes trip-balloon{from{top:100%}}
+@media(max-width:800px){.trip-game{grid-template:auto auto/minmax(0,1fr);gap:12px}.trip-view{height:clamp(270px,44vh,460px)}.trip-side{grid-area:2/1;flex-direction:row;justify-content:space-around}.trip-volcano{width:46%;height:140px}.trip-die{width:124px;height:124px}.trip-face b{font-size:64px}}
+@media(max-width:620px){.panel:has(.trip){padding:14px 10px}.trip-card{padding:14px 10px;gap:12px}.trip-card h3{font-size:25px}.trip-answers{flex-direction:column;gap:10px}.trip-answers button{flex:none;max-width:none;flex-direction:row;justify-content:flex-start;gap:14px;padding:8px 12px;font-size:23px;text-align:start}.trip-answers img,.trip-emoji{width:84px;height:72px}.trip-emoji{font-size:46px;letter-spacing:-6px}.trip-emoji.trip-number{font-size:54px;letter-spacing:0}.trip-pawns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.trip-pawns button{max-width:none;padding:10px}.trip-pawns img{height:100px}.trip-why{flex-direction:column;gap:8px}.trip-why img{width:150px}.trip-why p{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.trip-map,.trip-pawn,.trip-plants span,.trip-big,.boom .trip-lava::before,.boom .trip-lava::after{transition:none!important}}

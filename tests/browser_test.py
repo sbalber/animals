@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Real-browser checks in headless Firefox. Needs firefox and the Python package websocket-client.
 
-usage: browser_test.py layout|flow|whale|penguin|dive|bear|sums|build|brush|hop|drift [--shots DIR] [--width N]   (layout takes one width, so that five can run side by side)
+usage: browser_test.py layout|flow|whale|penguin|dive|bear|sums|build|brush|hop|drift|trip [--shots DIR] [--width N]   (layout takes one width, so that five can run side by side)
 """
 import base64, functools, http.server, json, os, shutil, socket, subprocess, sys, tempfile, threading, time
 import websocket
@@ -381,7 +381,7 @@ def flow(b):
 
     b.js("(Storage.prototype.setItem=()=>{throw new Error('blocked')},Store.muted=false,location.hash='album',1)"); time.sleep(.2)
     check('blocked storage: message', b.js("!!document.querySelector('.album-panel .notice')"))
-    b.go('home'); b.click('.tile-trip'); check('the big trip shows its sketch and says it is not ready', b.js('location.hash')=='#trip' and b.js("document.querySelector('.notice').textContent.includes('בַּהֲכָנָה')&&document.querySelector('.sketch img').naturalWidth===1600")); b.click('#back'); check('back home from the big trip', b.js('location.hash')=='#home')
+    b.go('home'); b.click('.tile-trip'); check('the big trip opens', b.js('location.hash')=='#trip' and b.js("document.querySelectorAll('[data-pawn]').length===4")); b.click('#back'); check('back home from the big trip', b.js('location.hash')=='#home')
 
 
 def build(b):
@@ -504,11 +504,70 @@ def drift(b):
     b.go('home'); b.click('.tile-countries', 'touch'); b.shot('countries'); b.click('a.tile[href="#continent/world"]', 'touch'); b.click('a.tile[href="#animal/continents"]', 'touch'); check('home, countries, the whole world, continents', where() == '#animal/continents'); b.shot('continents-page')
     b.js(FAKE); b.click('[data-say=screen]'); check('the title speaker says what it is', b.js("played.includes(PLACES.find(p=>p.drift).call.src)")); b.click('#back'); check('back to the whole world', where() == '#continent/world', where())
 
+def trip(b):
+    J = b.js; where = lambda: J('location.hash')
+    def until(test, limit=8):
+        t = time.time()
+        while time.time() - t < limit:
+            if J(test): return True
+            time.sleep(.05)
+        return False
+    ready = "!!document.querySelector('.trip-game.ready')"; card = "document.querySelector('.trip-card.open[data-question]')"; at = "(()=>{const p=document.querySelector('.trip-pawn');return Trip.way.findIndex(([x,y])=>p.style.left===x+'px'&&p.style.top===y+'px')})()"; level = "+document.querySelector('.trip-volcano').dataset.level"
+    def face(i): J('(Trip.rnd=()=>%f,1)' % ((i + .5) / 6))   # 0-3 are the numbers 1-4, 4 is the question, 5 is the X
+    def heard(n): return J("played.includes('assets/audio/trip-%s.m4a')" % n)
+    def open_(calm=False): b.go('trip'); J(FAKE); J("(window.matchMedia=()=>({matches:%s}),document.querySelector('[data-act=restart]').click(),document.querySelector('.trip').scrollIntoView({block:'center'}),1)" % ('true' if calm else 'false'))
+    def answer(kind, right=True):
+        n = J("(()=>{const q=TRIP.questions.find(q=>q.id===%s.dataset.question);return %s?q.right:(q.right+1)%%q.answers.length})()" % (card, 'true' if right else 'false')); b.click('[data-answer="%d"]' % n, kind)
+    for w, h in [(320, 640), (390, 844), (768, 1024), (1366, 768)]:
+        if WIDTH and w != WIDTH: continue
+        kind = 'touch' if w < 1000 else 'mouse'; b.size(w, h)
+        # One slow trip with every kind of face, as a child sees it.
+        open_(); check('four pieces to choose at %d' % w, J("[...document.querySelectorAll('[data-pawn]')].map(e=>e.dataset.pawn).join()") == 'cat,dog,rabbit,hedgehog'); b.shot('trip-choose-%d' % w)
+        b.click('[data-pawn=hedgehog]', kind); check('the piece says it leaves', until(ready) and heard('hedgehog') and J("document.querySelector('.trip-pawn').src.endsWith('pawn-hedgehog.svg')")); J('(lastAudio.onended(),1)'); time.sleep(.4); check('then the rules are told', heard('how')); time.sleep(.8)
+        face(0); b.click('.trip-die', kind); b.click('.trip-die', kind); check('a 1 moves one square to the tarantula, which is told', until(ready + "&&!document.querySelector('.trip-ring').hidden") and J(at) == 1 and heard('step-1') and heard('stop-1'), str(J(at))); time.sleep(.6)
+        check('the piece is inside the board', J("(()=>{const p=document.querySelector('.trip-pawn').getBoundingClientRect(),v=document.querySelector('.trip-view').getBoundingClientRect();return p.left>=v.left&&p.right<=v.right&&p.top>=v.top&&p.bottom<=v.bottom})()")); b.shot('trip-stop-%d' % w)
+        b.click('.trip-whole', kind); time.sleep(.8); check('the whole map fits', J("(()=>{const p=document.querySelector('.trip-map').getBoundingClientRect(),v=document.querySelector('.trip-view').getBoundingClientRect();return p.left>=v.left-1&&p.right<=v.right+1&&p.height<=v.height+1})()")); b.shot('trip-whole-%d' % w)
+        face(4); b.click('.trip-die', kind); check('a ? opens a question and reads it', until('!!' + card) and J("played.at(-1)==='assets/audio/trip-ask-'+%s.dataset.question+'.m4a'" % card))
+        check('the answer being said lights up', J("(lastAudio.currentTime=TRIP_CUES[%s.dataset.question][1]+.1,new Promise(r=>setTimeout(()=>r([...document.querySelectorAll('[data-answer]')].map(e=>e.classList.contains('now')).join()),300)))" % card).startswith('false,true')); b.shot('trip-ask-%d' % w)
+        answer(kind, False); check('a mistake shows the right answer and why', J("!!document.querySelector('.trip-answers .right')&&!!document.querySelector('.trip-answers .wrong')&&document.querySelector('.trip-why p').textContent.length>20") and heard('wrong')); J('(lastAudio.onended(),1)'); check('the explanation is read', J("/(fact-|trip-why-)/.test(played.at(-1))"), str(J('played.at(-1)'))); b.shot('trip-wrong-%d' % w)
+        b.click('.trip-next', kind); check('and the volcano rises', until(ready) and J(level) == 1 and J(at) == 1 and heard('up'))
+        face(4); b.click('.trip-die', kind); until('!!' + card); answer(kind); b.click('.trip-next', kind); check('a right answer moves one square', until(ready + "&&%s===2" % at) and J(level) == 1)
+        face(5)
+        for n in range(2, 5): b.click('.trip-die', kind); check('an X: no move, volcano at %d' % n, until(ready + '&&%s===%d' % (level, n)) and J(at) == 2)
+        J('(lastAudio.onended(),1)'); check('a warning before the last stage', heard('full')); b.click('.trip-die', kind); check('the fifth erupts', until("!!document.querySelector('.trip-game.boom')") and heard('boom') and J(level) == 5); time.sleep(3.2); b.shot('trip-lava-%d' % w)
+        check('the balloon carries the hedgehog, and a new trip is offered', J("document.querySelector('.trip-balloon').src.endsWith('balloon-hedgehog.svg')") and until("!!document.querySelector('.trip-again')", 20)); time.sleep(.6); b.shot('trip-balloon-%d' % w)
+        b.click('.trip-again', kind); check('a new trip starts with choosing', J("document.querySelectorAll('[data-pawn]').length===4") and J(level) == 0)
+        # The whole way with fours and right answers, without the long animations. Every question square on the way asks.
+        open_(True); b.click('[data-pawn=cat]', kind); face(1); asked = 0  # three twos lead to the first question square
+        for _ in range(60):
+            if J("!!document.querySelector('.trip-game.won')"): break
+            if J('!!' + card): asked += 1; face(3); answer(kind); b.click('.trip-next', kind)
+            elif J(ready): b.click('.trip-die', kind)
+            time.sleep(.12)
+        check('the trip ends in Antarctica', until("!!document.querySelector('.trip-game.won')") and J(at) == 30 and until("!!document.querySelector('.puzzle-note .action')") and heard('win') and asked > 0, 'square %s, %d questions' % (J(at), asked)); time.sleep(1); b.shot('trip-won-%d' % w); b.click('.trip-again', kind); check('another trip can start', J("document.querySelectorAll('[data-pawn]').length===4"))
+        # Every question fits its card, with large answers and pictures that load.
+        bad = J("""(async()=>{const bad=[],all=TRIP.questions,pause=ms=>new Promise(r=>setTimeout(r,ms));Trip.rnd=()=>.75;
+          for(const q of all){TRIP.questions=[q];document.querySelector('[data-act=restart]').click();document.querySelector('[data-pawn=dog]').click();document.querySelector('.trip-die').click();for(let i=0;i<60&&!%s;i++)await pause(15);
+            const c=%s,look=t=>{const r=c.getBoundingClientRect();for(const e of c.querySelectorAll('button,h3,p,img,.trip-emoji')){if(getComputedStyle(e).display==='none'||!e.offsetParent)continue;const x=e.getBoundingClientRect();if(x.left<r.left-1||x.right>r.right+1||x.top<r.top-1||x.bottom>r.bottom+1||e.scrollWidth>e.clientWidth+2&&e.clientWidth||e.tagName==='BUTTON'&&(x.width<47.5||x.height<47.5))bad.push(q.id+' '+t+' '+e.className+e.tagName)}};
+            if(!c){bad.push(q.id+' did not open');continue}
+            if(c.querySelectorAll('[data-answer]').length!==q.answers.length)bad.push(q.id+' answers');look('ask');c.querySelector('[data-answer="'+(q.right?0:1)+'"]').click();await Promise.all([...c.querySelectorAll('img')].map(i=>i.decode().catch(()=>bad.push(q.id+' '+i.src))));look('why')}
+          TRIP.questions=all;return bad})()""" % (card, card))
+        check('all questions fit at %d' % w, not bad, str(bad))
+    b.go('trip'); J(FAKE); b.click('[data-pawn=dog]'); face(3); time.sleep(.3); b.click('.trip-die'); time.sleep(1.2); b.go('home'); time.sleep(.6); check('leaving during a move is quiet', where() == '#home')
+    # A keyboard click has no pointer; the focus follows the game.
+    open_(True); J("(document.querySelector('[data-pawn=rabbit]').focus(),document.activeElement.click(),1)"); time.sleep(.3); check('focus goes to the die', J("document.activeElement.className") == 'trip-die')
+    face(4); J("(document.activeElement.click(),1)"); until('!!' + card); check('then to the question', J("document.activeElement.tagName") == 'H3'); J("(document.querySelector('[data-answer]').click(),1)"); check('then to continue', J("document.activeElement.classList.contains('trip-next')")); J("(document.activeElement.click(),1)"); time.sleep(.5); check('and back to the die', J("document.activeElement.className") == 'trip-die')
+    # With the sound off everything still works.
+    J("(Store.muted=true,document.querySelector('[data-act=restart]').click(),1)"); b.click('[data-pawn=cat]'); face(5); time.sleep(.3)
+    for n in range(1, 6): b.click('.trip-die'); until('%s===%d' % (level, n)); time.sleep(.2)
+    check('silent eruption', until("!!document.querySelector('.trip-again')", 12)); J("(Store.muted=false,1)")
+    b.go('album'); check('the traveller sticker', J("document.querySelectorAll('.earned').length===1&&document.querySelector('.earned img').src.endsWith('trip-sticker.svg')")); b.shot('album-trip')
+
 
 profile = tempfile.mkdtemp(prefix='animals-test-')
 b = Browser(profile)
 try:
-    {'layout': layout, 'flow': flow, 'whale': whale, 'penguin': penguin, 'dive': dive, 'bear': bear, 'sums': sums, 'build': build, 'brush': brush, 'hop': hop, 'drift': drift}[PART](b)
+    {'layout': layout, 'flow': flow, 'whale': whale, 'penguin': penguin, 'dive': dive, 'bear': bear, 'sums': sums, 'build': build, 'brush': brush, 'hop': hop, 'drift': drift, 'trip': trip}[PART](b)
     check('no script errors', not b.errors, str(b.errors))
 finally:
     b.close(); shutil.rmtree(profile, ignore_errors=True)

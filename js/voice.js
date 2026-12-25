@@ -51,5 +51,7 @@ window.Voice = (() => {
     job.audio.onerror = fallback;
     job.audio.play().catch(fallback);
   }
-  return { say, stop };
+  // The place in the recording that plays now, in seconds; -1 when none does.
+  const time = () => current && current.audio ? current.audio.currentTime : -1;
+  return { say, stop, time };
 })();
