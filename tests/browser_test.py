@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Real-browser checks in headless Firefox. Needs firefox and the Python package websocket-client.
 
-usage: browser_test.py layout|flow|whale|penguin|dive|bear|sums|build|brush [--shots DIR] [--width N]   (layout takes one width, so that five can run side by side)
+usage: browser_test.py layout|flow|whale|penguin|dive|bear|sums|build|brush|hop|drift [--shots DIR] [--width N]   (layout takes one width, so that five can run side by side)
 """
 import base64, functools, http.server, json, os, shutil, socket, subprocess, sys, tempfile, threading, time
 import websocket
@@ -112,7 +112,7 @@ FILM = "new Promise(ok=>{setTimeout(()=>ok('no answer in 10 seconds'),10000);con
 
 
 def layout(b):
-    routes = ['home', 'habitats', 'countries', 'habitat/desert', 'album', 'animal/camel', 'animal/camel+game', 'animal/camel+facts', 'habitat/sea', 'animal/whale', 'animal/whale+game', 'animal/whale+facts', 'habitat/polar', 'animal/penguin', 'animal/penguin+game', 'animal/penguin+facts', 'habitat/forest', 'animal/bear', 'animal/bear+game', 'animal/bear+facts', 'habitat/savanna', 'animal/hippo', 'animal/hippo+game', 'animal/hippo+facts', 'continent/africa', 'animal/pyramids', 'animal/pyramids+game', 'animal/pyramids+facts']
+    routes = ['home', 'habitats', 'countries', 'habitat/desert', 'album', 'animal/camel', 'animal/camel+game', 'animal/camel+facts', 'animal/kangaroo', 'animal/kangaroo+game', 'animal/kangaroo+facts', 'habitat/sea', 'animal/whale', 'animal/whale+game', 'animal/whale+facts', 'habitat/polar', 'animal/penguin', 'animal/penguin+game', 'animal/penguin+facts', 'habitat/forest', 'animal/bear', 'animal/bear+game', 'animal/bear+facts', 'habitat/savanna', 'animal/hippo', 'animal/hippo+game', 'animal/hippo+facts', 'continent/africa', 'animal/pyramids', 'animal/pyramids+game', 'animal/pyramids+facts', 'continent/world', 'animal/continents', 'animal/continents+game', 'animal/continents+facts']
     for w, h in [(320, 640), (390, 844), (768, 1024), (1024, 768), (1366, 768)]:
         if WIDTH and w != WIDTH: continue
         b.size(w, h)
@@ -314,7 +314,7 @@ def flow(b):
     for kind in ('mouse', 'touch'):
         b.go('home')
         check(kind + ' three ways in from home', b.js("[...document.querySelectorAll('main a.tile')].map(a=>a.hash).join()") == '#habitats,#countries,#album')
-        b.click('.tile-countries', kind); b.click('.tile.future', kind); check(kind + ' countries: six continents, none claims content it lacks', where() == '#countries' and b.js("document.querySelectorAll('.tile').length===6&&document.querySelectorAll('main a.tile').length===CONTINENTS.filter(c=>PLACES.some(p=>p.continent===c.id)).length"))
+        b.click('.tile-countries', kind); b.click('.tile.future', kind); check(kind + ' countries: every continent, none claims content it lacks', where() == '#countries' and b.js("document.querySelectorAll('.tile').length===CONTINENTS.length&&document.querySelectorAll('main a.tile').length===CONTINENTS.filter(c=>PLACES.some(p=>p.continent===c.id)).length"))
         b.click('#back', kind); check(kind + ' back home', where() == '#home', where())
         b.click('.brand', kind); b.click('.tile-habitats', kind); b.click('.tile.future', kind); check(kind + ' unavailable habitat is inert', where() == '#habitats', where())
         b.click('main a.tile[href="#habitat/desert"]', kind); b.click('main a.tile', kind); b.click('#back', kind); check(kind + ' back to desert', where() == '#habitat/desert', where()); b.click('#back', kind); check(kind + ' back to the habitats', where() == '#habitats', where())
@@ -416,10 +416,94 @@ def build(b):
     b.js(FAKE); b.click('[data-say=screen]'); check('the title speaker says who they are', b.js("played.includes(PLACES[0].call.src)")); b.click('#back'); check('back to Africa', where() == '#continent/africa', where())
 
 
+def hop(b):
+    """The kangaroo page, and the hopping game at four widths: right and wrong stones, the repeat button, the way to the joey."""
+    where, A = (lambda: b.js('location.hash')), "ANIMALS.find(a=>a.id==='kangaroo')"; TOP = "Math.round(document.querySelector('.hop-board').getBoundingClientRect().top)"; stone = '[data-stone="{}"]'.format
+    has = lambda sel: b.js("!!document.querySelector('%s')" % sel); count = lambda: b.js("document.querySelector('#puzzle-count').textContent.match(/\\d+/)[0]"); last = lambda: b.js('played.at(-1)')
+    asked = lambda: b.js("(()=>{const h=%s.hop,t=document.querySelector('#puzzle-note').textContent;return h.shapes.find(s=>h.asks[s]===t)||null})()" % A)
+    find = lambda s, right=True: b.js("(()=>{const h=%s.hop,n=h.names['%s'];return [...document.querySelectorAll('button.hop-stone')].findIndex(e=>(e.getAttribute('aria-label')===n)===%s)})()" % (A, s, 'true' if right else 'false'))
+    def until(test, limit=5):
+        end = time.time() + limit
+        while time.time() < end and not test(): time.sleep(.04)
+        return test()
+    def open_(): b.go('animal/kangaroo'); b.click('[data-tab=game]'); b.js(FAKE); b.js("(document.querySelector('.hop-board').scrollIntoView({block:'center'}),1)")
+    for w, h, kind in ((320, 640, 'touch'), (390, 844, 'touch'), (768, 1024, 'touch'), (1366, 768, 'mouse')):
+        if WIDTH and w != WIDTH: continue
+        b.size(w, h); open_(); top = b.js(TOP); b.shot('hop-start-%d' % w)
+        check('whole board fits the screen at %d' % w, b.js("(()=>{const r=document.querySelector('.hop-board').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight})()"))
+        check('stones and repeat button are big enough at %d' % w, b.js("[...document.querySelectorAll('button.hop-stone,.hop-again')].every(e=>e.offsetWidth>=48&&e.offsetHeight>=48)"))
+        check('stones wait for the start button at %d' % w, b.js("[...document.querySelectorAll('button.hop-stone')].every(e=>e.disabled)"))
+        b.click('.hop-start', kind); check('start explains aloud at %d' % w, b.js('played.join()===%s.hop.audio' % A), str(b.js('played')))
+        first = asked(); b.js('(lastAudio.onended(),1)'); until(lambda: first in last()); check('and then asks for the shape at %d' % w, last() == 'assets/audio/kangaroo-hop-%s.m4a' % first, str(b.js('played')))
+        b.click('.hop-again', kind); check('repeat button at %d' % w, b.js("played.filter(x=>x.includes('kangaroo-hop-%s')).length" % first) == 2)
+        for i in range(8):
+            s = asked(); check('a shape is asked at %d, turn %d' % (w, i), bool(s), b.js("document.querySelector('#puzzle-note').textContent"))
+            if i == 1:
+                bad = find(s, False); b.click(stone(bad), kind); check('wrong stone: said, nothing moves at %d' % w, 'miss' in last() and count() == '1' and has(stone(bad) + '.miss')); b.shot('hop-miss-%d' % w)
+                b.js('(lastAudio.onended(),1)'); until(lambda: s in last()); check('and the shape is asked again at %d' % w, asked() == s and s in last(), last())
+                check('no hint yet at %d' % w, not has('.hint')); b.click(stone(bad), kind); check('second miss lights the right stone at %d' % w, has(stone(find(s)) + '.hint')); b.shot('hop-hint-%d' % w)
+            b.click(stone(find(s)), kind); check('hop %d at %d' % (i + 1, w), count() == str(i + 1), count())
+            if i == 2: b.click(stone(1), kind); check('a press in mid-hop does nothing at %d' % w, count() == '3' and 'miss' not in last()); b.shot('hop-air-%d' % w)
+            if i < 7: check('next shape at %d' % w, until(lambda: asked() is not None and not has('.slide')), str(asked()))
+            if i == 4: time.sleep(.4); b.shot('hop-middle-%d' % w)
+        check('the joey gets home, once, at %d' % w, until(lambda: has('.hop-board.done')) and b.js("played.filter(x=>x===%s.hop.doneAudio).length" % A) == 1); check('the board never moved at %d' % w, top == b.js(TOP), '%s %s' % (top, b.js(TOP))); time.sleep(.3); b.shot('hop-done-%d' % w)
+    b.click('[data-act=restart]'); check('restart', has('.hop-start') and count() == '0')
+    # Keyboard and screen readers click without a pointer; the focus stays on the path.
+    b.js("(document.querySelector('.hop-start').focus(),document.activeElement.click(),1)"); check('focus goes to the stones', b.js("document.activeElement.dataset.stone") == '0')
+    for i in range(8):
+        until(lambda: asked() is not None and not has('.slide')); b.js("(()=>{const e=document.querySelector('[data-stone=\"%d\"]');e.focus();e.click();return 1})()" % find(asked()))
+        if i == 0: until(lambda: asked() is not None and not has('.slide')); check('focus stays on a stone', b.js("document.activeElement.classList.contains('hop-stone')"))
+    check('keyboard-style clicks finish', until(lambda: has('.hop-board.done')))
+    b.click('.puzzle-note .action'); check('the kangaroo sticker', where() == '#album' and b.js("document.querySelectorAll('.earned').length===1")); b.shot('album-kangaroo')
+    b.size(390, 844); b.go('home'); b.click('.tile-habitats', 'touch'); b.click('main a.tile[href="#habitat/desert"]', 'touch'); b.shot('habitat-desert'); b.click('a.tile[href="#animal/kangaroo"]', 'touch'); check('home, habitats, desert, kangaroo', where() == '#animal/kangaroo'); b.shot('kangaroo-page')
+    b.js(FAKE); b.click('.hero [data-say=screen]'); check('the name speaker says who it is', b.js('played.includes(%s.call.src)' % A)); b.click('#back'); check('back to the desert', where() == '#habitat/desert', where())
+    b.go('animal/kangaroo'); b.click('[data-tab=facts]'); [b.js("(document.querySelector('[data-act=next]').click(),1)") for _ in range(5)]; check('six kangaroo facts', b.js("document.querySelector('.count').textContent.startsWith('6 ')&&document.querySelector('[data-act=next]').disabled"))
+
+
+def drift(b):
+    P = "PLACES.find(p=>p.drift).drift"; TOP = "Math.round(document.querySelector('.drift-board').getBoundingClientRect().top)"
+    where = lambda: b.js('location.hash'); laid = lambda: b.js("document.querySelectorAll('.drift-piece.laid').length"); heard = lambda k: b.js("played.filter(x=>x===%s.%s).length" % (P, k))
+    names = ['north', 'south', 'africa', 'eurasia', 'india', 'antarctica', 'australia']; piece, place = (lambda i: '[data-piece="%d"]' % i), (lambda i: '[data-place="%d"]' % i)
+    home = lambda i: b.js("(()=>{const e=document.querySelector('[data-piece=\"%d\"]'),t=Drift.tray(%d);return Math.abs(parseFloat(e.style.left)-t.x/10)<.1&&Math.abs(parseFloat(e.style.top)-t.y/12.9)<.1})()" % (i, i))
+    middle = lambda i: b.js("(()=>{const q=Drift.homes[%d],r=document.querySelector('.drift-board').getBoundingClientRect();return [r.left+(q.x+q.w/2)*r.width/1000,r.top+(q.y+q.h/2)*r.width/1000]})()" % i)
+    def drag(i, to, kind, dx=0, dy=0):
+        (x, y), (u, v) = b.centre(piece(i), False), middle(to); u += dx; v += dy
+        b.pointer(kind, [{'type': 'pointerMove', 'x': int(x), 'y': int(y)}, {'type': 'pointerDown', 'button': 0}, {'type': 'pointerMove', 'x': int((x + u) / 2), 'y': int((y + v) / 2), 'duration': 60}, {'type': 'pointerMove', 'x': int(u), 'y': int(v), 'duration': 60}, {'type': 'pointerUp', 'button': 0}])
+    def open_(): b.go('animal/continents'); b.js("(%s.wait=300,%s.pause=200,%s.sail=1500,1)" % (P, P, P)); b.click('[data-tab=game]'); b.js(FAKE); b.js("(document.querySelector('.drift-board').scrollIntoView({block:'center'}),1)")
+    for w, h, kind in ((320, 640, 'touch'), (390, 844, 'touch'), (768, 1024, 'touch'), (1366, 768, 'mouse')):
+        if WIDTH and w != WIDTH: continue
+        b.size(w, h); open_(); top = b.js(TOP); b.shot('drift-start-%d' % w)
+        inside = b.js("(()=>{const r=document.querySelector('.drift-board').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight})()"); check('whole board fits the screen at %d' % w, inside)
+        small = b.js("[...document.querySelectorAll('.drift-piece,.drift-place')].map(e=>e.getBoundingClientRect()).filter(r=>r.width<48||r.height<48).length"); check('pieces and places are at least 48 px at %d' % w, small == 0, str(small))
+        drag(2, 5, kind); check('a wrong shadow sends the piece back, with the spoken hint, at %d' % w, laid() == 0 and home(2) and heard('hintAudio') == 1, str(b.js('played'))); b.shot('drift-hint-%d' % w)
+        x, y = b.centre(piece(0), False); b.pointer(kind, [{'type': 'pointerMove', 'x': int(x), 'y': int(y)}, {'type': 'pointerDown', 'button': 0}, {'type': 'pointerMove', 'x': int(x) - 24, 'y': int(y) + 6, 'duration': 40}, {'type': 'pointerUp', 'button': 0}]); time.sleep(.4); check('dropped on the sand: back without a hint at %d' % w, laid() == 0 and home(0) and heard('hintAudio') == 1)
+        for k, i in enumerate([4, 2, 6, 0, 5, 3, 1]):
+            if k == 6: before = b.js("document.querySelector('[data-land=\"4\"]').getAttribute('d')")
+            drag(i, i, kind, 6, -6); time.sleep(.1); check('%s lands and its name is said at %d' % (names[i], w), laid() == k + 1 and heard("pieces.%s.audio" % names[i]) == 1, str(b.js('played')))
+            if k == 3: b.shot('drift-middle-%d' % w)
+        b.shot('drift-whole-%d' % w); time.sleep(.5); check('well done, once, at %d' % w, heard('doneAudio') == 1 and where() == '#animal/continents'); time.sleep(.9); b.shot('drift-sail-%d' % w)
+        time.sleep(1.5); check('the pieces reached today at %d' % w, b.js("!!document.querySelector('.drift-board.done')") and b.js("document.querySelector('[data-land=\"4\"]').getAttribute('d')") != before); b.shot('drift-done-%d' % w); check('the board never moved at %d' % w, top == b.js(TOP), '%s %s' % (top, b.js(TOP)))
+        b.click('[data-act=restart]'); check('restart at %d' % w, laid() == 0 and b.js("!document.querySelector('.drift-board.done')"))
+        # Press a piece, then its shadow.
+        b.js("(document.querySelector('.drift-board').scrollIntoView({block:'center'}),1)"); b.click(place(2), kind); check('a shadow without a piece points to the pieces at %d' % w, laid() == 0 and b.js("document.querySelectorAll('.nudge').length") == 7)
+        b.click(piece(1), kind); check('pressed piece is marked at %d' % w, b.js("document.querySelector('[data-piece=\"1\"]').getAttribute('aria-pressed')") == 'true'); b.click(place(3), kind); check('pressed, wrong shadow at %d' % w, laid() == 0 and heard('hintAudio') == 2, str(heard('hintAudio')))
+        for i in range(7): b.click(piece(i), kind); b.click(place(i), kind)
+        time.sleep(.5); check('seven presses finish at %d' % w, laid() == 7 and heard('doneAudio') == 2)
+    # Leaving in the middle of the trip must not leave anything running.
+    b.go('home'); time.sleep(.6); check('leaving during the trip is quiet', where() == '#home')
+    # Keyboard and screen readers click without a pointer; the focus leads from the piece to a shadow, and after landing to the next piece.
+    b.size(390, 844); open_(); b.js("(window.matchMedia=()=>({matches:true}),%s.sail=60000,document.querySelector('[data-act=restart]').click(),1)" % P); b.js("(document.querySelector('[data-piece=\"0\"]').focus(),1)")
+    path = [b.js("(()=>{document.activeElement.click();const e=document.activeElement;return e.dataset.place??('p'+e.dataset.piece)})()") for _ in range(13)]
+    check('keyboard-style clicks lead the focus', path == [v for i in range(6) for v in (str(i), 'p%d' % (i + 1))] + ['6'], str(path)); b.js("(document.activeElement.click(),1)"); check('keyboard-style clicks finish', laid() == 7); time.sleep(.6); check('with less motion the map of today appears at once', b.js("!!document.querySelector('.drift-board.done')"))
+    b.click('.puzzle-note .action'); check('continents sticker', where() == '#album' and b.js("document.querySelectorAll('.earned').length===1")); b.shot('album-continents')
+    b.go('home'); b.click('.tile-countries', 'touch'); b.shot('countries'); b.click('a.tile[href="#continent/world"]', 'touch'); b.click('a.tile[href="#animal/continents"]', 'touch'); check('home, countries, the whole world, continents', where() == '#animal/continents'); b.shot('continents-page')
+    b.js(FAKE); b.click('[data-say=screen]'); check('the title speaker says what it is', b.js("played.includes(PLACES.find(p=>p.drift).call.src)")); b.click('#back'); check('back to the whole world', where() == '#continent/world', where())
+
+
 profile = tempfile.mkdtemp(prefix='animals-test-')
 b = Browser(profile)
 try:
-    {'layout': layout, 'flow': flow, 'whale': whale, 'penguin': penguin, 'dive': dive, 'bear': bear, 'sums': sums, 'build': build, 'brush': brush}[PART](b)
+    {'layout': layout, 'flow': flow, 'whale': whale, 'penguin': penguin, 'dive': dive, 'bear': bear, 'sums': sums, 'build': build, 'brush': brush, 'hop': hop, 'drift': drift}[PART](b)
     check('no script errors', not b.errors, str(b.errors))
 finally:
     b.close(); shutil.rmtree(profile, ignore_errors=True)

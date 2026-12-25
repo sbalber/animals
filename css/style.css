@@ -195,3 +195,73 @@ nav #mute{flex:0 0 52px;padding:0;width:52px;font-size:22px}
 @keyframes brush-close{from{opacity:0;transform:scaleY(.8)}}
 @media(max-width:550px){.panel:has(.brush){padding:14px 10px}}
 @media(prefers-reduced-motion:reduce){.brush-number{opacity:0}}
+
+/* v1.1: the kangaroo hops on shapes */
+.panel:has(.hop){overflow-anchor:none}
+.hop{margin-top:16px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hop-board{direction:ltr;position:relative;aspect-ratio:var(--ratio);width:min(100%,max(280px,calc((100vh - 150px)*var(--ratio))));margin-inline:auto;background:#e3935a 0 0/100% auto repeat-y;border-radius:12px;box-shadow:0 0 0 4px #c29a4b;overflow:hidden}
+.hop-board img{display:block;width:100%;pointer-events:none}
+.hop-board .hop-stone{position:absolute;width:27.2%;height:18.96%;min-width:0;min-height:0;padding:0;border:0;border-radius:44%;background:none;opacity:1;display:block}
+.hop-stone .hop-shape{position:absolute;left:27%;top:9%;width:46%}
+.hop-board button.hop-stone{cursor:pointer}
+.hop-board .hop-stone:focus-visible{outline:5px solid #1d4f7a;outline-offset:1px}
+.hop-stone.new{animation:hop-new .35s ease-out}
+.hop-stone.miss{animation:shake .35s 2}
+.hop-stone.hint{animation:beacon-soft 1s ease-out infinite}
+.hop-board .hop-stone.gone,.hop-board .hop-stone.away{opacity:0}
+.hop-board .hop-stone.away{visibility:hidden}
+.waiting .hop-stone:not(.hop-base){opacity:.45}
+.hop-kangaroo{position:absolute;width:38%;aspect-ratio:1;pointer-events:none;transform-origin:56.6% 50%;transition:left .55s linear,top .55s ease-out}
+.hop-kangaroo.left{transform:scaleX(-1)}
+.hop-kangaroo img{position:absolute;inset:0}
+.hop-air,.hop-home{visibility:hidden}
+.air .hop-air{visibility:visible;animation:hop-arc .55s ease-in-out}
+.air .hop-sit{visibility:hidden}
+.slide,.slide .hop-stone,.slide .hop-kangaroo{transition:left .5s ease-in-out,top .5s ease-in-out,opacity .4s,background-position .5s ease-in-out}
+.hop-joey{position:absolute;left:39%;top:1.5%;width:22%!important;transform:scale(var(--grow));transform-origin:50% 0;transition:transform .5s}
+.hop-joey.in{left:42%;top:67%;transform:scale(.45);opacity:0;transition:left .8s linear,top .8s cubic-bezier(.5,-.35,.8,.7),transform .8s,opacity .1s .75s}
+.hop-board.done{animation:none}
+.done .hop-sit{visibility:hidden}
+.done .hop-home{visibility:visible;animation:cheer .4s ease-in-out 6 alternate}
+.hop-board .hop-again{position:absolute;right:2%;bottom:1.6%;width:56px;height:56px;min-height:0;padding:0;font-size:26px;border-radius:50%;background:#ffdf9b;border:0;box-shadow:0 0 0 3px #c29a4b;display:grid;place-items:center}
+.waiting .hop-again,.done .hop-again{visibility:hidden}
+.hop-start{position:absolute;inset:0;margin:auto;width:max-content;height:72px;padding:0 30px;font-size:26px;font-weight:bold;gap:12px;background:#ffdf9b;border:0;box-shadow:0 0 0 3px #c29a4b;border-radius:36px;direction:rtl}
+@keyframes hop-new{from{opacity:0;transform:scale(.6)}}
+@keyframes hop-arc{45%{transform:translateY(-34%)}}
+@media(max-width:550px){.panel:has(.hop){padding:14px 10px}}
+@media(prefers-reduced-motion:reduce){.hop-kangaroo,.hop-joey,.hop-joey.in,.slide,.slide .hop-stone,.slide .hop-kangaroo{transition:none!important}.hop-stone.hint{box-shadow:0 0 0 7px #ffc93f}}
+
+/* v1.1: join the continents */
+.panel:has(.drift){overflow-anchor:none}
+.drift{margin-top:16px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.drift-board{direction:ltr;position:relative;aspect-ratio:var(--ratio);width:min(100%,max(300px,calc((100vh - 150px)*var(--ratio))));margin-inline:auto;background:#f0d9a4;border-radius:12px;box-shadow:0 0 0 4px #c29a4b;overflow:hidden}
+.drift-map{position:absolute;left:0;top:0;width:100%;height:67.44%;background:#fff4dc}
+.drift-sea{fill:#76c1e4}
+.drift-shade{fill:#3f7f9f;fill-opacity:.5;stroke:#fff;stroke-width:5;stroke-dasharray:14 10;stroke-linejoin:round}
+.drift-shade.full{visibility:hidden}
+.drift-shade.here{animation:drift-here .5s ease-in-out 3 alternate}
+.drift-land{visibility:hidden;stroke-width:3;stroke-linejoin:round}
+.drift-land.on{visibility:visible;animation:drift-land .5s ease-out}
+.drift-note{font:bold 28px Arial,sans-serif;fill:#6d4527;stroke:#fff8ea;stroke-width:7px;paint-order:stroke;stroke-linejoin:round;text-anchor:start}
+.drift-board .drift-place,.drift-board .drift-piece{position:absolute;min-width:0;min-height:0;padding:0;border:0;background:none;opacity:1}
+.drift-place{border-radius:50%}
+.choosing .drift-map,.choosing .drift-place{cursor:pointer}
+.drift-board .drift-place:disabled{visibility:hidden}
+.drift-piece{border-radius:12px;cursor:grab;touch-action:none;transition:left .3s,top .3s,width .3s,height .3s}
+.drift-piece svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+.drift-piece path{stroke-width:4;stroke-linejoin:round;filter:drop-shadow(0 4px 3px rgba(70,40,10,.4))}
+.drift-piece.held{transition:none;z-index:3;cursor:grabbing}
+.drift-piece.picked{z-index:2;box-shadow:0 0 0 4px #fff,0 0 0 8px #d2452f}
+.drift-board .drift-piece.laid{visibility:hidden}
+.drift-board .drift-piece:focus-visible,.drift-board .drift-place:focus-visible{outline:4px solid #1d4f7a;outline-offset:1px;z-index:2}
+.drift-piece.nudge{animation:build-nudge .25s ease-in-out 4 alternate}
+.whole .drift-land{animation:drift-whole .6s ease-in-out 3 alternate}
+.sailing .drift-land,.done .drift-land{animation:none}
+.drift-globe{position:absolute;left:35%;top:101%;width:30%;transition:top 1.6s ease-out;pointer-events:none}
+.whole .drift-globe{top:70%}
+@keyframes drift-here{to{fill:#ffdf6b;fill-opacity:1}}
+@keyframes drift-land{from{fill:#fff}}
+@keyframes drift-whole{to{fill:#fff3c4}}
+@media(max-width:550px){.panel:has(.drift){padding:14px 10px}}
+@media(max-width:360px){.panel:has(.drift){padding:14px 5px}}
+@media(prefers-reduced-motion:reduce){.drift-piece,.drift-globe{transition:none!important}.drift-land.on,.whole .drift-land,.drift-piece.nudge{animation:none}.drift-shade.here{animation:none;fill:#ffdf6b;fill-opacity:1}}

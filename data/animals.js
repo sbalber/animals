@@ -180,6 +180,43 @@ window.ANIMALS = [
       { id: 'hippo-sunscreen', image: 'assets/fact-hippo-sunscreen.svg', imageAlt: 'היפופוטם בשמש, ועל העור שלו טיפות אדומות', audio: 'assets/audio/fact-hippo-sunscreen.m4a',
         text: 'לָעוֹר שֶׁל הַהִיפּוֹפּוֹטָם יֵשׁ קְרֵם הֲגָנָה מִשֶּׁלּוֹ: נוֹזֵל אָדֹם, שֶׁשּׁוֹמֵר עָלָיו מֵהַשֶּׁמֶשׁ.' }
     ]
+  },
+  {
+    id: 'kangaroo',
+    name: 'קֶנְגּוּרוּ',
+    title: 'הַקֶּנְגּוּרוּ',
+    habitat: 'desert',
+    image: 'assets/kangaroo.svg',
+    imageAlt: 'איור של אימא קנגורו עם גור בכיס, ולידה גור שקופץ',
+    call: { src: 'assets/audio/kangaroo-hello.m4a', label: 'מי זה? הקראה', note: 'זֶה הַקֶּנְגּוּרוּ, אַלּוּף הַקְּפִיצוֹת! בּוֹאוּ נִקְפֹּץ אִתּוֹ לְאוֹסְטְרַלְיָה!' },
+    video: { title: 'קְפִיצָה גְּדוֹלָה: הַקֶּנְגּוּרוּ', duration: 'כִּשְׁתֵּי דַּקּוֹת', credit: 'הקריינות נוצרה במחשב',
+      sources: [
+        { src: 'assets/video/kangaroo-film.webm', type: 'video/webm; codecs="vp8, vorbis"' },
+        { src: 'assets/video/kangaroo-film.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
+      ],
+      poster: 'assets/video/kangaroo-film.jpg' },
+    // The hopping game. `#` in shape and asksAudio is the shape's name.
+    hop: { title: 'קוֹפְצִים עַל הַצּוּרוֹת', turns: 8, shapes: ['circle', 'triangle', 'square', 'star', 'heart', 'moon'],
+      names: { circle: 'עיגול', triangle: 'משולש', square: 'ריבוע', star: 'כוכב', heart: 'לב', moon: 'ירח' },
+      shape: 'assets/kangaroo-shape-#.svg', stone: 'assets/kangaroo-stone.svg', ground: 'assets/kangaroo-ground.svg', sit: 'assets/kangaroo-sit.svg', air: 'assets/kangaroo-air.svg', home: 'assets/kangaroo-home.svg', joey: 'assets/kangaroo-joey.svg',
+      say: 'בּוֹאוּ נִקְפֹּץ עִם הַקֶּנְגּוּרוּ! הַקְשִׁיבוּ, וְקִפְצוּ עַל הַצּוּרָה הַנְּכוֹנָה. בַּסּוֹף מְחַכֶּה הַגּוּר!', audio: 'assets/audio/kangaroo-hop.m4a',
+      asks: { circle: 'קִפְצוּ עַל הָעִגּוּל!', triangle: 'קִפְצוּ עַל הַמְּשֻׁלָּשׁ!', square: 'קִפְצוּ עַל הָרִבּוּעַ!', star: 'קִפְצוּ עַל הַכּוֹכָב!', heart: 'קִפְצוּ עַל הַלֵּב!', moon: 'קִפְצוּ עַל הַיָּרֵחַ!' }, asksAudio: 'assets/audio/kangaroo-hop-#.m4a',
+      miss: 'כִּמְעַט! נַסּוּ אֶבֶן אַחֶרֶת.', missAudio: 'assets/audio/kangaroo-miss.m4a',
+      done: 'כָּל הַכָּבוֹד! הִגַּעְתֶּם אֶל הַגּוּר, וְהַגּוּר קָפַץ לַכִּיס!', doneAudio: 'assets/audio/kangaroo-done.m4a' },
+    facts: [
+      { id: 'kangaroo-journey', image: 'assets/fact-kangaroo-journey.svg', imageAlt: 'מפה להמחשה: דרום אמריקה, אנטארקטיקה ואוסטרליה מחוברות, וחיה קטנה הולכת ביניהן', audio: 'assets/audio/fact-kangaroo-journey.m4a',
+        text: 'הָאָבוֹת הַקְּדוּמִים שֶׁל הַקֶּנְגּוּרוּ הִגִּיעוּ מִדְּרוֹם אָמֶרִיקָה. הֵם עָבְרוּ דֶּרֶךְ אַנְטַאַרְקְטִיקָה, כְּשֶׁהַיַּבָּשׁוֹת הָיוּ מְחֻבָּרוֹת.' },
+      { id: 'kangaroo-jump', image: 'assets/fact-kangaroo-jump.svg', imageAlt: 'קנגורו קופץ מעל שתי מכוניות, ומתחתיהן סרגל של שמונה מטרים', audio: 'assets/audio/fact-kangaroo-jump.m4a',
+        text: 'בִּקְפִיצָה אַחַת הַקֶּנְגּוּרוּ הָאָדֹם עוֹבֵר שְׁמוֹנָה מֶטְרִים. זֶה כְּמוֹ שְׁתֵּי מְכוֹנִיּוֹת!' },
+      { id: 'kangaroo-bean', image: 'assets/fact-kangaroo-bean.svg', imageAlt: 'כף יד, ועליה גור קנגורו זעיר ולידו שעועית', audio: 'assets/audio/fact-kangaroo-bean.m4a',
+        text: 'גּוּר קֶנְגּוּרוּ נוֹלָד קָטָן כְּמוֹ שְׁעוּעִית. הוּא מְטַפֵּס לְבַד עַד לַכִּיס שֶׁל אִמָּא.' },
+      { id: 'kangaroo-pouch', image: 'assets/fact-kangaroo-pouch.svg', imageAlt: 'גור קנגורו מציץ מתוך הכיס', audio: 'assets/audio/fact-kangaroo-pouch.m4a',
+        text: 'הַגּוּר גָּר בַּכִּיס בְּעֵרֶךְ שְׁמוֹנָה חֳדָשִׁים. שָׁם הוּא שׁוֹתֶה חָלָב וְגָדֵל.' },
+      { id: 'kangaroo-giant', image: 'assets/fact-kangaroo-giant.svg', imageAlt: 'פרוקופטודון, קנגורו ענק וקדום, גבוה יותר מהאדם שלידו', audio: 'assets/audio/fact-kangaroo-giant.m4a',
+        text: 'הַפְּרוֹקוֹפְּטוֹדוֹן הָיָה קֶנְגּוּרוּ עֲנָק. הוּא הָיָה גָּבוֹהַּ יוֹתֵר מֵאַבָּא וְאִמָּא, וּבְכָל רֶגֶל הָיְתָה לוֹ אֶצְבַּע אַחַת גְּדוֹלָה.' },
+      { id: 'kangaroo-family', image: 'assets/fact-kangaroo-family.svg', imageAlt: 'קנגורו עם גור בכיס, קואלה ווומבט', audio: 'assets/audio/fact-kangaroo-family.m4a',
+        text: 'גַּם לַקּוֹאָלָה וְלַוּוֹמְבָּט יֵשׁ כִּיס. לְכֻלָּם קוֹרְאִים חַיּוֹת כִּיס.' }
+    ]
   }
 ];
 window.HABITATS = [
@@ -226,9 +263,53 @@ window.PLACES = [
       { id: 'pyramids-maya', image: 'assets/fact-pyramids-maya.svg', imageAlt: 'פירמידת מדרגות עם מקדש בראשה, בתוך ג\'ונגל', audio: 'assets/audio/fact-pyramids-maya.m4a',
         text: 'גַּם בְּנֵי הַמָּאיָה, בְּאָמֶרִיקָה, בָּנוּ פִּירָמִידוֹת. לַפִּירָמִידוֹת שֶׁלָּהֶם הָיוּ מַדְרֵגוֹת, וְעַל רַבּוֹת מֵהֶן עָמַד מִקְדָּשׁ.' }
     ]
+  },
+  {
+    id: 'continents',
+    name: 'יַבָּשׁוֹת',
+    title: 'כְּשֶׁכָּל הַיַּבָּשׁוֹת הָיוּ בְּיַחַד',
+    continent: 'world',
+    image: 'assets/continents.svg',
+    imageAlt: 'איור להמחשה: כדור הארץ מחייך, וכל היבשות בו מחוברות',
+    call: { src: 'assets/audio/continents-hello.m4a', label: 'מה זה? הקראה', note: 'הַיַּבָּשׁוֹת שֶׁל הָעוֹלָם. פַּעַם הֵן הָיוּ בְּיַחַד. בּוֹאוּ נְגַלֶּה אֵיךְ!' },
+    video: { title: 'כְּשֶׁכָּל הַיַּבָּשׁוֹת הָיוּ בְּיַחַד', duration: 'כִּשְׁתֵּי דַּקּוֹת', credit: 'הקריינות נוצרה במחשב. מפות העבר הן להמחשה',
+      sources: [
+        { src: 'assets/video/continents-film.webm', type: 'video/webm; codecs="vp8, vorbis"' },
+        { src: 'assets/video/continents-film.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
+      ],
+      poster: 'assets/video/continents-film.jpg' },
+    // The joining game: the seven pieces are drawn by js/drift.js; the keys are its names for them.
+    drift: { title: 'מְחַבְּרִים אֶת הַיַּבָּשׁוֹת', globe: 'assets/continents-globe.svg',
+      say: 'בּוֹאוּ נְחַבֵּר אֶת הַיַּבָּשׁוֹת! גִּרְרוּ כָּל יַבֶּשֶׁת לַצְּלָלִית שֶׁלָּהּ.', audio: 'assets/audio/continents-join.m4a',
+      pieces: {
+        north: { label: 'צפון אמריקה', text: 'זֹאת צְפוֹן אָמֶרִיקָה!', audio: 'assets/audio/continents-name-north.m4a' },
+        south: { label: 'דרום אמריקה', text: 'זֹאת דְּרוֹם אָמֶרִיקָה!', audio: 'assets/audio/continents-name-south.m4a' },
+        africa: { label: 'אפריקה', text: 'זֹאת יַבֶּשֶׁת אַפְרִיקָה!', audio: 'assets/audio/continents-name-africa.m4a' },
+        eurasia: { label: 'אירופה ואסיה', text: 'אֵלּוּ אֵירוֹפָּה וְאַסְיָה, בְּיַחַד!', audio: 'assets/audio/continents-name-eurasia.m4a' },
+        india: { label: 'הודו', text: 'וְזֹאת הוֹדוּ הַמְּהִירָה!', audio: 'assets/audio/continents-name-india.m4a' },
+        antarctica: { label: 'אנטארקטיקה', text: 'זֹאת יַבֶּשֶׁת אַנְטַארְקְטִיקָה!', audio: 'assets/audio/continents-name-antarctica.m4a' },
+        australia: { label: 'אוסטרליה', text: 'זֹאת יַבֶּשֶׁת אוֹסְטְרַלְיָה!', audio: 'assets/audio/continents-name-australia.m4a' }
+      },
+      hint: 'הִיא לֹא מַתְאִימָה כָּאן. נַסּוּ מָקוֹם אַחֵר!', hintAudio: 'assets/audio/continents-hint.m4a',
+      done: 'כָּל הַכָּבוֹד! חִבַּרְתֶּם אֶת פַּנְגֵּאָה! וְעַכְשָׁו, הַיַּבָּשׁוֹת מַפְלִיגוֹת לַמָּקוֹם שֶׁלָּהֶן הַיּוֹם.', doneAudio: 'assets/audio/continents-done.m4a' },
+    facts: [
+      { id: 'continents-pangaea', image: 'assets/fact-continents-pangaea.svg', imageAlt: 'מפה להמחשה: כל היבשות מחוברות ליבשת אחת, וים אחד סביבה', audio: 'assets/audio/fact-continents-pangaea.m4a',
+        text: 'לִפְנֵי יוֹתֵר מִמָּאתַיִם מִילְיוֹן שָׁנָה, כָּל הַיַּבָּשׁוֹת הָיוּ יַבֶּשֶׁת אַחַת עֲנָקִית. קוֹרְאִים לָהּ פַּנְגֵּאָה.' },
+      { id: 'continents-coasts', image: 'assets/fact-continents-coasts.svg', imageAlt: 'מפה להמחשה: דרום אמריקה ואפריקה מתקרבות זו לזו, והחופים שלהן מתאימים', audio: 'assets/audio/fact-continents-coasts.m4a',
+        text: 'הַחוֹפִים שֶׁל אַפְרִיקָה וְשֶׁל דְּרוֹם אָמֶרִיקָה מַתְאִימִים זֶה לָזֶה, כְּמוֹ חֲלָקִים שֶׁל פָּאזֶל.' },
+      { id: 'continents-mesosaurus', image: 'assets/fact-continents-mesosaurus.svg', imageAlt: 'מזוזאורוס שוחה במים, ומתחתיו מאובן של מזוזאורוס בתוך אבן', audio: 'assets/audio/fact-continents-mesosaurus.m4a',
+        text: 'הַמֶּזוֹזָאוּרוּס הָיָה זוֹחֵל שֶׁחַי בַּמַּיִם. אֶת הַמְּאֻבָּנִים שֶׁלּוֹ מָצְאוּ רַק בְּאַפְרִיקָה וּבִדְרוֹם אָמֶרִיקָה.' },
+      { id: 'continents-himalaya', image: 'assets/fact-continents-himalaya.svg', imageAlt: 'הרים גבוהים עם שלג, ומתחתם חצים שדוחפים את האדמה משני הצדדים', audio: 'assets/audio/fact-continents-himalaya.m4a',
+        text: 'הָרֵי הַהִימָלָאיָה נוֹלְדוּ כְּשֶׁהוֹדוּ הִתְנַגְּשָׁה בְּאַסְיָה. הֵם עֲדַיִן גְּדֵלִים, קְצָת בְּכָל שָׁנָה!' },
+      { id: 'continents-nails', image: 'assets/fact-continents-nails.svg', imageAlt: 'אצבע עם ציפורן שגדלה, ולידה מפה עם חצים', audio: 'assets/audio/fact-continents-nails.m4a',
+        text: 'הַיַּבָּשׁוֹת זָזוֹת גַּם עַכְשָׁו, לְאַט לְאַט, בַּמְּהִירוּת שֶׁבָּהּ גְּדֵלוֹת הַצִּפָּרְנַיִם.' },
+      { id: 'continents-atlantic', image: 'assets/fact-continents-atlantic.svg', imageAlt: 'מפה של האוקיינוס האטלנטי, וחצים שמראים שהיבשות מתרחקות', audio: 'assets/audio/fact-continents-atlantic.m4a',
+        text: 'כְּשֶׁאָמֶרִיקָה וְאַפְרִיקָה הִתְרַחֲקוּ, נִפְתַּח בֵּינֵיהֶן הָאוֹקְיָנוֹס הָאַטְלַנְטִי. הוּא מַמְשִׁיךְ לְהִתְרַחֵב גַּם הַיּוֹם!' }
+    ]
   }
 ];
 window.CONTINENTS = [
+  { id: 'world', name: 'כָּל הָעוֹלָם', icon: '🌐' },
   { id: 'africa', name: 'אַפְרִיקָה', icon: '🌍' },
   { id: 'asia', name: 'אַסְיָה', icon: '🏯' },
   { id: 'europe', name: 'אֵירוֹפָּה', icon: '🏰' },

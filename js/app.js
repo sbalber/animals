@@ -17,7 +17,9 @@ const GAMES = {
   dive: { start: startDive, invite: 'עִזְרוּ לַפִּינְגְּוִין לִתְפֹּס דָּגִים' },
   sums: { start: startSums, invite: 'פִּתְרוּ חֲמִשָּׁה תַּרְגִּילִים' },
   build: { start: startBuild, invite: 'בְּנוּ פִּירָמִידָה' },
-  brush: { start: startBrush, invite: 'נַקּוּ אֶת הַשִּׁנַּיִם' }
+  brush: { start: startBrush, invite: 'נַקּוּ אֶת הַשִּׁנַּיִם' },
+  hop: { start: startHop, invite: 'קִפְצוּ עַל הַצּוּרוֹת' },
+  drift: { start: startDrift, invite: 'חַבְּרוּ אֶת הַיַּבָּשׁוֹת' }
 };
 const gameOf = a => Object.keys(GAMES).find(k => a[k]);
 let tab = 'video', factIndex = 0, bigText = false, hint = true;
@@ -160,6 +162,21 @@ function startBrush(animal) {
     onDone() { show(n); celebrate(animal, note, b.done, b.doneAudio); }
   });
 }
+function startDrift(item) {
+  const count = app.querySelector('#puzzle-count'), note = app.querySelector('#puzzle-note'), d = item.drift;
+  const show = (k, n) => { count.textContent = `🌍 ${k} מִתּוֹךְ ${n}`; };
+  show(0, Object.keys(d.pieces).length);
+  // The final message is the longest. It keeps its room from the start, so the board stays still during play.
+  note.innerHTML = `<span class="celebrate">🎉 ${d.done}</span><a class="action" href="#album">📒 קִבַּלְתֶּם מַדְבֵּקָה!</a>`;
+  note.style.minHeight = note.offsetHeight + 'px';
+  note.textContent = d.say;
+  Drift.mount(app.querySelector('#drift'), d, {
+    onLay(name, k, n) { show(k, n); note.textContent = '⭐ ' + d.pieces[name].text; Voice.say(d.pieces[name].text, d.pieces[name].audio); },
+    onHint() { note.textContent = d.hint; Voice.say(d.hint, d.hintAudio); },
+    onDone() { celebrate(item, note, d.done, d.doneAudio); }
+  });
+}
+
 function startSums(animal) {
   const count = app.querySelector('#puzzle-count'), note = app.querySelector('#puzzle-note'), s = animal.sums, n = s.tasks.length;
   const stars = k => { count.className = 'count stars'; count.setAttribute('role', 'img'); count.setAttribute('aria-label', `${k} כוכבים מתוך ${n}`); count.innerHTML = Array.from({ length: n }, (_, i) => `<i${i < k ? ' class="earned"' : ''}>⭐</i>`).join(''); };
@@ -174,6 +191,28 @@ function startSums(animal) {
     onMiss() { note.textContent = s.miss; Voice.say(s.miss, s.missAudio); },
     onRight(i) { stars(i + 1); if (i < n - 1) { note.textContent = '⭐ ' + s.rights[i]; Voice.say(s.rights[i], s.rightsAudio.replace('#', i + 1)); } },
     onDone() { celebrate(animal, note, s.done, s.doneAudio); }
+  });
+}
+
+function startHop(animal) {
+  const count = app.querySelector('#puzzle-count'), note = app.querySelector('#puzzle-note'), h = animal.hop;
+  const show = k => { count.textContent = `🦘 ${k} מִתּוֹךְ ${h.turns}`; };
+  let spoken = 0; // counts what was said, so a line that was cut off does not bring the next one with it
+  const ask = (turn, shape) => { spoken++; note.textContent = h.asks[shape]; Voice.say(h.asks[shape], h.asksAudio.replace('#', shape)); };
+  // Says a line and then asks for the shape, unless something else was pressed meanwhile.
+  const thenAsk = (text, file, shape) => { const mine = ++spoken; Voice.say(text, file, error => { if (!error) setTimeout(() => { if (mine === spoken && note.isConnected && !app.querySelector('.playing')) ask(0, shape); }, 200); }); };
+  show(0);
+  // Room for the longest message, the ending with its album link too, so the stones never move under the finger.
+  note.innerHTML = `<span class="celebrate">🎉 ${h.done}</span><a class="action">📒 קִבַּלְתֶּם מַדְבֵּקָה!</a>`;
+  const room = note.offsetHeight;
+  note.textContent = h.say;
+  note.style.minHeight = Math.max(room, note.offsetHeight) + 'px';
+  Hop.mount(app.querySelector('#hop'), h, {
+    onStart(shape) { note.textContent = h.asks[shape]; thenAsk(h.say, h.audio, shape); },
+    onAsk: ask,
+    onMiss(turn, shape) { note.textContent = h.miss; thenAsk(h.miss, h.missAudio, shape); },
+    onRight(k) { spoken++; Voice.stop(); show(k); note.textContent = '⭐ יֹפִי!'; },
+    onDone() { celebrate(animal, note, h.done, h.doneAudio); }
   });
 }
 

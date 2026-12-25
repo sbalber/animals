@@ -42,6 +42,19 @@
 | hippo-mouth | הפה נפתח ליותר ממטר; אדם בישיבה היה נכנס | [A-Z Animals][26] | תואם: כ-1.2 מ'. ההשוואה לאדם יושב (כ-90 ס"מ) היא חישוב שלנו |
 | hippo-fish | דגים מנקים את השיניים | [The Standard][27], [PBS][28] | תואם: מעיינות מזימה, קניה |
 | hippo-sunscreen | נוזל אדום שמגן על העור מהשמש | [Wikipedia][25] | תואם. אינו דם ואינו זיעה |
+| kangaroo-journey | אבות חיות הכיס של אוסטרליה הגיעו מדרום אמריקה דרך אנטארקטיקה, כשהיבשות היו מחוברות | [PBS][29], [Smithsonian][30] | תואם. החוקרים חלוקים על התאריך, ולכן אין מספר |
+| kangaroo-jump | קפיצה של שמונה מטרים, "כמו שתי מכוניות" | [Wikipedia][31] | תואם: 8–9 מ'. המכוניות: חישוב, כ-4 מ' כל אחת |
+| kangaroo-bean | נולד בגודל שעועית ומטפס לבד לכיס | [Wikipedia][31], [Wikipedia][32] | תואם |
+| kangaroo-pouch | כשמונה חודשים בכיס | [Wikipedia][31] | תואם: 235 ימים |
+| kangaroo-giant | פרוקופטודון: גבוה מאדם, אצבע אחת בכל רגל אחורית | [Wikipedia][33] | תואם: 2 עד 2.7 מ'. ייתכן שלא קפץ, ולכן בסרט הוא הולך |
+| kangaroo-family | גם לקואלה ולוומבט יש כיס | [Australian Museum][34], [Australian Museum][35] | תואם. בסרט: הקואלה ישנה על עצים ([Australian Museum][34]), הוומבט חופר מחילות [CSIRO][36] |
+| (סרט הקנגורו) | היערות התייבשו והפכו לערבות; האבות חיו על עצים וירדו לאדמה | [QUT][37], [Phys.org][38] | תואם בפישוט: הירידה לאדמה קדמה לערבות, והקנגורואים של היום התרבו כשנפוץ העשב |
+| continents-pangaea | יבשות: לפני יותר ממאתיים מיליון שנה, יבשת אחת ענקית | [Wikipedia][39] | תואם: פנגאה התחברה לפני כ-335 מיליון שנה והתחילה להתפרק לפני כ-200 עד 175 מיליון |
+| continents-coasts | החופים של אפריקה ודרום אמריקה מתאימים | [NPS][40] | תואם: התאמת החופים היא אחת הראיות של וגנר |
+| continents-mesosaurus | מזוזאורוס: זוחל שחי במים, נמצא רק באפריקה ובדרום אמריקה | [Wikipedia][41] | תואם: זוחל שהותאם לחיים במים; המאובנים משני צידי האוקיינוס האטלנטי שימשו את וגנר |
+| continents-himalaya | ההימלאיה נולדו כשהודו התנגשה באסיה, ועדיין גדלים | [USGS][42], [Geological Society][43] | תואם: ההתנגשות התחילה לפני 40 עד 50 מיליון שנה |
+| continents-nails | היבשות זזות במהירות שבה גדלות הציפורניים | [USGS][44] | תואם, לפי תקציר חיפוש: האתר חוסם קריאה אוטומטית: USGS |
+| continents-atlantic | האוקיינוס האטלנטי נפתח כשאמריקה ואפריקה התרחקו, וממשיך להתרחב | [USGS][45] | תואם: כ-2.5 ס"מ בשנה ברכס האמצעי |
 
 הניקוד והניסוח טרם נבדקו בידי אדם.
 
@@ -82,6 +95,23 @@
 [26]: https://a-z-animals.com/blog/hippo-mouth-size-and-facts/
 [27]: https://www.standardmedia.co.ke/article/2001454849/mzima-springs-where-fish-groom-hippos
 [28]: https://www.pbs.org/wnet/nature/perfect-partners-hippos-get-clean/14200
+[29]: https://www.pbs.org/wgbh/nova/article/evolution-down-under
+[30]: https://www.smithsonianmag.com/legacy_blog/koalas-and-kangaroos-have-south-american-roots/
+[31]: https://en.wikipedia.org/wiki/Red_kangaroo
+[32]: https://en.wikipedia.org/wiki/Kangaroo
+[33]: https://en.wikipedia.org/wiki/Procoptodon
+[34]: https://australian.museum/koala
+[35]: https://australian.museum/blog/amri-news/wombat-pouch-microbes-protecting-the-young/
+[36]: https://www.csiro.au/en/news/all/articles/2022/july/10-things-about-wombats
+[37]: https://www.qut.edu.au/news?id=203151
+[38]: https://m.phys.org/news/2018-10-kangaroo-evolution.html
+[39]: https://en.wikipedia.org/wiki/Pangaea
+[40]: https://www.nps.gov/subjects/fossils/supercontinent-pangea.htm
+[41]: https://en.wikipedia.org/wiki/Mesosaurus
+[42]: https://pubs.usgs.gov/gip/dynamic/himalaya.html
+[43]: https://geolsoc.org.uk/Plate-Tectonics/Chap3-Plate-Margins/Convergent/Continental-Collision
+[44]: https://www.usgs.gov/faqs/how-fast-do-tectonic-plates-move
+[45]: https://pubs.usgs.gov/gip/dynamic/understanding.html
 
 ## מרשם מדיה
 | קובץ | תיאור | מקור | רישיון |
@@ -112,6 +142,12 @@
 | assets/video/hippo-film.* | סרט מונפש ותמונת פתיחה | כנ"ל; קול ההיפופוטם בסרט סינתטי ומסומן "קול להמחשה" | של הפרויקט |
 | assets/audio/fact-hippo-*, hippo-brush, hippo-count-*, hippo-done והקריינות בסרט ההיפופוטם | דיבור שנוצר במחשב בקולו של המשתמש, לבקשתו | כמו בלוויתן | של הפרויקט |
 | assets/audio/hippo-call.m4a | קול היפופוטם סינתטי, מוצג תמיד עם "קול להמחשה". לא נמצאה הקלטה אמיתית ברישיון מתאים | נוצר בקוד עבור הפרויקט (Claude), מתוך tools/film/hippo_audio.py | של הפרויקט |
+| assets/kangaroo*.svg, assets/fact-kangaroo-*.svg | איורי הקנגורו, הצורות והאבנים של המשחק והכרטיסים. במפה: קווי חוף של [Natural Earth](https://www.naturalearthdata.com/), היבשות הוזזו ביד להמחשה | נוצרו בקוד עבור הפרויקט (Claude), מתוך tools/film/kangaroo.py | של הפרויקט; Natural Earth: נחלת הכלל |
+| assets/video/kangaroo-film.* | סרט מונפש ותמונת פתיחה | כנ"ל | של הפרויקט |
+| assets/audio/fact-kangaroo-*, kangaroo-hello, kangaroo-hop, kangaroo-hop-*, kangaroo-miss, kangaroo-done והקריינות בסרט הקנגורו | דיבור שנוצר במחשב בקולו של המשתמש, לבקשתו | כמו בלוויתן | של הפרויקט |
+| assets/continents*.svg, assets/fact-continents-*.svg, הצורות בתוך js/drift.js | איורי היבשות, המפות, הכרטיסים וחלקי המשחק | נוצרו בקוד עבור הפרויקט (Claude), מתוך tools/film/continents.py. קווי החוף: Natural Earth 1:50m, נחלת הכלל | של הפרויקט |
+| assets/video/continents-film.* | סרט מונפש ותמונת פתיחה | כנ"ל. מפת היום מדויקת. מפות העבר סכמטיות: קווי החוף של היום, מוזזים כגופים קשיחים לפי שחזור מקובל (ההתאמה של Bullard לדרום אמריקה; שאר הסיבובים לפי ערכים מקובלים וכוונון בעין), עם סיבוב כללי של העולם כדי שהכול ייכנס לדף. לכן כתוב עליהן "מפה להמחשה" | של הפרויקט |
+| assets/audio/fact-continents-*, continents-hello, continents-join, continents-name-*, continents-hint, continents-done והקריינות בסרט היבשות | דיבור שנוצר במחשב בקולו של המשתמש, לבקשתו | כמו בלוויתן | של הפרויקט |
 | קווי החוף במפות הסרט | נתוני מפה 1:50m | [Natural Earth](https://www.naturalearthdata.com) | נחלת הכלל |
 
 אין בפרויקט צילומים, מוזיקה או גופנים חיצוניים. ההקלטות החיצוניות היחידות הן קול הלוויתן, קול הפינגווינים וקול הדובים. הכיתוב בסרט צויר בגופן DejaVu Sans. סמלי האמוג'י מוצגים מגופן המכשיר.

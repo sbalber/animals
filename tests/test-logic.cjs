@@ -8,17 +8,17 @@ function load(files, extra = {}) {
   files.forEach(f => vm.runInContext(read(f), c));
   return c;
 }
-const c = load(['data/animals.js', 'js/puzzle.js', 'js/dive.js', 'js/build.js', 'js/brush.js']);
+const c = load(['data/animals.js', 'js/puzzle.js', 'js/dive.js', 'js/build.js', 'js/brush.js', 'js/hop.js', 'js/drift.js']);
 const voweled = (id, text) => { for (const word of text.match(/[א-ת\u05b0-\u05c7]+/g)) assert(/[\u05b0-\u05bc\u05c1\u05c2]/.test(word), `${id}: no vowel marks in ${word}`); };
 
 for (const a of c.ANIMALS.concat(c.PLACES)) {
   assert(a.habitat ? c.HABITATS.some(h => h.id === a.habitat) : c.CONTINENTS.some(h => h.id === a.continent), a.id + ': unknown habitat or continent');
-  for (const f of [a.image, a.call.src, a.puzzle?.image, a.dots?.image, a.dots?.audio, a.dots?.doneAudio, ...(a.dive ? [a.dive.image, a.dive.penguin, a.dive.fish, a.dive.chick, a.dive.adult, a.dive.audio, a.dive.doneAudio, ...a.dive.words.map((_, i) => a.dive.wordsAudio.replace('#', i + 1))] : []), ...(a.brush ? [a.brush.image, a.brush.tooth, a.brush.dirt, a.brush.fish, a.brush.smile, a.brush.audio, a.brush.doneAudio, ...a.brush.words.map((_, i) => a.brush.wordsAudio.replace('#', i + 1))] : []), ...(a.sums ? [...a.sums.cards.map(x => x.image), a.sums.audio, a.sums.missAudio, a.sums.doneAudio, ...a.sums.asks.map((_, i) => a.sums.asksAudio.replace('#', i + 1)), ...a.sums.rights.map((_, i) => a.sums.rightsAudio.replace('#', i + 1))] : []), ...(a.build ? [a.build.ground, a.build.sun, a.build.cap, a.build.sphinx, a.build.wink, a.build.audio, a.build.hintAudio, a.build.doneAudio, ...a.build.signs.map(x => a.build.stone.replace('#', x))] : []), ...a.video.sources.map(s => s.src), a.video.poster, ...a.facts.flatMap(x => [x.image, x.audio])].filter(Boolean)) assert(fs.existsSync(path.join(root, f)), 'missing ' + f);
+  for (const f of [a.image, a.call.src, a.puzzle?.image, a.dots?.image, a.dots?.audio, a.dots?.doneAudio, ...(a.dive ? [a.dive.image, a.dive.penguin, a.dive.fish, a.dive.chick, a.dive.adult, a.dive.audio, a.dive.doneAudio, ...a.dive.words.map((_, i) => a.dive.wordsAudio.replace('#', i + 1))] : []), ...(a.brush ? [a.brush.image, a.brush.tooth, a.brush.dirt, a.brush.fish, a.brush.smile, a.brush.audio, a.brush.doneAudio, ...a.brush.words.map((_, i) => a.brush.wordsAudio.replace('#', i + 1))] : []), ...(a.sums ? [...a.sums.cards.map(x => x.image), a.sums.audio, a.sums.missAudio, a.sums.doneAudio, ...a.sums.asks.map((_, i) => a.sums.asksAudio.replace('#', i + 1)), ...a.sums.rights.map((_, i) => a.sums.rightsAudio.replace('#', i + 1))] : []), ...(a.build ? [a.build.ground, a.build.sun, a.build.cap, a.build.sphinx, a.build.wink, a.build.audio, a.build.hintAudio, a.build.doneAudio, ...a.build.signs.map(x => a.build.stone.replace('#', x))] : []), ...(a.hop ? [a.hop.stone, a.hop.ground, a.hop.sit, a.hop.air, a.hop.home, a.hop.joey, a.hop.audio, a.hop.missAudio, a.hop.doneAudio, ...a.hop.shapes.flatMap(s => [a.hop.shape, a.hop.asksAudio].map(f => f.replace('#', s)))] : []), ...(a.drift ? [a.drift.globe, a.drift.audio, a.drift.hintAudio, a.drift.doneAudio, ...Object.values(a.drift.pieces).map(p => p.audio)] : []), ...a.video.sources.map(s => s.src), a.video.poster, ...a.facts.flatMap(x => [x.image, x.audio])].filter(Boolean)) assert(fs.existsSync(path.join(root, f)), 'missing ' + f);
   for (const f of a.facts) {
     assert(f.imageAlt, f.id + ': no alt text');
     voweled(f.id, f.text);
   }
-  assert.equal([a.puzzle, a.dots, a.dive, a.sums, a.build, a.brush].filter(Boolean).length, 1, a.id + ': needs exactly one game');
+  assert.equal([a.puzzle, a.dots, a.dive, a.sums, a.build, a.brush, a.hop, a.drift].filter(Boolean).length, 1, a.id + ': needs exactly one game');
   if (a.dive) {
     assert.equal(a.dive.words.length, a.dive.count); [a.dive.title, a.dive.say, a.dive.done, ...a.dive.words].forEach(t => voweled(a.id, t));
     for (const rnd of [() => 0, () => .999, Math.random, Math.random, Math.random]) {
@@ -38,6 +38,31 @@ for (const a of c.ANIMALS.concat(c.PLACES)) {
     p.forEach((q, i) => { assert.equal(q.under.length, q.row ? 2 : 0); q.under.forEach(u => assert(p[u].row === q.row - 1 && p[u].y === q.y + sh && Math.abs(p[u].x - q.x) === sw / 2, 'no support')); p.slice(0, i).forEach(r => assert(apart(q, r))); });
     const all = p.concat(a.build.signs.map((_, i) => tray(i))); all.forEach((q, i) => { box(q); all.slice(0, i).forEach(r => assert(apart(q, r), 'stones overlap')); });
     [a.build.title, a.build.say, a.build.hint, a.build.done].forEach(t => voweled(a.id, t));
+  }
+  if (a.hop) {
+    const h = a.hop, { plan, size: [w, , sw], columns } = c.Hop; let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    for (let k = 0; k < 300; k++) {
+      const p = plan(h.shapes, h.turns, rnd); assert.equal(p.length, 8);
+      p.forEach((t, i) => { assert.equal(new Set(t.stones).size, 3); assert(t.stones.includes(t.ask), 'the asked shape is missing'); assert(!i || p[i - 1].ask !== t.ask, 'the same shape twice in a row'); });
+      assert.equal(new Set(p.map(t => t.ask)).size, h.shapes.length, 'a shape is never asked');
+    }
+    columns.forEach((x, i) => assert(x >= 0 && x + sw <= w && (!i || x >= columns[i - 1] + sw), 'stones overlap'));
+    h.shapes.forEach(s => assert(h.asks[s] && h.names[s], s)); [h.title, h.say, h.miss, h.done, ...Object.values(h.asks)].forEach(t => voweled(a.id, t));
+  }
+  if (a.drift) {
+    const { names, homes, tray, rings, inside, size: [w, sea, h, least] } = c.Drift, d = a.drift, apart = (q, r) => q.x + q.w <= r.x || r.x + r.w <= q.x || q.y + q.h <= r.y || r.y + r.h <= q.y;
+    assert.deepEqual(Object.keys(d.pieces), [...names]); assert.equal(names.length, 7); assert(least * 270 / w >= 48, 'a place is smaller than a finger');
+    names.map((_, i) => tray(i)).forEach((q, i, all) => { assert(q.x >= 0 && q.y >= sea && q.x + q.w <= w && q.y + q.h <= h, 'outside the sand'); all.slice(0, i).forEach(r => assert(apart(q, r), 'pieces overlap')); });
+    homes.forEach((q, i) => {
+      assert(inside(q.list, q.cx, q.cy), q.name + ': its middle is outside it');
+      q.list.flat().forEach(([x, y]) => assert(x >= 0 && x <= w && y >= 0 && y <= sea, q.name + ' leaves the map'));
+      homes.slice(0, i).forEach(r => assert(!inside(r.list, q.cx, q.cy) && Math.hypot(q.cx - r.cx, q.cy - r.cy) > 125, q.name + ' and ' + r.name + ' cannot be told apart'));
+    });
+    // Today's map is today's: known places are on the right piece, 11 degrees being the middle of the map (Robinson keeps the equator straight).
+    [['africa', 22 - 11, 0], ['south', -60 - 11, 0]].forEach(([n, x, y]) => assert(inside(rings(n, 0), x, y), n)); assert(!inside(rings('africa', 0), -25 - 11, 0) && !inside(rings('south', 0), -25 - 11, 0), 'no Atlantic today');
+    const gap = age => { const s = rings('south', age)[0], f = rings('africa', age)[0]; return Math.min(...s.map(p => Math.min(...f.map(q => Math.hypot(p[0] - q[0], p[1] - q[1]))))); };
+    assert(gap(220) < 2.5 && gap(0) > 20, 'the Atlantic does not open');
+    [d.title, d.say, d.hint, d.done, ...Object.values(d.pieces).map(p => p.text)].forEach(t => voweled(a.id, t));
   }
   if (a.sums) {
     const { cards, tasks, asks, rights } = a.sums, n = Object.fromEntries(cards.map(x => [x.id, x.n])), words = { 2: 'שְׁתַּיִם', 3: 'שָׁלוֹשׁ', 4: 'אַרְבַּע', 7: 'שֶׁבַע', 9: 'תֵּשַׁע' };
