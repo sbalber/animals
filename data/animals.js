@@ -102,6 +102,50 @@ window.ANIMALS = [
       { id: 'giant', image: 'assets/fact-penguin-giant.svg', imageAlt: 'פינגווין ענק מן העבר, ולידו פינגווין קיסרי קטן ממנו', audio: 'assets/audio/fact-penguin-giant.m4a',
         text: 'לִפְנֵי מִילְיוֹנֵי שָׁנִים הָיוּ פִּינְגְּוִינִים עֲנָקִיִּים, גְּדוֹלִים יוֹתֵר מִן הַפִּינְגְּוִין הַקֵּיסָרִי!' }
     ]
+  },
+  {
+    id: 'bear',
+    name: 'דֹּב',
+    title: 'הַדֹּב',
+    habitat: 'forest',
+    image: 'assets/bear.svg',
+    imageAlt: 'איור של דובה חומה ושני גורים ביער',
+    call: { src: 'assets/audio/bear-call.m4a', label: 'השמעת קול הדובים', note: '🐻 הקלטה אמיתית של אימא דובה וגורים' },
+    video: { title: 'שָׁנָה שְׁלֵמָה עִם הַדֹּב', duration: 'כִּשְׁתֵּי דַּקּוֹת וָחֵצִי', credit: 'הקריינות נוצרה במחשב. קול הדובים: שירות הפארקים הלאומיים של ארצות הברית (NPS)',
+      sources: [
+        { src: 'assets/video/bear-film.webm', type: 'video/webm; codecs="vp8, vorbis"' },
+        { src: 'assets/video/bear-film.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
+      ],
+      poster: 'assets/video/bear-film.jpg' },
+    // Sums with animal cards. A task is [first, second, total, which of the three is missing]; `#` in a file name is the task number.
+    sums: { title: 'חֶשְׁבּוֹן עִם חַיּוֹת',
+      cards: [
+        { id: 'panda', name: 'פַּנְדָּה', n: 2, image: 'assets/card-panda.svg' },
+        { id: 'camel', name: 'גָּמָל', n: 3, image: 'assets/card-camel.svg' },
+        { id: 'bear', name: 'דֹּב', n: 4, image: 'assets/card-bear.svg' },
+        { id: 'penguin', name: 'פִּינְגְּוִין', n: 7, image: 'assets/card-penguin.svg' },
+        { id: 'whale', name: 'לִוְיָתָן', n: 9, image: 'assets/card-whale.svg' }
+      ],
+      tasks: [['bear', 'camel', 'penguin', 2], ['bear', 'camel', 'penguin', 1], ['panda', 'panda', 'bear', 2], ['penguin', 'panda', 'whale', 2], ['penguin', 'panda', 'whale', 1]],
+      say: 'בּוֹאוּ נַעֲשֶׂה חֶשְׁבּוֹן עִם הַחַיּוֹת! לְכָל חַיָּה יֵשׁ מִסְפָּר. אֵיזֶה קְלָף מַתְאִים בִּמְקוֹם סִימַן הַשְּׁאֵלָה?', audio: 'assets/audio/bear-sums.m4a',
+      asks: ['דֹּב וְעוֹד גָּמָל, זֶה כַּמָּה?', 'דֹּב וְעוֹד מִי, זֶה פִּינְגְּוִין?', 'פַּנְדָּה וְעוֹד פַּנְדָּה, זֶה כַּמָּה?', 'פִּינְגְּוִין וְעוֹד פַּנְדָּה, זֶה כַּמָּה?', 'פִּינְגְּוִין וְעוֹד מִי, זֶה לִוְיָתָן?'], asksAudio: 'assets/audio/bear-ask-#.m4a',
+      rights: ['נָכוֹן! אַרְבַּע וְעוֹד שָׁלוֹשׁ, זֶה שֶׁבַע.', 'נָכוֹן! אַרְבַּע וְעוֹד שָׁלוֹשׁ, זֶה שֶׁבַע.', 'נָכוֹן! שְׁתַּיִם וְעוֹד שְׁתַּיִם, זֶה אַרְבַּע.', 'נָכוֹן! שֶׁבַע וְעוֹד שְׁתַּיִם, זֶה תֵּשַׁע.'], rightsAudio: 'assets/audio/bear-right-#.m4a',
+      miss: 'כִּמְעַט! נַסּוּ שׁוּב. אֶפְשָׁר לִסְפֹּר אֶת הַנְּקֻדּוֹת.', missAudio: 'assets/audio/bear-miss.m4a',
+      done: 'נָכוֹן! שֶׁבַע וְעוֹד שְׁתַּיִם, זֶה תֵּשַׁע. כָּל הַכָּבוֹד! אֲסַפְתֶּם חֲמִשָּׁה כּוֹכָבִים!', doneAudio: 'assets/audio/bear-done.m4a' },
+    facts: [
+      { id: 'bear-winter', image: 'assets/fact-bear-winter.svg', imageAlt: 'דוב חום ישן במאורה מתחת לשלג', audio: 'assets/audio/fact-bear-winter.m4a',
+        text: 'בִּימֵי הַחֹרֶף הַדֹּב יָשֵׁן בַּמְּאוּרָה. בְּמֶשֶׁךְ חֳדָשִׁים הוּא לֹא אוֹכֵל וְלֹא שׁוֹתֶה!' },
+      { id: 'bear-cubs', image: 'assets/fact-bear-cubs.svg', imageAlt: 'דובה ישנה במאורה ושני גורים קטנטנים צמודים אליה', audio: 'assets/audio/fact-bear-cubs.m4a',
+        text: 'גּוּרֵי הַדֻּבִּים נוֹלָדִים בַּמְּאוּרָה, בְּאֶמְצַע הַחֹרֶף. הֵם קְטַנְטַנִּים, וְהָעֵינַיִם שֶׁלָּהֶם עֲצוּמוֹת.' },
+      { id: 'bear-salmon', image: 'assets/fact-bear-salmon.svg', imageAlt: 'דוב עומד בראש מפל ודג סלמון קופץ אליו', audio: 'assets/audio/fact-bear-salmon.m4a',
+        text: 'יֵשׁ דֻּבִּים שֶׁעוֹמְדִים בַּמַּפָּל וּמְחַכִּים לַדָּגִים. כְּשֶׁסַּלְמוֹן קוֹפֵץ, הֵם תּוֹפְסִים אוֹתוֹ בַּפֶּה!' },
+      { id: 'bear-polar', image: 'assets/fact-bear-polar.svg', imageAlt: 'למעלה דוב לבן על הקרח, ולמטה פינגווינים על הקרח', audio: 'assets/audio/fact-bear-polar.m4a',
+        text: 'הַדֹּב הַלָּבָן חַי לְיַד הַקֹּטֶב הַצְּפוֹנִי, וְהַפִּינְגְּוִינִים חַיִּים בַּדָּרוֹם. בַּטֶּבַע הֵם אַף פַּעַם לֹא נִפְגָּשִׁים!' },
+      { id: 'bear-panda', image: 'assets/fact-bear-panda.svg', imageAlt: 'פנדה ענקית יושבת ואוכלת במבוק', audio: 'assets/audio/fact-bear-panda.m4a',
+        text: 'הַפַּנְדָּה הָעֲנָקִית הִיא דֹּב אֲמִתִּי. הִיא אוֹכֶלֶת כִּמְעַט רַק בַּמְבּוּק.' },
+      { id: 'bear-redpanda', image: 'assets/fact-bear-redpanda.svg', imageAlt: 'פנדה אדומה עם זנב ארוך ומפוספס', audio: 'assets/audio/fact-bear-redpanda.m4a',
+        text: 'הַפַּנְדָּה הָאֲדֻמָּה הִיא לֹא דֻּבָּה. הִיא קְרוֹבָה יוֹתֵר לַדְּבִיבוֹן!' }
+    ]
   }
 ];
 window.HABITATS = [

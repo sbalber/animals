@@ -13,18 +13,29 @@ const voweled = (id, text) => { for (const word of text.match(/[א-ת\u05b0-\u05
 
 for (const a of c.ANIMALS.concat(c.PLACES)) {
   assert(a.habitat ? c.HABITATS.some(h => h.id === a.habitat) : c.CONTINENTS.some(h => h.id === a.continent), a.id + ': unknown habitat or continent');
-  for (const f of [a.image, a.call.src, a.puzzle?.image, a.dots?.image, a.dots?.audio, a.dots?.doneAudio, ...(a.dive ? [a.dive.image, a.dive.penguin, a.dive.fish, a.dive.chick, a.dive.adult, a.dive.audio, a.dive.doneAudio, ...a.dive.words.map((_, i) => a.dive.wordsAudio.replace('#', i + 1))] : []), ...a.video.sources.map(s => s.src), a.video.poster, ...a.facts.flatMap(x => [x.image, x.audio])].filter(Boolean)) assert(fs.existsSync(path.join(root, f)), 'missing ' + f);
+  for (const f of [a.image, a.call.src, a.puzzle?.image, a.dots?.image, a.dots?.audio, a.dots?.doneAudio, ...(a.dive ? [a.dive.image, a.dive.penguin, a.dive.fish, a.dive.chick, a.dive.adult, a.dive.audio, a.dive.doneAudio, ...a.dive.words.map((_, i) => a.dive.wordsAudio.replace('#', i + 1))] : []), ...(a.sums ? [...a.sums.cards.map(x => x.image), a.sums.audio, a.sums.missAudio, a.sums.doneAudio, ...a.sums.asks.map((_, i) => a.sums.asksAudio.replace('#', i + 1)), ...a.sums.rights.map((_, i) => a.sums.rightsAudio.replace('#', i + 1))] : []), ...a.video.sources.map(s => s.src), a.video.poster, ...a.facts.flatMap(x => [x.image, x.audio])].filter(Boolean)) assert(fs.existsSync(path.join(root, f)), 'missing ' + f);
   for (const f of a.facts) {
     assert(f.imageAlt, f.id + ': no alt text');
     voweled(f.id, f.text);
   }
-  assert.equal([a.puzzle, a.dots, a.dive].filter(Boolean).length, 1, a.id + ': needs exactly one game');
+  assert.equal([a.puzzle, a.dots, a.dive, a.sums].filter(Boolean).length, 1, a.id + ': needs exactly one game');
   if (a.dive) {
     assert.equal(a.dive.words.length, a.dive.count); [a.dive.title, a.dive.say, a.dive.done, ...a.dive.words].forEach(t => voweled(a.id, t));
     for (const rnd of [() => 0, () => .999, Math.random, Math.random, Math.random]) {
       const p = c.Dive.spots(a.dive.count, rnd); assert.equal(p.length, a.dive.count);
       p.forEach(([x, y], i) => { assert(x > .08 && x < .92 && y > .42 && y < .86, 'fish outside the sea'); p.slice(0, i).forEach(q => assert(Math.hypot(q[0] - x, (q[1] - y) * .75) > .1, 'fish too close')); });
     }
+  }
+  if (a.sums) {
+    const { cards, tasks, asks, rights } = a.sums, n = Object.fromEntries(cards.map(x => [x.id, x.n])), words = { 2: 'שְׁתַּיִם', 3: 'שָׁלוֹשׁ', 4: 'אַרְבַּע', 7: 'שֶׁבַע', 9: 'תֵּשַׁע' };
+    assert.equal(new Set(cards.map(x => x.n)).size, cards.length, 'two cards with one number'); assert(cards.every(x => x.n >= 1 && x.n <= 10));
+    assert.equal(asks.length, tasks.length); assert.equal(rights.length, tasks.length - 1);
+    tasks.forEach(([p, q, r, hole], i) => {
+      assert.equal(n[p] + n[q], n[r], 'wrong sum ' + i); assert(hole === 1 || hole === 2);
+      const said = (rights[i] || a.sums.done).match(/! (.*?) וְעוֹד (.*?), זֶה (.*?)\./).slice(1); assert.deepEqual([...said], [p, q, r].map(x => words[n[x]]), 'spoken sum ' + i);
+      [p, q, r].forEach((x, k) => assert.equal(asks[i].split(/ וְעוֹד |, זֶה /)[k].replace('?', ''), k === hole ? (k === 1 ? 'מִי' : 'כַּמָּה') : cards.find(y => y.id === x).name, 'question ' + i));
+    });
+    [a.sums.title, a.sums.say, a.sums.miss, a.sums.done, ...asks, ...rights, ...cards.map(x => x.name)].forEach(t => voweled(a.id, t));
   }
   if (a.puzzle) assert.equal(a.puzzle.cols * a.puzzle.rows, 30);
   if (a.dots) {
@@ -53,4 +64,4 @@ mem['animals-app-v1'] = '{broken'; assert(!load(['js/storage.js'], { localStorag
 const blocked = { getItem() { throw new Error(); }, setItem() { throw new Error(); } };
 s = load(['js/storage.js'], { localStorage: blocked }).Store;
 assert(!s.persistent && s.addSticker('camel') && s.hasSticker('camel'), 'must work when storage is blocked');
-console.log('Data, puzzle, dots and dive geometry, storage: PASS');
+console.log('Data, puzzle, dots and dive geometry, sums, storage: PASS');

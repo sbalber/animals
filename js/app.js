@@ -10,6 +10,14 @@ const WORLDS = {
   countries: { page: 'continent', groups: window.CONTINENTS, of: places, title: 'אֲרָצוֹת', text: 'לְאָן נְטַיֵּל הַיּוֹם? בַּחֲרוּ יַבֶּשֶׁת.', ask: 'מָה נְגַלֶּה כָּאן? לַחֲצוּ עַל הַתְּמוּנָה.' }
 };
 const inGroup = (w, id) => w.of.filter(a => a[w.page] === id);
+// Every item has exactly one of these games; the text invites to it from the album.
+const GAMES = {
+  puzzle: { start: startPuzzle, invite: 'הַרְכִּיבוּ אֶת הַפָּאזֶל' },
+  dots: { start: startDots, invite: 'חַבְּרוּ אֶת הַנְּקֻדּוֹת' },
+  dive: { start: startDive, invite: 'עִזְרוּ לַפִּינְגְּוִין לִתְפֹּס דָּגִים' },
+  sums: { start: startSums, invite: 'פִּתְרוּ חֲמִשָּׁה תַּרְגִּילִים' }
+};
+const gameOf = a => Object.keys(GAMES).find(k => a[k]);
 let tab = 'video', factIndex = 0, bigText = false, hint = true;
 let narration = {}; // text of the speaker buttons on the current screen
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -28,14 +36,13 @@ const panels = {
   video: a => `<h2>${esc(a.video.title)}</h2>` + (a.video.sources
     ? `<video id="film" class="film" controls playsinline preload="metadata" poster="${esc(a.video.poster)}" aria-label="${esc(a.video.title)}">${a.video.sources.map(s => `<source src="${esc(s.src)}" type="${esc(s.type)}">`).join('')}</video><p id="film-note">${esc(a.video.duration)}${a.video.credit ? ' · ' + esc(a.video.credit) : ''}</p>`
     : '<p class="notice">הַסִּרְטוֹן עֲדַיִן בַּהֲכָנָה.</p>'),
-  // The note sits under the dots: above them, its growth at the end pushed the album link under the finger.
-  game: a => a.dive ? `<div class="heading"><h2>${esc(a.dive.title)}</h2>${speaker('panel', a.dive.say, a.dive.audio)}</div>
-    <div class="controls"><button data-act="restart">🔄 מֵהַתְחָלָה</button><span id="puzzle-count" class="count"></span></div>
-    <div id="dive" class="dive"></div><p id="puzzle-note" class="puzzle-note" aria-live="polite"></p>` : a.dots ? `<div class="heading"><h2>${esc(a.dots.title)}</h2>${speaker('panel', a.dots.say, a.dots.audio)}</div>
-    <div class="controls"><button data-act="help">💡 עֶזְרָה</button><button data-act="restart">🔄 מֵהַתְחָלָה</button><span id="puzzle-count" class="count"></span></div>
-    <div id="dots" class="dots"></div><p id="puzzle-note" class="puzzle-note" aria-live="polite"></p>` : `<div class="heading"><h2>${esc(a.puzzle.title)}</h2>${callSpeaker('panel', a)}</div>
-    <div class="controls"><button data-act="hint" aria-pressed="${hint}">🖼️ תְּמוּנַת עֵזֶר</button><button data-act="restart">🔄 מֵהַתְחָלָה</button><span id="puzzle-count" class="count"></span></div>
-    <p id="puzzle-note" class="puzzle-note" aria-live="polite"></p><div id="puzzle" class="puzzle${hint ? ' with-hint' : ''}"></div>`,
+  // The note sits under the board: above it, its growth at the end pushed the album link under the finger.
+  game: a => {
+    const k = gameOf(a), g = a[k], puzzle = k === 'puzzle', note = '<p id="puzzle-note" class="puzzle-note" aria-live="polite"></p>';
+    return `<div class="heading"><h2>${esc(g.title)}</h2>${puzzle ? callSpeaker('panel', a) : speaker('panel', g.say, g.audio)}</div>
+    <div class="controls">${puzzle ? `<button data-act="hint" aria-pressed="${hint}">🖼️ תְּמוּנַת עֵזֶר</button>` : k === 'dots' ? '<button data-act="help">💡 עֶזְרָה</button>' : ''}<button data-act="restart">🔄 מֵהַתְחָלָה</button><span id="puzzle-count" class="count"></span></div>
+    ${puzzle ? `${note}<div id="puzzle" class="puzzle${hint ? ' with-hint' : ''}"></div>` : `<div id="${k}" class="${k}"></div>${note}`}`;
+  },
   facts: a => {
     const f = a.facts[factIndex];
     if (!f) return '<p class="notice">הַכַּרְטִיסִים עֲדַיִן בַּהֲכָנָה.</p>';
@@ -47,7 +54,7 @@ const panels = {
 function albumScreen() {
   const slots = items.map(a => Store.hasSticker(a.id)
     ? `<div class="sticker"><div class="sticker-slot earned">${photo(a)}</div><h2>${esc(a.name)}</h2></div>`
-    : `<a class="sticker" href="#animal/${a.id}"><div class="sticker-slot" aria-hidden="true">🐾</div><h2>${esc(a.name)}</h2><p>${a.dive ? 'עִזְרוּ לַפִּינְגְּוִין לִתְפֹּס דָּגִים' : a.dots ? 'חַבְּרוּ אֶת הַנְּקֻדּוֹת' : 'הַרְכִּיבוּ אֶת הַפָּאזֶל'} וְקַבְּלוּ מַדְבֵּקָה!</p></a>`).join('');
+    : `<a class="sticker" href="#animal/${a.id}"><div class="sticker-slot" aria-hidden="true">🐾</div><h2>${esc(a.name)}</h2><p>${GAMES[gameOf(a)].invite} וְקַבְּלוּ מַדְבֵּקָה!</p></a>`).join('');
   const any = items.some(a => Store.hasSticker(a.id));
   return heading('הָאַלְבּוֹם שֶׁלִּי', any ? 'כָּל הַכָּבוֹד! יֵשׁ לָכֶם מַדְבֵּקוֹת בָּאַלְבּוֹם.' : 'כָּאן יוֹפִיעוּ הַמַּדְבֵּקוֹת. שַׂחֲקוּ בַּמִּשְׂחָק שֶׁל כָּל חַיָּה כְּדֵי לְקַבֵּל אוֹתָן.')
     + `<section class="panel album-panel">${slots}${Store.persistent ? '' : '<p class="notice">אי אפשר לשמור מדבקות בדפדפן הזה. הן יופיעו רק עד סגירת הדף.</p>'}</section>`;
@@ -77,7 +84,7 @@ function render() {
   document.title = (app.querySelector('h1')?.textContent || '') + ' | טיול-לי';
   back.hidden = page === 'home';
   back.onclick = () => { location.hash = parent; };
-  if (animal && tab === 'game') (animal.dive ? startDive : animal.dots ? startDots : startPuzzle)(animal);
+  if (animal && tab === 'game') GAMES[gameOf(animal)].start(animal);
   const film = app.querySelector('#film');
   if (film) {
     film.muted = Store.muted;
@@ -122,6 +129,23 @@ function startDive(animal) {
     onStart() { Voice.say(d.say, d.audio); },
     onCatch(k) { show(k); note.textContent = d.words[k - 1]; Voice.say(d.words[k - 1], d.wordsAudio.replace('#', k)); },
     onDone() { celebrate(animal, note, d.done, d.doneAudio); }
+  });
+}
+
+function startSums(animal) {
+  const count = app.querySelector('#puzzle-count'), note = app.querySelector('#puzzle-note'), s = animal.sums, n = s.tasks.length;
+  const stars = k => { count.className = 'count stars'; count.setAttribute('role', 'img'); count.setAttribute('aria-label', `${k} כוכבים מתוך ${n}`); count.innerHTML = Array.from({ length: n }, (_, i) => `<i${i < k ? ' class="earned"' : ''}>⭐</i>`).join(''); };
+  const ask = i => { note.textContent = s.asks[i]; Voice.say(s.asks[i], s.asksAudio.replace('#', i + 1)); };
+  stars(0);
+  note.textContent = s.say;
+  note.style.minHeight = note.offsetHeight + 'px';
+  Sums.mount(app.querySelector('#sums'), s, {
+    // The first sum is read after the instructions, unless something else was pressed meanwhile.
+    onStart() { note.textContent = s.asks[0]; Voice.say(s.say, s.audio, error => { if (!error && note.isConnected && note.textContent === s.asks[0] && !app.querySelector('.playing')) ask(0); }); },
+    onAsk: ask,
+    onMiss() { note.textContent = s.miss; Voice.say(s.miss, s.missAudio); },
+    onRight(i) { stars(i + 1); if (i < n - 1) { note.textContent = '⭐ ' + s.rights[i]; Voice.say(s.rights[i], s.rightsAudio.replace('#', i + 1)); } },
+    onDone() { celebrate(animal, note, s.done, s.doneAudio); }
   });
 }
 

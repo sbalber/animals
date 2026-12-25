@@ -1,7 +1,7 @@
 #!/bin/sh
-# usage: package.sh camel|whale|penguin [poster second]. Run from video-work/ after rendering. Makes the two published versions; they differ on purpose, so one can work where the other fails.
+# usage: package.sh camel|whale|penguin|bear [poster second]. Run from video-work/ after rendering. Makes the two published versions; they differ on purpose, so one can work where the other fails.
 set -e
-case $1 in camel) NAME=camel-film-2; SOUND=sound.wav;; whale) NAME=whale-film; SOUND=whale-sound.wav;; penguin) NAME=penguin-film; SOUND=penguin-sound.wav;; *) echo "which film?"; exit 1;; esac
+case $1 in camel) NAME=camel-film-2; SOUND=sound.wav;; whale) NAME=whale-film; SOUND=whale-sound.wav;; penguin) NAME=penguin-film; SOUND=penguin-sound.wav;; bear) NAME=bear-film; SOUND=bear-sound.wav;; *) echo "which film?"; exit 1;; esac
 IN=out/$1-film.webm; OUT=../assets/video/$NAME
 gst-launch-1.0 -q webmmux name=m ! filesink location=$OUT.webm \
   filesrc location=$IN ! matroskademux ! vp9dec threads=4 ! queue ! \

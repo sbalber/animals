@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Real-browser checks in headless Firefox. Needs firefox and the Python package websocket-client.
 
-usage: browser_test.py layout|flow|whale|penguin|dive [--shots DIR]
+usage: browser_test.py layout|flow|whale|penguin|dive|bear|sums [--shots DIR]
 """
 import base64, functools, http.server, json, os, shutil, socket, subprocess, sys, tempfile, threading, time
 import websocket
@@ -110,7 +110,7 @@ FILM = "new Promise(ok=>{setTimeout(()=>ok('no answer in 10 seconds'),10000);con
 
 
 def layout(b):
-    routes = ['home', 'habitats', 'countries', 'habitat/desert', 'album', 'animal/camel', 'animal/camel+game', 'animal/camel+facts', 'habitat/sea', 'animal/whale', 'animal/whale+game', 'animal/whale+facts', 'habitat/polar', 'animal/penguin', 'animal/penguin+game', 'animal/penguin+facts']
+    routes = ['home', 'habitats', 'countries', 'habitat/desert', 'album', 'animal/camel', 'animal/camel+game', 'animal/camel+facts', 'habitat/sea', 'animal/whale', 'animal/whale+game', 'animal/whale+facts', 'habitat/polar', 'animal/penguin', 'animal/penguin+game', 'animal/penguin+facts', 'habitat/forest', 'animal/bear', 'animal/bear+game', 'animal/bear+facts']
     for w, h in [(320, 640), (390, 844), (768, 1024), (1024, 768), (1366, 768)]:
         b.size(w, h)
         for r in routes:
@@ -224,6 +224,57 @@ def dive(b):
     b.click('.puzzle-note .action'); check('penguin sticker', where() == '#album' and b.js("document.querySelectorAll('.earned').length===1")); b.shot('album-penguin')
 
 
+class Cards:
+    """Shared by the two parts that play the bear's sums."""
+    B = 'ANIMALS[3]'
+    def __init__(self, b): self.b = b; b.go('home'); self.answers = [t[t[3]] for t in b.js(self.B + '.sums.tasks')]
+    def has(self, sel): return self.b.js("!!document.querySelector('%s')" % sel)
+    def stars(self): return self.b.js("document.querySelectorAll('.stars .earned').length")
+    def open(self): self.b.go('animal/bear'); self.b.click('[data-tab=game]'); self.b.js(FAKE); self.b.js("(document.querySelector('.sums').scrollIntoView({block:'center'}),1)")
+    def go(self, kind='mouse'): time.sleep(.55); self.b.click('.sum-go', kind)
+
+
+card = '[data-card="{}"]'.format
+
+
+def bear(b):
+    where, c = (lambda: b.js('location.hash')), Cards(b); has, stars, go, B = c.has, c.stars, c.go, c.B
+    b.size(1024, 768); b.go('home'); b.click('.tile-habitats'); b.click('main a.tile[href="#habitat/forest"]'); b.click('main a.tile'); check('forest to bear', where() == '#animal/bear', where())
+    b.click('#back'); check('back to the forest', where() == '#habitat/forest', where())
+    b.go('animal/bear'); film = b.js(FILM); check('bear film plays and seeks', isinstance(film, list) and film[0] > .2 and 110 < film[1] < 190 and film[2] >= 59 and film[3] == 1280, str(film))
+    b.click('[data-tab=facts]'); [b.click('[data-act=next]') for _ in range(5)]; check('six bear facts', b.js("document.querySelector('.count').textContent.startsWith('6 ')&&document.querySelector('[data-act=next]').disabled"))
+
+    c.open(); b.click('.hero [data-say=screen]'); check('name speaker plays the bears', b.js('played.includes(%s.call.src)' % B)); b.js('(Voice.stop(),played.length=0,1)')
+    check('nothing opens before the start button', b.js("[...document.querySelectorAll('.sum-tray button')].every(c=>c.disabled)")); go()
+    check('start explains aloud', b.js('played.join()===%s.sums.audio' % B), str(b.js('played'))); b.js('(lastAudio.onended(),1)'); check('then the first sum is read', b.js("played.at(-1)==='assets/audio/bear-ask-1.m4a'"), str(b.js('played')))
+    b.click(card('panda')); check('a wrong card: spoken, the dots are shown, nothing lost', b.js("played.at(-1)===%s.sums.missAudio" % B) and has('.count-them') and has('.sum-hole') and stars() == 0)
+    b.click(card('penguin')); check('the right card: a star, spoken', stars() == 1 and has('.sum .found') and not has('.sum-hole') and b.js("played.at(-1)==='assets/audio/bear-right-1.m4a'"), str(b.js('played')))
+    check('the way on waits a moment', b.js("document.querySelector('.sum-go').disabled")); go(); check('the second sum is read', b.js("played.at(-1)==='assets/audio/bear-ask-2.m4a'")); b.click(card('bear')); check('a miss keeps the star', stars() == 1)
+    b.click('[data-act=restart]'); check('restart', stars() == 0 and has('.sum-go'))
+
+    c.open()
+    for i, a in enumerate(c.answers): b.js("(document.querySelector('.sum-go').disabled=false,document.querySelector('.sum-go').click(),document.querySelector('%s').click(),1)" % card(a))
+    check('keyboard-style clicks finish', stars() == 5 and has('.sums.done'))
+
+
+def sums(b):
+    TOP = "Math.round(document.querySelector('.sum').getBoundingClientRect().top)"
+    where, c = (lambda: b.js('location.hash')), Cards(b); has, stars, go, B = c.has, c.stars, c.go, c.B
+    for w, h, kind in ((320, 640, 'touch'), (390, 844, 'touch'), (768, 1024, 'touch'), (1366, 768, 'mouse')):
+        b.size(w, h); c.open(); b.shot('sums-start-%d' % w); go(kind); tops = [b.js(TOP)]
+        b.drag(card('whale'), '.sum-hole', kind); check('a wrong card dragged comes back at %d' % w, has('.sum-hole') and b.js("document.querySelector('%s').style.transform===''" % card('whale')))
+        x, y = b.centre(card('penguin'), False); b.pointer(kind, [{'type': 'pointerMove', 'x': x, 'y': y}, {'type': 'pointerDown', 'button': 0}, {'type': 'pointerMove', 'x': x + 5, 'y': y + 40, 'duration': 40}, {'type': 'pointerUp', 'button': 0}]); check('a card let go elsewhere does nothing at %d' % w, stars() == 0)
+        for i, a in enumerate(c.answers):
+            if i: go(kind)
+            if i == 1: b.shot('sums-second-%d' % w)
+            tops.append(b.js(TOP)); (b.drag(card(a), '.sum-hole', kind) if i % 2 == 0 else b.click(card(a), kind)); time.sleep(.05)
+            check('sum %d solved at %d' % (i + 1, w), stars() == i + 1, str(stars()))
+            if i == 0: b.shot('sums-right-%d' % w)
+        check('the cards stay still at %d' % w, len(set(tops)) == 1 or w < 400 and max(tops) - min(tops) < 200, str(tops))
+        check('spoken well done at %d' % w, b.js('played.at(-1)===%s.sums.doneAudio' % B) and where() == '#animal/bear'); time.sleep(.5); b.shot('sums-done-%d' % w)
+    b.click('.puzzle-note .action'); check('bear sticker', where() == '#album' and b.js("document.querySelectorAll('.earned').length===1")); b.shot('album-bear')
+
+
 def flow(b):
     where = lambda: b.js('location.hash')
     left = lambda: b.js("document.querySelectorAll('.piece').length")
@@ -235,7 +286,7 @@ def flow(b):
         b.click('#back', kind); check(kind + ' back home', where() == '#home', where())
         b.click('.brand', kind); b.click('.tile-habitats', kind); b.click('.tile.future', kind); check(kind + ' unavailable habitat is inert', where() == '#habitats', where())
         b.click('main a.tile[href="#habitat/desert"]', kind); b.click('main a.tile', kind); b.click('#back', kind); check(kind + ' back to desert', where() == '#habitat/desert', where()); b.click('#back', kind); check(kind + ' back to the habitats', where() == '#habitats', where())
-    b.go('habitat/forest'); check('empty habitat route', b.js("document.querySelector('h1').textContent.includes('לֹא נִמְצָא')"))
+    b.go('habitat/savanna'); check('empty habitat route', b.js("document.querySelector('h1').textContent.includes('לֹא נִמְצָא')"))
 
     b.go('animal/camel'); b.click('[data-tab=facts]')
     for _ in range(5): b.click('[data-act=next]')
@@ -303,7 +354,7 @@ def flow(b):
 profile = tempfile.mkdtemp(prefix='animals-test-')
 b = Browser(profile)
 try:
-    {'layout': layout, 'flow': flow, 'whale': whale, 'penguin': penguin, 'dive': dive}[PART](b)
+    {'layout': layout, 'flow': flow, 'whale': whale, 'penguin': penguin, 'dive': dive, 'bear': bear, 'sums': sums}[PART](b)
     check('no script errors', not b.errors, str(b.errors))
 finally:
     b.close(); shutil.rmtree(profile, ignore_errors=True)

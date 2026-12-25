@@ -23,6 +23,13 @@
 | egg | האב הקיסרי דוגר, הביצה על כפות הרגליים | [Australian Antarctic Program][12] | תואם |
 | huddle | הצטופפות מחממת | [Australian Antarctic Program][12] | תואם: מפחיתה עד 50% מאיבוד החום |
 | giant | היו פינגווינים גדולים מהקיסרי, עד כ-100 ק"ג | [Australian Antarctic Program][12] | תואם. הציור של הפינגווין הענק הוא דמיוני: צבעיו אינם ידועים |
+| bear-winter (דוב) | ישן במאורה חודשים, לא אוכל ולא שותה | [NPS Katmai][13] | תואם |
+| bear-cubs | הגורים נולדים במאורה באמצע החורף, קטנטנים ועיניהם עצומות | [NPS Katmai][13] | תואם: ינואר–פברואר |
+| bear-salmon | עומדים במפל ותופסים סלמון קופץ | [NPS Katmai][13] | תואם |
+| bear-polar | הדוב הלבן באזור הקוטב הצפוני, הפינגווינים בדרום | [Wikipedia][14], [Australian Antarctic Program][12] | תואם. "בדרום" הוא פישוט: מין אחד חי סמוך לקו המשווה |
+| bear-panda | הפנדה הענקית היא דוב אמיתי ואוכלת כמעט רק במבוק | [Wikipedia][15] | תואם |
+| bear-redpanda | הפנדה האדומה אינה דוב וקרובה יותר לדביבון | [Wikipedia][16] | תואם: משפחה משלה, בקבוצה של הדביבונים והסמורים |
+| סרטון הדוב | בקיץ אוכל עשב, שורשים ופירות יער | [NPS][17] | תואם, לפי תקציר חיפוש |
 
 הניקוד והניסוח טרם נבדקו בידי אדם.
 
@@ -47,6 +54,11 @@
 [11]: https://news.yale.edu/2018/05/02/scientists-find-first-bird-beak-right-under-their-noses
 [12]: https://www.antarctica.gov.au/about-antarctica/animals/penguins/emperor-penguin/
 [4]: https://www.canr.msu.edu/uploads/236/67842/llama_bookmarks_web_3up-6-21-16-AA.pdf
+[13]: https://www.nps.gov/katm/learn/photosmultimedia/brown-bear-frequently-asked-questions.htm
+[14]: https://en.wikipedia.org/wiki/Polar_bear
+[15]: https://en.wikipedia.org/wiki/Giant_panda
+[16]: https://en.wikipedia.org/wiki/Red_panda
+[17]: https://www.nps.gov/subjects/bears/brown-bears.htm
 
 ## מרשם מדיה
 | קובץ | תיאור | מקור | רישיון |
@@ -66,9 +78,13 @@
 | assets/video/penguin-film.* | סרט מונפש ותמונת פתיחה | כנ"ל; בסרט משולבת הקלטת הפינגווינים | של הפרויקט |
 | assets/audio/fact-penguin-*, penguin-dive, penguin-done, penguin-count-* והקריינות בסרט הפינגווין | דיבור שנוצר במחשב בקולו של המשתמש, לבקשתו | כמו בלוויתן | של הפרויקט |
 | assets/audio/penguin-call.m4a | שתי קריאות אמיתיות של פינגווינים בגן החיות של לייפציג, גרמניה, חוזרות לסירוגין. המין לא מצוין | [Penguin Sounds](https://opengameart.org/content/penguin-sounds) מאת AntumDeluge (ניקוי רעשים), מתוך [הקלטה של Bidone](https://freesound.org/people/Bidone/sounds/66150/) ב-Freesound | CC0 בשני הדפים |
+| assets/bear.svg, assets/fact-bear-*.svg, assets/card-*.svg | איורי הדוב, הכרטיסים וקלפי החשבון | נוצרו בקוד עבור הפרויקט (Claude), מתוך tools/film/bear.py | של הפרויקט |
+| assets/video/bear-film.* | סרט מונפש ותמונת פתיחה | כנ"ל; בסרט משולבת הקלטת NPS | של הפרויקט |
+| assets/audio/fact-bear-*, bear-sums, bear-ask-*, bear-right-*, bear-miss, bear-done והקריינות בסרט הדוב | דיבור שנוצר במחשב בקולו של המשתמש, לבקשתו | כמו בלוויתן | של הפרויקט |
+| assets/audio/bear-call.m4a | הקלטה אמיתית של אימא דובה וגורים, פארק דנאלי, אלסקה. נחתכה ועוצמתה הותאמה | [NPS Sound Gallery](https://www.nps.gov/subjects/sound/sounds-bearcubs.htm), קרדיט: NPS | נחלת הכלל, לפי האתר |
 | קווי החוף במפות הסרט | נתוני מפה 1:50m | [Natural Earth](https://www.naturalearthdata.com) | נחלת הכלל |
 
-אין בפרויקט צילומים, מוזיקה או גופנים חיצוניים. ההקלטות החיצוניות היחידות הן קול הלוויתן וקול הפינגווינים. הכיתוב בסרט צויר בגופן DejaVu Sans. סמלי האמוג'י מוצגים מגופן המכשיר.
+אין בפרויקט צילומים, מוזיקה או גופנים חיצוניים. ההקלטות החיצוניות היחידות הן קול הלוויתן, קול הפינגווינים וקול הדובים. הכיתוב בסרט צויר בגופן DejaVu Sans. סמלי האמוג'י מוצגים מגופן המכשיר.
 
 מועמד לקול גמל אמיתי: "Camel Groan" ב-OpenGameArt (https://opengameart.org/node/132689). לפי תוצאת חיפוש הרישיון הוא CC0, אבל האתר חוסם גישה אוטומטית. יש לפתוח את הדף ידנית, לאמת את הרישיון ולהוריד.
 
