@@ -279,7 +279,7 @@ window.PLACES = [
       ],
       poster: 'assets/video/continents-film.jpg' },
     // The joining game: the seven pieces are drawn by js/drift.js; the keys are its names for them.
-    drift: { title: 'מְחַבְּרִים אֶת הַיַּבָּשׁוֹת', globe: 'assets/continents-globe.svg',
+    drift: { title: 'מְחַבְּרִים אֶת הַיַּבָּשׁוֹת', globe: 'assets/continents-globe.svg', pause: 3700,
       say: 'בּוֹאוּ נְחַבֵּר אֶת הַיַּבָּשׁוֹת! גִּרְרוּ כָּל יַבֶּשֶׁת לַצְּלָלִית שֶׁלָּהּ.', audio: 'assets/audio/continents-join.m4a',
       pieces: {
         north: { label: 'צפון אמריקה', text: 'זֹאת צְפוֹן אָמֶרִיקָה!', audio: 'assets/audio/continents-name-north.m4a' },
