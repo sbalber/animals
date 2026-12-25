@@ -265,3 +265,7 @@ nav #mute{flex:0 0 52px;padding:0;width:52px;font-size:22px}
 @media(max-width:550px){.panel:has(.drift){padding:14px 10px}}
 @media(max-width:360px){.panel:has(.drift){padding:14px 5px}}
 @media(prefers-reduced-motion:reduce){.drift-piece,.drift-globe{transition:none!important}.drift-land.on,.whole .drift-land,.drift-piece.nudge{animation:none}.drift-shade.here{animation:none;fill:#ffdf6b;fill-opacity:1}}
+/* The sketch of the big trip: on a narrow screen it slides sideways inside its frame, so it stays readable */
+.tile small{display:block;font-size:.75em;font-weight:normal}.tile-trip{background:#fbe3e0}
+.sketch{margin-top:14px;overflow-x:auto;border-radius:12px;box-shadow:0 0 0 4px #c29a4b}
+.sketch img{display:block;width:100%;min-width:760px;height:auto}

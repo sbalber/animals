@@ -148,6 +148,7 @@
 | assets/continents*.svg, assets/fact-continents-*.svg, הצורות בתוך js/drift.js | איורי היבשות, המפות, הכרטיסים וחלקי המשחק | נוצרו בקוד עבור הפרויקט (Claude), מתוך tools/film/continents.py. קווי החוף: Natural Earth 1:50m, נחלת הכלל | של הפרויקט |
 | assets/video/continents-film.* | סרט מונפש ותמונת פתיחה | כנ"ל. מפת היום מדויקת. מפות העבר סכמטיות: קווי החוף של היום, מוזזים כגופים קשיחים לפי שחזור מקובל (ההתאמה של Bullard לדרום אמריקה; שאר הסיבובים לפי ערכים מקובלים וכוונון בעין), עם סיבוב כללי של העולם כדי שהכול ייכנס לדף. לכן כתוב עליהן "מפה להמחשה" | של הפרויקט |
 | assets/audio/fact-continents-*, continents-hello, continents-join, continents-name-*, continents-hint, continents-done והקריינות בסרט היבשות | דיבור שנוצר במחשב בקולו של המשתמש, לבקשתו | כמו בלוויתן | של הפרויקט |
+| assets/big-trip-sketch.webp, docs/big-trip-map.png | סקיצה של המשחק "הטיול הגדול" | נוצרה בקוד עבור הפרויקט (Claude), מתוך tools/film/bigtrip.py ומציורי האפליקציה. קווי החוף: Natural Earth | של הפרויקט |
 | קווי החוף במפות הסרט | נתוני מפה 1:50m | [Natural Earth](https://www.naturalearthdata.com) | נחלת הכלל |
 
 אין בפרויקט צילומים, מוזיקה או גופנים חיצוניים. ההקלטות החיצוניות היחידות הן קול הלוויתן, קול הפינגווינים וקול הדובים. הכיתוב בסרט צויר בגופן DejaVu Sans. סמלי האמוג'י מוצגים מגופן המכשיר.

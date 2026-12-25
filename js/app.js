@@ -25,7 +25,7 @@ const gameOf = a => Object.keys(GAMES).find(k => a[k]);
 let tab = 'video', factIndex = 0, bigText = false, hint = true;
 let narration = {}; // text of the speaker buttons on the current screen
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const tile = (route, label, icon) => `<a class="tile tile-${route.split('/')[0]}" href="#${route}"><span class="emoji" aria-hidden="true">${icon}</span><span>${label}</span><span class="tile-arrow" aria-hidden="true">←</span></a>`;
+const tile = (route, label, icon, note) => `<a class="tile tile-${route.split('/')[0]}" href="#${route}"><span class="emoji" aria-hidden="true">${icon}</span><span>${label}${note ? `<small>${note}</small>` : ''}</span><span class="tile-arrow" aria-hidden="true">←</span></a>`;
 const photo = a => `<img src="${esc(a.image)}" alt="${esc(a.imageAlt)}">`;
 const itemTile = a => `<a class="tile" href="#animal/${a.id}">${photo(a)}${esc(a.name)}</a>`;
 const speaker = (id, text, file, label = 'הקראה', note = '') => {
@@ -64,6 +64,12 @@ function albumScreen() {
     + `<section class="panel album-panel">${slots}${Store.persistent ? '' : '<p class="notice">אי אפשר לשמור מדבקות בדפדפן הזה. הן יופיעו רק עד סגירת הדף.</p>'}</section>`;
 }
 
+// A game that is still only an idea: its sketch, clearly marked as not ready.
+function tripScreen() {
+  return heading('הַטִּיּוּל הַגָּדוֹל', 'הַטִּיּוּל הַגָּדוֹל. הַמִּשְׂחָק הַזֶּה עֲדַיִן בַּהֲכָנָה. כָּאן אֶפְשָׁר לִרְאוֹת אֵיךְ הוּא יֵרָאֶה.')
+    + `<section class="panel"><p class="notice">🚧 הַמִּשְׂחָק עֲדַיִן בַּהֲכָנָה. כָּכָה הוּא יֵרָאֶה:</p><div class="sketch" tabindex="0" role="group" aria-label="סקיצה של לוח המשחק"><img src="assets/big-trip-sketch.webp" width="1600" height="1446" alt="סקיצה: מפת העולם ועליה מסלול של 30 צעדים, הר געש, קובייה, וארבעה חיילים: חתול, כלב, ארנב וקיפוד"></div></section>`;
+}
+
 function render() {
   Voice.stop();
   document.querySelectorAll('.drag-ghost').forEach(g => g.remove());
@@ -74,12 +80,13 @@ function render() {
   const world = WORLDS[page], [up, inside] = Object.entries(WORLDS).find(([, w]) => w.page === page) || [];
   const group = inside && inGroup(inside, id).length && inside.groups.find(h => h.id === id);
   let parent = 'home', html;
-  if (page === 'home') html = `<section class="hero"><div>${heading('בּוֹאוּ נֵצֵא לְטִיּוּל!', 'שָׁלוֹם, מְטַיְּלִים! אֶפְשָׁר לִפְגֹּשׁ אֶת בַּעֲלֵי הַחַיִּים, לְטַיֵּל בַּאֲרָצוֹת, אוֹ לִפְתֹּחַ אֶת אַלְבּוֹם הַמַּדְבֵּקוֹת.')}<p>מַה נִּרְצֶה לְגַלּוֹת הַיּוֹם?</p></div>${photo(animals[0])}</section><div class="tiles">${tile('habitats', 'בַּעֲלֵי הַחַיִּים', '🐾')}${tile('countries', 'אֲרָצוֹת', '🌍')}${tile('album', 'הָאַלְבּוֹם שֶׁלִּי', '📒')}</div>`;
+  if (page === 'home') html = `<section class="hero"><div>${heading('בּוֹאוּ נֵצֵא לְטִיּוּל!', 'שָׁלוֹם, מְטַיְּלִים! אֶפְשָׁר לִפְגֹּשׁ אֶת בַּעֲלֵי הַחַיִּים, לְטַיֵּל בַּאֲרָצוֹת, אוֹ לִפְתֹּחַ אֶת אַלְבּוֹם הַמַּדְבֵּקוֹת.')}<p>מַה נִּרְצֶה לְגַלּוֹת הַיּוֹם?</p></div>${photo(animals[0])}</section><div class="tiles">${tile('habitats', 'בַּעֲלֵי הַחַיִּים', '🐾')}${tile('countries', 'אֲרָצוֹת', '🌍')}${tile('album', 'הָאַלְבּוֹם שֶׁלִּי', '📒')}${tile('trip', 'הַטִּיּוּל הַגָּדוֹל', '🎲', 'בַּהֲכָנָה')}</div>`;
   else if (world) html = `${heading(world.title, world.text)}<div class="tiles">${world.groups.map(h => inGroup(world, h.id).length ? tile(world.page + '/' + h.id, h.name, h.icon) : `<div class="tile future"><span class="emoji" aria-hidden="true">${h.icon}</span>${h.name}<small>בְּהֶמְשֵׁךְ</small></div>`).join('')}</div>`;
   else if (group) {
     parent = up;
     html = `<section class="habitat-banner"><span aria-hidden="true">${group.icon}</span>${heading(group.name, `${group.name}. ${inside.ask}`)}</section><div class="tiles">${inGroup(inside, id).map(itemTile).join('')}</div>`;
   } else if (page === 'album') html = albumScreen();
+  else if (page === 'trip') html = tripScreen();
   else if (animal) {
     parent = animal.habitat ? 'habitat/' + animal.habitat : 'continent/' + animal.continent;
     html = `<section class="hero"><div><div class="heading"><h1>${esc(animal.title)}</h1>${callSpeaker('screen', animal)}</div><p>בּוֹאוּ נְגַלֶּה!</p></div>${photo(animal)}</section><div class="tabs" role="group" aria-label="פעילויות">${TABS.map(([k, l]) => `<button data-tab="${k}" aria-pressed="${tab === k}">${l}</button>`).join('')}</div><section class="panel">${panels[tab](animal)}</section>`;

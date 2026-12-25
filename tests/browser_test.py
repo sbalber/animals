@@ -112,7 +112,7 @@ FILM = "new Promise(ok=>{setTimeout(()=>ok('no answer in 10 seconds'),10000);con
 
 
 def layout(b):
-    routes = ['home', 'habitats', 'countries', 'habitat/desert', 'album', 'animal/camel', 'animal/camel+game', 'animal/camel+facts', 'animal/kangaroo', 'animal/kangaroo+game', 'animal/kangaroo+facts', 'habitat/sea', 'animal/whale', 'animal/whale+game', 'animal/whale+facts', 'habitat/polar', 'animal/penguin', 'animal/penguin+game', 'animal/penguin+facts', 'habitat/forest', 'animal/bear', 'animal/bear+game', 'animal/bear+facts', 'habitat/savanna', 'animal/hippo', 'animal/hippo+game', 'animal/hippo+facts', 'continent/africa', 'animal/pyramids', 'animal/pyramids+game', 'animal/pyramids+facts', 'continent/world', 'animal/continents', 'animal/continents+game', 'animal/continents+facts']
+    routes = ['home', 'habitats', 'countries', 'habitat/desert', 'album', 'trip', 'animal/camel', 'animal/camel+game', 'animal/camel+facts', 'animal/kangaroo', 'animal/kangaroo+game', 'animal/kangaroo+facts', 'habitat/sea', 'animal/whale', 'animal/whale+game', 'animal/whale+facts', 'habitat/polar', 'animal/penguin', 'animal/penguin+game', 'animal/penguin+facts', 'habitat/forest', 'animal/bear', 'animal/bear+game', 'animal/bear+facts', 'habitat/savanna', 'animal/hippo', 'animal/hippo+game', 'animal/hippo+facts', 'continent/africa', 'animal/pyramids', 'animal/pyramids+game', 'animal/pyramids+facts', 'continent/world', 'animal/continents', 'animal/continents+game', 'animal/continents+facts']
     for w, h in [(320, 640), (390, 844), (768, 1024), (1024, 768), (1366, 768)]:
         if WIDTH and w != WIDTH: continue
         b.size(w, h)
@@ -313,7 +313,7 @@ def flow(b):
     b.size(1024, 768)
     for kind in ('mouse', 'touch'):
         b.go('home')
-        check(kind + ' three ways in from home', b.js("[...document.querySelectorAll('main a.tile')].map(a=>a.hash).join()") == '#habitats,#countries,#album')
+        check(kind + ' four ways in from home', b.js("[...document.querySelectorAll('main a.tile')].map(a=>a.hash).join()") == '#habitats,#countries,#album,#trip')
         b.click('.tile-countries', kind); b.click('.tile.future', kind); check(kind + ' countries: every continent, none claims content it lacks', where() == '#countries' and b.js("document.querySelectorAll('.tile').length===CONTINENTS.length&&document.querySelectorAll('main a.tile').length===CONTINENTS.filter(c=>PLACES.some(p=>p.continent===c.id)).length"))
         b.click('#back', kind); check(kind + ' back home', where() == '#home', where())
         b.click('.brand', kind); b.click('.tile-habitats', kind); b.click('.tile.future', kind); check(kind + ' unavailable habitat is inert', where() == '#habitats', where())
@@ -381,6 +381,7 @@ def flow(b):
 
     b.js("(Storage.prototype.setItem=()=>{throw new Error('blocked')},Store.muted=false,location.hash='album',1)"); time.sleep(.2)
     check('blocked storage: message', b.js("!!document.querySelector('.album-panel .notice')"))
+    b.go('home'); b.click('.tile-trip'); check('the big trip shows its sketch and says it is not ready', b.js('location.hash')=='#trip' and b.js("document.querySelector('.notice').textContent.includes('בַּהֲכָנָה')&&document.querySelector('.sketch img').naturalWidth===1600")); b.click('#back'); check('back home from the big trip', b.js('location.hash')=='#home')
 
 
 def build(b):
