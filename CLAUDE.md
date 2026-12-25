@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-A non-commercial, Hebrew (RTL) educational website about animals for children aged 5-8. Three animals so far: the camel, the whale and the penguin. Repo: https://github.com/sbalber/animals. Hosted on GitHub Pages at https://sbalber.github.io/animals/, served from the root of `main`, so every push to `main` publishes to the live site.
+"Tiyuli" (טיולי): a non-commercial, Hebrew (RTL) educational website for children aged 5-8, about animals and, from version 1.0, places around the world. Three animals so far: the camel, the whale and the penguin. Repo: https://github.com/sbalber/animals. Hosted on GitHub Pages at https://sbalber.github.io/animals/, served from the root of `main`, so every push to `main` publishes to the live site.
 
 ## Commands
 
@@ -34,13 +34,14 @@ The docs are in Hebrew and drive the work:
 - `docs/camel-video-script.md`: narration script for the first video, approved by the user with its timeline checked (AN-014).
 - `docs/whale-video-script.md`: the same for the whale film.
 - `docs/penguin-video-script.md`: the same for the penguin film.
+- `docs/bear-video-script.md`, `docs/pyramids-video-script.md`: drafts for version 1.0; check the status line at the top before producing.
 - `docs/sources.md`: sources for every fact, the media register, and privacy notes. Update it whenever a fact or media file is added.
 
 ## Architecture
 
 - `index.html` is only a shell. It loads `data/animals.js`, then `js/storage.js`, `voice.js`, `puzzle.js`, `dots.js`, `dive.js` and `app.js`, as deferred classic scripts that share globals (`ANIMALS`, `HABITATS`, `Store`, `Voice`, `Puzzle`, `Dots`, `Dive`). Order matters; no ES modules, so the site also works from `file://`.
 - `data/animals.js` holds all content. An animal's `habitat` refers to a habitat `id`; habitats with no animals are shown as non-clickable "coming later" tiles. Each animal has exactly one game: `puzzle`, `dots` or `dive`. Adding an animal should need only data and assets (the home hero shows `animals[0]`).
-- `js/app.js` is a hash router. `render()` parses `#page/id/origin`, builds an HTML string, and replaces `#app`'s contents. `origin` (`gallery` or `habitat`) decides where the back button goes, because both discovery paths lead to the same animal page. Clicks are delegated through `data-tab`, `data-act` and `data-say`; after a re-render, focus is restored by hand. Any `render()` restarts the puzzle, so puzzle controls such as the hint must not call it.
+- `js/app.js` is a hash router. `render()` parses `#page/id`, builds an HTML string, and replaces `#app`'s contents. `WORLDS` describes the two ways in: animals by habitat and `PLACES` by continent; both use the same item page (`#animal/id`), and back goes to the item's habitat or continent. `#gallery` is an old route that now shows the habitats. Clicks are delegated through `data-tab`, `data-act` and `data-say`; after a re-render, focus is restored by hand. Any `render()` restarts the puzzle, so puzzle controls such as the hint must not call it.
 - `js/voice.js` (one shared `Audio` element, for iPhones) plays a recorded file when the content has one (`audio`), otherwise the device's Hebrew speech voice. Speaker buttons register their text in `narration` through `speaker()`.
 - `js/puzzle.js` draws each piece as an inline SVG clipped from the full picture. Board geometry is LTR although the page is RTL. Pieces lock only in the right place. The tray uses `touch-action` so swiping along it scrolls while dragging toward the board moves a piece.
 - `js/dots.js` is the join-the-dots game: points run clockwise in the picture's own units, `inside` lists numbers whose label goes on the inner side, and the picture file must pass through the points (the logic test checks this). Its messages sit under the board, because a message growing above it moved the album link under the child's finger.
@@ -57,7 +58,7 @@ The docs are in Hebrew and drive the work:
 - Child-facing Hebrew text carries vowel marks (niqqud). Facts and niqqud must be verified before publishing; the wording and niqqud of the current cards still await human review (AN-010).
 - Children who cannot read must be able to use the site: large touch targets (at least 48px), icons, and audio instructions. Audio plays only after a user interaction.
 - Never show missing content as available; say clearly that it is in preparation.
-- The puzzle has one level, 30 pieces (user decision). Games have no timer, losing, or scores. Do not lock learning content behind rewards.
+- The puzzle has one level, 30 pieces (user decision). Games have no timer, losing, or scores (the bear's arithmetic game gives a star per exercise, at the user's request; a star is never taken away). Do not lock learning content behind rewards.
 - Use relative paths only, since GitHub Pages serves the site from the `/animals/` subfolder.
 - No ads, analytics, sign-up, collection of children's data, or uncontrolled external links. Progress is saved only in Local Storage, and the site must still work when that is blocked.
 - Record the source, license, and attribution of every image, video, sound, and music file.

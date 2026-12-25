@@ -112,3 +112,13 @@ window.HABITATS = [
   { id: 'polar', name: 'אֵזוֹרֵי הַקֹּטֶב', icon: '❄️' },
   { id: 'mountains', name: 'הָרִים', icon: '⛰️' }
 ];
+// Places, shaped like the animals but with a `continent` instead of a `habitat`. A continent without places is shown as coming later.
+window.PLACES = [];
+window.CONTINENTS = [
+  { id: 'africa', name: 'אַפְרִיקָה', icon: '🌍' },
+  { id: 'asia', name: 'אַסְיָה', icon: '🏯' },
+  { id: 'europe', name: 'אֵירוֹפָּה', icon: '🏰' },
+  { id: 'north-america', name: 'צְפוֹן אָמֶרִיקָה', icon: '🗽' },
+  { id: 'south-america', name: 'דְּרוֹם אָמֶרִיקָה', icon: '⛰️' },
+  { id: 'australia', name: 'אוֹסְטְרַלְיָה', icon: '🦘' }
+];

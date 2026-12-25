@@ -3,13 +3,19 @@ const app = document.querySelector('#app');
 const back = document.querySelector('#back');
 const mute = document.querySelector('#mute');
 const status = document.querySelector('#status');
-const animals = window.ANIMALS, habitats = window.HABITATS;
+const animals = window.ANIMALS, places = window.PLACES, items = animals.concat(places);
+// The two ways into the content: animals by where they live, and places by continent.
+const WORLDS = {
+  habitats: { page: 'habitat', groups: window.HABITATS, of: animals, title: 'בַּעֲלֵי הַחַיִּים', text: 'אֵיפֹה הַחַיּוֹת גָּרוֹת? בַּחֲרוּ מָקוֹם.', ask: 'מִי גָּר כָּאן? לַחֲצוּ עַל הַחַיָּה.' },
+  countries: { page: 'continent', groups: window.CONTINENTS, of: places, title: 'אֲרָצוֹת', text: 'לְאָן נְטַיֵּל הַיּוֹם? בַּחֲרוּ יַבֶּשֶׁת.', ask: 'מָה נְגַלֶּה כָּאן? לַחֲצוּ עַל הַתְּמוּנָה.' }
+};
+const inGroup = (w, id) => w.of.filter(a => a[w.page] === id);
 let tab = 'video', factIndex = 0, bigText = false, hint = true;
 let narration = {}; // text of the speaker buttons on the current screen
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const tile = (route, label, icon) => `<a class="tile tile-${route.split('/')[0]}" href="#${route}"><span class="emoji" aria-hidden="true">${icon}</span><span>${label}</span><span class="tile-arrow" aria-hidden="true">←</span></a>`;
 const photo = a => `<img src="${esc(a.image)}" alt="${esc(a.imageAlt)}">`;
-const animalTile = (a, origin) => `<a class="tile" href="#animal/${a.id}/${origin}">${photo(a)}${esc(a.name)}</a>`;
+const itemTile = a => `<a class="tile" href="#animal/${a.id}">${photo(a)}${esc(a.name)}</a>`;
 const speaker = (id, text, file, label = 'הקראה', note = '') => {
   narration[id] = { text, file, label, note };
   return `<button class="speaker" data-say="${id}" aria-label="${esc(label)}"><span aria-hidden="true">🔊</span></button>`;
@@ -39,10 +45,10 @@ const panels = {
 };
 
 function albumScreen() {
-  const slots = animals.map(a => Store.hasSticker(a.id)
+  const slots = items.map(a => Store.hasSticker(a.id)
     ? `<div class="sticker"><div class="sticker-slot earned">${photo(a)}</div><h2>${esc(a.name)}</h2></div>`
-    : `<a class="sticker" href="#animal/${a.id}/gallery"><div class="sticker-slot" aria-hidden="true">🐾</div><h2>${esc(a.name)}</h2><p>${a.dive ? 'עִזְרוּ לַפִּינְגְּוִין לִתְפֹּס דָּגִים' : a.dots ? 'חַבְּרוּ אֶת הַנְּקֻדּוֹת' : 'הַרְכִּיבוּ אֶת הַפָּאזֶל'} וְקַבְּלוּ מַדְבֵּקָה!</p></a>`).join('');
-  const any = animals.some(a => Store.hasSticker(a.id));
+    : `<a class="sticker" href="#animal/${a.id}"><div class="sticker-slot" aria-hidden="true">🐾</div><h2>${esc(a.name)}</h2><p>${a.dive ? 'עִזְרוּ לַפִּינְגְּוִין לִתְפֹּס דָּגִים' : a.dots ? 'חַבְּרוּ אֶת הַנְּקֻדּוֹת' : 'הַרְכִּיבוּ אֶת הַפָּאזֶל'} וְקַבְּלוּ מַדְבֵּקָה!</p></a>`).join('');
+  const any = items.some(a => Store.hasSticker(a.id));
   return heading('הָאַלְבּוֹם שֶׁלִּי', any ? 'כָּל הַכָּבוֹד! יֵשׁ לָכֶם מַדְבֵּקוֹת בָּאַלְבּוֹם.' : 'כָּאן יוֹפִיעוּ הַמַּדְבֵּקוֹת. שַׂחֲקוּ בַּמִּשְׂחָק שֶׁל כָּל חַיָּה כְּדֵי לְקַבֵּל אוֹתָן.')
     + `<section class="panel album-panel">${slots}${Store.persistent ? '' : '<p class="notice">אי אפשר לשמור מדבקות בדפדפן הזה. הן יופיעו רק עד סגירת הדף.</p>'}</section>`;
 }
@@ -51,23 +57,24 @@ function render() {
   Voice.stop();
   document.querySelectorAll('.drag-ghost').forEach(g => g.remove());
   narration = {}; status.textContent = '';
-  const [page, id, origin] = (location.hash.slice(1) || 'home').split('/');
-  const animal = page === 'animal' && animals.find(a => a.id === id);
-  const habitat = page === 'habitat' && animals.some(a => a.habitat === id) && habitats.find(h => h.id === id);
+  const [route, id] = (location.hash.slice(1) || 'home').split('/');
+  const page = route === 'gallery' ? 'habitats' : route; // the gallery of the first versions; old links still work
+  const animal = page === 'animal' && items.find(a => a.id === id);
+  const world = WORLDS[page], [up, inside] = Object.entries(WORLDS).find(([, w]) => w.page === page) || [];
+  const group = inside && inGroup(inside, id).length && inside.groups.find(h => h.id === id);
   let parent = 'home', html;
-  if (page === 'home') html = `<section class="hero"><div>${heading('בּוֹאוּ נְגַלֶּה חַיּוֹת!', 'שָׁלוֹם, חוֹקְרֵי הַחַיּוֹת! אֶפְשָׁר לִבְחֹר חַיָּה, לִבְחֹר סְבִיבַת מִחְיָה, אוֹ לִפְתֹּחַ אֶת אַלְבּוֹם הַמַּדְבֵּקוֹת.')}<p>מַה נִּרְצֶה לְגַלּוֹת הַיּוֹם?</p></div>${photo(animals[0])}</section><div class="tiles">${tile('gallery', 'גָּלֶרְיַת חַיּוֹת', '🐾')}${tile('habitats', 'סְבִיבוֹת מִחְיָה', '🌍')}${tile('album', 'הָאַלְבּוֹם שֶׁלִּי', '📒')}</div>`;
-  else if (page === 'gallery') html = `${heading('גָּלֶרְיַת הַחַיּוֹת', 'בַּחֲרוּ חַיָּה כְּדֵי לְהַכִּיר אוֹתָהּ.')}<div class="tiles">${animals.map(a => animalTile(a, 'gallery')).join('')}</div>`;
-  else if (page === 'habitats') html = `${heading('אֵיפֹה הַחַיּוֹת גָּרוֹת?', 'אֵיפֹה הַחַיּוֹת גָּרוֹת? בַּחֲרוּ מָקוֹם.')}<div class="tiles">${habitats.map(h => animals.some(a => a.habitat === h.id) ? tile('habitat/' + h.id, h.name, h.icon) : `<div class="tile future"><span class="emoji" aria-hidden="true">${h.icon}</span>${h.name}<small>בְּהֶמְשֵׁךְ</small></div>`).join('')}</div>`;
-  else if (habitat) {
-    parent = 'habitats';
-    html = `<section class="habitat-banner"><span aria-hidden="true">${habitat.icon}</span>${heading(habitat.name, `${habitat.name}. מִי גָּר כָּאן? לַחֲצוּ עַל הַחַיָּה.`)}</section><div class="tiles">${animals.filter(a => a.habitat === id).map(a => animalTile(a, 'habitat')).join('')}</div>`;
+  if (page === 'home') html = `<section class="hero"><div>${heading('בּוֹאוּ נֵצֵא לְטִיּוּל!', 'שָׁלוֹם, מְטַיְּלִים! אֶפְשָׁר לִפְגֹּשׁ אֶת בַּעֲלֵי הַחַיִּים, לְטַיֵּל בַּאֲרָצוֹת, אוֹ לִפְתֹּחַ אֶת אַלְבּוֹם הַמַּדְבֵּקוֹת.')}<p>מַה נִּרְצֶה לְגַלּוֹת הַיּוֹם?</p></div>${photo(animals[0])}</section><div class="tiles">${tile('habitats', 'בַּעֲלֵי הַחַיִּים', '🐾')}${tile('countries', 'אֲרָצוֹת', '🌍')}${tile('album', 'הָאַלְבּוֹם שֶׁלִּי', '📒')}</div>`;
+  else if (world) html = `${heading(world.title, world.text)}<div class="tiles">${world.groups.map(h => inGroup(world, h.id).length ? tile(world.page + '/' + h.id, h.name, h.icon) : `<div class="tile future"><span class="emoji" aria-hidden="true">${h.icon}</span>${h.name}<small>בְּהֶמְשֵׁךְ</small></div>`).join('')}</div>`;
+  else if (group) {
+    parent = up;
+    html = `<section class="habitat-banner"><span aria-hidden="true">${group.icon}</span>${heading(group.name, `${group.name}. ${inside.ask}`)}</section><div class="tiles">${inGroup(inside, id).map(itemTile).join('')}</div>`;
   } else if (page === 'album') html = albumScreen();
   else if (animal) {
-    parent = origin === 'habitat' ? 'habitat/' + animal.habitat : 'gallery';
+    parent = animal.habitat ? 'habitat/' + animal.habitat : 'continent/' + animal.continent;
     html = `<section class="hero"><div><div class="heading"><h1>${esc(animal.title)}</h1>${callSpeaker('screen', animal)}</div><p>בּוֹאוּ נְגַלֶּה!</p></div>${photo(animal)}</section><div class="tabs" role="group" aria-label="פעילויות">${TABS.map(([k, l]) => `<button data-tab="${k}" aria-pressed="${tab === k}">${l}</button>`).join('')}</div><section class="panel">${panels[tab](animal)}</section>`;
   } else html = '<h1>הָעַמּוּד לֹא נִמְצָא</h1><a class="action" href="#home">חֲזָרָה לַבַּיִת</a>';
   app.innerHTML = html;
-  document.title = (app.querySelector('h1')?.textContent || '') + ' | מסע בעולם החיות';
+  document.title = (app.querySelector('h1')?.textContent || '') + ' | טיולי';
   back.hidden = page === 'home';
   back.onclick = () => { location.hash = parent; };
   if (animal && tab === 'game') (animal.dive ? startDive : animal.dots ? startDots : startPuzzle)(animal);

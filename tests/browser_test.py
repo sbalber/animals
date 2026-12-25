@@ -110,7 +110,7 @@ FILM = "new Promise(ok=>{setTimeout(()=>ok('no answer in 10 seconds'),10000);con
 
 
 def layout(b):
-    routes = ['home', 'gallery', 'habitats', 'habitat/desert', 'album', 'animal/camel/gallery', 'animal/camel/gallery+game', 'animal/camel/gallery+facts', 'habitat/sea', 'animal/whale/habitat', 'animal/whale/habitat+game', 'animal/whale/habitat+facts', 'habitat/polar', 'animal/penguin/habitat', 'animal/penguin/habitat+game', 'animal/penguin/habitat+facts']
+    routes = ['home', 'habitats', 'countries', 'habitat/desert', 'album', 'animal/camel', 'animal/camel+game', 'animal/camel+facts', 'habitat/sea', 'animal/whale', 'animal/whale+game', 'animal/whale+facts', 'habitat/polar', 'animal/penguin', 'animal/penguin+game', 'animal/penguin+facts']
     for w, h in [(320, 640), (390, 844), (768, 1024), (1024, 768), (1366, 768)]:
         b.size(w, h)
         for r in routes:
@@ -133,13 +133,13 @@ def whale(b):
     def tap(i, kind='mouse', dx=0, dy=0):
         x, y = spot(i, dx, dy); b.pointer(kind, [{'type': 'pointerMove', 'x': x, 'y': y}, {'type': 'pointerDown', 'button': 0}, {'type': 'pointerUp', 'button': 0}])
     def openit():
-        b.go('animal/whale/habitat'); b.click('[data-tab=game]'); b.js("(document.querySelector('.dots-board').scrollIntoView({block:'center'}),1)")
+        b.go('animal/whale'); b.click('[data-tab=game]'); b.js("(document.querySelector('.dots-board').scrollIntoView({block:'center'}),1)")
     hidden = "getComputedStyle(document.querySelector('.dots-picture')).visibility==='hidden'"
 
-    b.size(1024, 768); b.go('home'); b.click('.tile-habitats'); b.click('main a.tile[href="#habitat/sea"]'); b.click('main a.tile'); check('sea to whale', where() == '#animal/whale/habitat', where())
+    b.size(1024, 768); b.go('home'); b.click('.tile-habitats'); b.click('main a.tile[href="#habitat/sea"]'); b.click('main a.tile'); check('sea to whale', where() == '#animal/whale', where())
     b.click('#back'); check('back to sea', where() == '#habitat/sea', where())
-    b.go('gallery'); check('every animal is in the gallery', b.js("document.querySelectorAll('main a.tile').length===ANIMALS.length"))
-    b.go('animal/whale/gallery')
+    b.go('gallery'); check('an old gallery link shows the habitats', b.js("document.querySelectorAll('main a.tile[href^=\"#habitat/\"]').length>=3"))
+    b.go('animal/whale')
     film = b.js(FILM)
     check('whale film plays and seeks', isinstance(film, list) and film[0] > .2 and 110 < film[1] < 170 and film[2] >= 59 and film[3] == 1280, str(film))
     b.click('[data-tab=facts]'); [b.click('[data-act=next]') for _ in range(5)]; check('six whale facts', b.js("document.querySelector('.count').textContent.startsWith('6 ')&&document.querySelector('[data-act=next]').disabled"))
@@ -157,7 +157,7 @@ def whale(b):
     tap(n - 1); time.sleep(2); check('finished: picture appears', b.js("!!document.querySelector('.dots-board.done')&&getComputedStyle(document.querySelector('.dots-picture')).opacity==='1'")); b.shot('dots-done')
     check('spoken well done', b.js('played.includes(ANIMALS[1].dots.doneAudio)'))
     b.click('.puzzle-note .action'); check('only the whale sticker is earned', where() == '#album' and b.js("document.querySelectorAll('.earned').length===1&&document.querySelectorAll('a.sticker').length===ANIMALS.length-1")); b.shot('album-whale')
-    b.click('a.sticker[href*=camel]'); check('album leads to the camel', where() == '#animal/camel/gallery', where())
+    b.click('a.sticker[href*=camel]'); check('album leads to the camel', where() == '#animal/camel', where())
 
     for w, h, kind in ((320, 640, 'touch'), (390, 844, 'touch'), (768, 1024, 'touch'), (1366, 768, 'mouse')):
         b.size(w, h); openit(); p = [spot(i) for i in range(n)]
@@ -165,7 +165,7 @@ def whale(b):
         check('one slide finishes at %d' % w, joined() == n, str(joined())); b.shot('dots-%d' % w)
         b.click('[data-act=restart]'); b.js("(document.querySelector('.dots-board').scrollIntoView({block:'center'}),1)")
         for i in range(n): tap(i, kind)
-        check('presses finish at %d and stay on the page' % w, joined() == n and where() == '#animal/whale/habitat', where())
+        check('presses finish at %d and stay on the page' % w, joined() == n and where() == '#animal/whale', where())
     b.click('[data-act=restart]'); check('restart hides the picture', joined() == 0 and b.js(hidden))
     b.js("(document.querySelectorAll('.dot').forEach(d=>d.click()),1)"); check('keyboard-style clicks finish', joined() == n)
 
@@ -183,16 +183,16 @@ class Dive:
             time.sleep(.05)
         return False
     def open(self):
-        self.b.go('animal/penguin/habitat'); self.b.click('[data-tab=game]'); self.b.js(FAKE); self.b.js("(document.querySelector('.dive-board').scrollIntoView({block:'center'}),1)")
+        self.b.go('animal/penguin'); self.b.click('[data-tab=game]'); self.b.js(FAKE); self.b.js("(document.querySelector('.dive-board').scrollIntoView({block:'center'}),1)")
     def press(self, sel, kind='mouse'):
         x, y = self.b.centre(sel, False); self.b.pointer(kind, [{'type': 'pointerMove', 'x': x, 'y': y}, {'type': 'pointerDown', 'button': 0}, {'type': 'pointerUp', 'button': 0}])
 
 
 def penguin(b):
     where, d = (lambda: b.js('location.hash')), Dive(b)
-    b.size(1024, 768); b.go('home'); b.click('.tile-habitats'); b.click('main a.tile[href="#habitat/polar"]'); b.click('main a.tile'); check('polar regions to penguin', where() == '#animal/penguin/habitat', where())
+    b.size(1024, 768); b.go('home'); b.click('.tile-habitats'); b.click('main a.tile[href="#habitat/polar"]'); b.click('main a.tile'); check('polar regions to penguin', where() == '#animal/penguin', where())
     b.click('#back'); check('back to the polar regions', where() == '#habitat/polar', where())
-    b.go('animal/penguin/gallery'); film = b.js(FILM); check('penguin film plays and seeks', isinstance(film, list) and film[0] > .2 and 110 < film[1] < 180 and film[2] >= 59 and film[3] == 1280, str(film))
+    b.go('animal/penguin'); film = b.js(FILM); check('penguin film plays and seeks', isinstance(film, list) and film[0] > .2 and 110 < film[1] < 180 and film[2] >= 59 and film[3] == 1280, str(film))
     b.click('[data-tab=facts]'); [b.click('[data-act=next]') for _ in range(5)]; check('six penguin facts', b.js("document.querySelector('.count').textContent.startsWith('6 ')&&document.querySelector('[data-act=next]').disabled"))
 
     d.open(); b.click('.hero [data-say=screen]'); check('name speaker plays the penguins', b.js('played.includes(ANIMALS[2].call.src)')); b.js('(Voice.stop(),played.length=0,1)')
@@ -206,7 +206,7 @@ def penguin(b):
     d.open(); b.js("(document.querySelector('.dive-start').click(),1)")
     for i in range(10): b.js("(document.querySelector('[data-fish=\"%d\"]').click(),1)" % i); d.until(lambda: d.has(i))
     b.js("(document.querySelector('.dive-chick').click(),1)"); check('keyboard-style clicks finish', d.until(d.done))
-    b.js("(location.hash='gallery',1)"); time.sleep(.3); check('leaving the game is clean', where() == '#gallery')
+    b.js("(location.hash='habitats',1)"); time.sleep(.3); check('leaving the game is clean', where() == '#habitats')
 
 
 def dive(b):
@@ -219,7 +219,7 @@ def dive(b):
         for i in range(10):
             if not d.has(i): d.press('[data-fish="%d"]' % i, kind); d.until(lambda: d.has(i))
         check('all ten, counted in order at %d' % w, d.caught() == 10 and b.js("played.filter(x=>x.includes('count')).join()===Array.from({length:10},(_,i)=>`assets/audio/penguin-count-${i+1}.m4a`).join()"), str(b.js('played'))); check('not over before the chick at %d' % w, not d.done() and b.js("!!document.querySelector('.go-home')")); b.shot('dive-home-%d' % w)
-        d.press('.dive-chick', kind); check('home to the chick at %d' % w, d.until(d.done) and where() == '#animal/penguin/habitat', where()); time.sleep(.3); b.shot('dive-done-%d' % w)
+        d.press('.dive-chick', kind); check('home to the chick at %d' % w, d.until(d.done) and where() == '#animal/penguin', where()); time.sleep(.3); b.shot('dive-done-%d' % w)
         check('spoken well done at %d' % w, b.js('played.includes(ANIMALS[2].dive.doneAudio)'))
     b.click('.puzzle-note .action'); check('penguin sticker', where() == '#album' and b.js("document.querySelectorAll('.earned').length===1")); b.shot('album-penguin')
 
@@ -230,24 +230,25 @@ def flow(b):
     b.size(1024, 768)
     for kind in ('mouse', 'touch'):
         b.go('home')
-        b.click('.tile-gallery', kind); b.click('main a.tile[href*=camel]', kind); check(kind + ' gallery to camel', where() == '#animal/camel/gallery', where())
-        b.click('#back', kind); check(kind + ' back to gallery', where() == '#gallery', where())
+        check(kind + ' three ways in from home', b.js("[...document.querySelectorAll('main a.tile')].map(a=>a.hash).join()") == '#habitats,#countries,#album')
+        b.click('.tile-countries', kind); b.click('.tile.future', kind); check(kind + ' countries: six continents, none claims content it lacks', where() == '#countries' and b.js("document.querySelectorAll('.tile').length===6&&document.querySelectorAll('main a.tile').length===CONTINENTS.filter(c=>PLACES.some(p=>p.continent===c.id)).length"))
+        b.click('#back', kind); check(kind + ' back home', where() == '#home', where())
         b.click('.brand', kind); b.click('.tile-habitats', kind); b.click('.tile.future', kind); check(kind + ' unavailable habitat is inert', where() == '#habitats', where())
-        b.click('main a.tile[href="#habitat/desert"]', kind); b.click('main a.tile', kind); b.click('#back', kind); check(kind + ' back to desert', where() == '#habitat/desert', where())
+        b.click('main a.tile[href="#habitat/desert"]', kind); b.click('main a.tile', kind); b.click('#back', kind); check(kind + ' back to desert', where() == '#habitat/desert', where()); b.click('#back', kind); check(kind + ' back to the habitats', where() == '#habitats', where())
     b.go('habitat/forest'); check('empty habitat route', b.js("document.querySelector('h1').textContent.includes('לֹא נִמְצָא')"))
 
-    b.go('animal/camel/gallery'); b.click('[data-tab=facts]')
+    b.go('animal/camel'); b.click('[data-tab=facts]')
     for _ in range(5): b.click('[data-act=next]')
     check('six facts, last one disables next', b.js("document.querySelector('.count').textContent.startsWith('6 ')&&document.querySelector('[data-act=next]').disabled"))
     b.click('[data-act=prev]'); b.click('[data-act=big]')
     check('previous fact and large text', b.js("document.querySelector('.count').textContent.startsWith('5 ')&&!!document.querySelector('.reading.large')"))
 
     b.click('[data-say=panel]'); time.sleep(.6); check('recorded fact plays', b.js("!!document.querySelector('.playing')")); b.click('[data-say=panel]')
-    b.go('animal/camel/gallery')
+    b.go('animal/camel')
     film = b.js(FILM)
     check('film plays and seeks', isinstance(film, list) and film[0] > .2 and 110 < film[1] < 130 and film[2] >= 59 and film[3] == 1280, str(film))
     b.js("(ANIMALS[0].video.sources.forEach(s=>s.src='missing.webm'),1)"); b.click('[data-tab=game]'); b.click('[data-tab=video]'); time.sleep(.6); check('film failure: message', b.js("document.querySelector('#film').hidden&&!!document.querySelector('#film-note.notice a')"))
-    b.go('animal/camel/gallery'); b.click('[data-tab=facts]')
+    b.go('animal/camel'); b.click('[data-tab=facts]')
     b.js("(ANIMALS[0].facts.forEach(f=>f.audio=null),1)")
     for _ in range(4): b.click('[data-act=next]')
 
@@ -260,7 +261,7 @@ def flow(b):
     b.js("(speechSynthesis.getVoices=()=>[{lang:'en-US'}],1)"); b.click('[data-say=panel]'); check('no Hebrew voice: message', b.js("document.querySelector('#status').textContent.includes('קול עברי')"))
 
     # The camel call, with the stand-in player.
-    b.go('animal/camel/gallery'); b.click('[data-tab=game]')
+    b.go('animal/camel'); b.click('[data-tab=game]')
     b.js(FAKE)
     b.click('.puzzle-note'); b.click('.panel [data-say=panel]')
     check('game speaker plays the camel call', b.js("played.length===1&&played[0]===ANIMALS[0].call.src"), str(b.js('played')))
@@ -269,7 +270,7 @@ def flow(b):
     b.click('.hero [data-say=screen]'); check('name speaker plays the call too', b.js("played.length===2&&played[1]===ANIMALS[0].call.src")); b.js("(lastAudio.onerror(),1)")
     check('call failure: message', b.js("document.querySelector('#status').textContent.includes('לא נטען')"))
 
-    b.go('animal/camel/gallery'); b.click('[data-tab=game]')
+    b.go('animal/camel'); b.click('[data-tab=game]')
     check('30 pieces, no level choice', left() == 30 and not b.js("!!document.querySelector('[data-level]')"))
     b.click('[data-act=hint]'); check('hint picture off', not b.js("document.querySelector('#puzzle').classList.contains('with-hint')")); b.click('[data-act=hint]')
     b.js("(document.querySelector('.board').scrollIntoView({block:'center'}),1)")
@@ -285,7 +286,7 @@ def flow(b):
     b.go('album'); check('sticker survives reload', b.js("document.querySelectorAll('.earned').length===1"))
 
     for w, h in ((390, 844), (768, 1024)):
-        b.size(w, h); b.go('animal/camel/gallery'); b.click('[data-tab=game]')
+        b.size(w, h); b.go('animal/camel'); b.click('[data-tab=game]')
         b.js("(document.querySelector('.tray').scrollIntoView({block:'end'}),1)")
         for i in range(30):
             # The piece floats half a cell above the finger.
