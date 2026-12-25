@@ -20,7 +20,7 @@
 .lamp-eyes{position:absolute;z-index:3;width:8.4%;height:2.2%;transform:translate(-50%,-50%);pointer-events:none;opacity:.6;background:radial-gradient(circle closest-side,#fff0a8 0 62%,transparent) 0 0/34% 100% no-repeat,radial-gradient(circle closest-side,#fff0a8 0 62%,transparent) 100% 0/34% 100% no-repeat;animation:lamp-blink 5s var(--late) infinite}
 .waiting .lamp-eyes,.lamp-eyes.off,.done .lamp-eyes{visibility:hidden}
 .lamp-eyes.hint{opacity:1;border-radius:50%;animation:beacon-soft 1s ease-out infinite}
-.open::after{content:"";position:absolute;inset:4%;border-radius:50%;animation:beacon-soft 1.4s ease-out infinite}
+.lamp-spot.open::after{content:"";position:absolute;inset:4%;border-radius:50%;animation:beacon-soft 1.4s ease-out infinite}
 .lamp-spot:focus-visible::before{content:"";position:absolute;inset:-4%;border-radius:50%;border:5px solid #ffdf6b;box-shadow:0 0 0 3px #17254a}
 .lamp-spot:focus-visible{z-index:3}
 .lamp-board .lamp-torch{position:absolute;z-index:4;width:10%;left:var(--x);top:calc(var(--y) + var(--r)*.94);transform:translateX(-50%)}
@@ -40,4 +40,4 @@
 @keyframes lamp-glad{0%,90%{visibility:visible}}
 @keyframes lamp-cheer{to{margin-top:-2%}}
 @media(max-width:550px){.panel:has(.lamp){padding:14px 10px}}
-@media(prefers-reduced-motion:reduce){.lamp-box .lamp-baby,.lamp-board .lamp-rider,.lamp-dark{transition:none!important}.boo .lamp-guest{opacity:1;transform:none}.open::after,.lamp-eyes.hint{box-shadow:0 0 0 5px #ffc93f}}
+@media(prefers-reduced-motion:reduce){.lamp-box .lamp-baby,.lamp-board .lamp-rider,.lamp-dark{transition:none!important}.boo .lamp-guest{opacity:1;transform:none}.lamp-spot.open::after,.lamp-eyes.hint{box-shadow:0 0 0 5px #ffc93f}}

@@ -1,0 +1,35 @@
+/* tarantula: the game "maze" */
+.panel:has(.maze){overflow-anchor:none}
+.maze{margin-top:14px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.maze-box{direction:ltr;position:relative;--w:min(100%,max(270px,calc((100vh - 226px)*2/3)));display:grid;justify-items:center;gap:12px}
+.maze-board{position:relative;width:var(--w);aspect-ratio:2/3;border-radius:12px;box-shadow:0 0 0 4px #c29a4b;overflow:hidden;background:#8a5b38 0 0/100% 100%;touch-action:none;cursor:pointer}
+.maze-board:focus-visible{outline:5px solid #1d4f7a;outline-offset:5px}
+.maze-stage{position:absolute;inset:0;pointer-events:none}
+.maze-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.maze-stage img{display:block}
+.maze-bed,.maze-fly,.maze-spider{position:absolute;transform:translate(-50%,-50%)}
+.maze-fly{animation:maze-fly 1.1s ease-in-out infinite alternate;transition:left .4s,top .4s}
+.maze-stage .maze-fly[hidden]{display:none}
+.maze-spider{will-change:left,top}
+.maze-spider img{width:100%;transform:translateY(-6%)}
+.maze-spider.left img{transform:translateY(-6%) scaleX(-1)}
+.maze-spider.in{visibility:hidden}
+.maze-spider.bump{animation:maze-bump .3s 1}
+.maze-bed.in{animation:maze-bed .5s ease-out}
+.maze-pad{display:flex;gap:10px;justify-content:center}
+.maze-pad .maze-arrow{width:56px;height:52px;min-height:0;padding:0;border:0;border-radius:16px;background:#ffdf9b;box-shadow:0 0 0 3px #c29a4b;opacity:1}
+.maze-arrow svg{width:34px;height:34px;fill:#7a3b10;pointer-events:none}
+.maze-arrow.wall svg{fill:#d9b26a}
+.maze-arrow:focus-visible{outline:4px solid #1d4f7a;outline-offset:3px}
+.maze-pad .maze-arrow:active:not(.wall){background:#ffcf6b}
+.waiting .maze-arrow{opacity:.5}
+.maze-start{position:absolute;inset:0;margin:auto;width:max-content;height:72px;padding:0 30px;font-size:26px;font-weight:bold;gap:12px;background:#ffdf9b;border:0;box-shadow:0 0 0 3px #c29a4b;border-radius:36px;direction:rtl}
+.maze-where{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes maze-fly{from{transform:translate(-50%,-50%) scale(.88)}to{transform:translate(-50%,-62%) scale(1.1)}}
+@keyframes maze-bump{30%{transform:translate(-58%,-50%) rotate(-5deg)}70%{transform:translate(-42%,-50%) rotate(5deg)}}
+@keyframes maze-bed{0%{transform:translate(-50%,-50%) scale(.8)}60%{transform:translate(-50%,-50%) scale(1.14)}}
+/* Beside the maze there is room for a cross of arrows, and the maze can be taller. */
+@media(min-width:900px){.maze-box{--w:min(100%,max(270px,calc((100vh - 150px)*2/3)));grid-template-columns:var(--w) auto;justify-content:center;align-items:center;gap:34px}.maze-pad{display:grid;grid-template-columns:repeat(3,64px)}.maze-pad .maze-arrow{width:64px;height:64px}.maze-up{grid-area:1/2}.maze-left{grid-area:2/1}.maze-right{grid-area:2/3}.maze-down{grid-area:2/2}}
+@media(max-width:550px){.panel:has(.maze){padding:14px 10px}}
+@media(max-width:350px){.panel:has(.maze){padding:14px 5px}}
+@media(prefers-reduced-motion:reduce){.maze-fly{transition:none}}

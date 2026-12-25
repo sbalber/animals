@@ -32,7 +32,7 @@ window.ANIMALS.push({
   },
   facts: [
     { id: 'jaguar-biggest', image: 'assets/fact-jaguar-biggest.svg', imageAlt: 'יגואר גדול, ולידו חתול בית קטן', audio: 'assets/audio/fact-jaguar-biggest.m4a',
-      text: 'הַיָּגוּאָר הוּא הֶחָתוּל הַגָּדוֹל בְּיוֹתֵר בְּאָמֶרִיקָה.' },
+      text: 'בְּאָמֶרִיקָה, אֵין חָתוּל גָּדוֹל כְּמוֹ הַיָּגוּאָר.' },
     { id: 'jaguar-bridge', image: 'assets/fact-jaguar-bridge.svg', imageAlt: 'מפה להמחשה: חתול גדול עובר על גשר של אדמה מאסיה לאמריקה', audio: 'assets/audio/fact-jaguar-bridge.m4a',
       text: 'הָאָבוֹת שֶׁל הַיָּגוּאָר בָּאוּ מֵאַסְיָה. הֵם עָבְרוּ לְאָמֶרִיקָה עַל גֶּשֶׁר שֶׁל אֲדָמָה.' },
     { id: 'jaguar-spots', image: 'assets/fact-jaguar-spots.svg', imageAlt: 'תקריב של כתמי יגואר, ולידו טביעת אצבע', audio: 'assets/audio/fact-jaguar-spots.m4a',

@@ -99,10 +99,11 @@ def check(name, ok, info=''):
 
 
 # Slots, dots and the chick are drawn smaller than 48px, but the board itself catches presses around them.
+# Hiding places are left out of the cut-text check: their pictures are larger than the button on purpose. Sizes are the ones without a running animation.
 LAYOUT = '''(()=>{const d=document.documentElement,o={overflow:d.scrollWidth-d.clientWidth,small:[],cut:[],images:[]};
-document.querySelectorAll('a,button:not(.slot):not(.dot):not(.dive-chick)').forEach(e=>{if(e.hidden)return;const r=e.getBoundingClientRect(),t=(e.textContent.trim()||e.getAttribute('aria-label')).slice(0,30);
- if(r.width<47.5||r.height<47.5)o.small.push(t+' '+Math.round(r.width)+'x'+Math.round(r.height));
- if(!e.closest('.tray')&&(r.left<-1||r.right>d.clientWidth+1||e.scrollWidth>e.clientWidth+2))o.cut.push(t)});
+document.querySelectorAll('a,button:not(.slot):not(.dot):not(.dive-chick)').forEach(e=>{if(e.hidden)return;const r=e.getBoundingClientRect(),W=Math.max(r.width,e.offsetWidth),H=Math.max(r.height,e.offsetHeight),t=(e.textContent.trim()||e.getAttribute('aria-label')).slice(0,30);
+ if(W<47.5||H<47.5)o.small.push(t+' '+Math.round(W)+'x'+Math.round(H));
+ if(!e.closest('.tray')&&(r.left<-1||r.right>d.clientWidth+1||!e.matches('.lamp-spot')&&e.scrollWidth>e.clientWidth+2))o.cut.push(t)});
 return Promise.all([...document.images].map(i=>i.decode().catch(()=>o.images.push(i.src)))).then(()=>JSON.stringify(o))})()'''
 
 

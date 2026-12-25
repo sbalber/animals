@@ -25,7 +25,7 @@ window.ANIMALS.push({
     looks: ['down', 'down2', 'up', 'up2', 'side', 'side2'],
     say: 'עִזְרוּ לַטָּרַנְטוּלָה לְהַגִּיעַ הַבַּיְתָה. הוֹבִילוּ אוֹתָהּ בַּמְּחִלּוֹת.',
     audio: 'assets/audio/tarantula-maze.m4a',
-    words: ['יֹפִי! עַכְשָׁו מָבוֹךְ קְצָת יוֹתֵר אָרֹךְ.', 'מְצֻיָּן! וְעַכְשָׁו, הַמָּבוֹךְ הָאַחֲרוֹן.'],
+    words: ['יֹפִי! עַכְשָׁו מָבוֹךְ גָּדוֹל יוֹתֵר.', 'מְצֻיָּן! וְעַכְשָׁו, הַמָּבוֹךְ הָאַחֲרוֹן.'],
     wordsAudio: 'assets/audio/tarantula-next-#.m4a',
     done: 'כָּל הַכָּבוֹד! הַטָּרַנְטוּלָה בַּבַּיִת!',
     doneAudio: 'assets/audio/tarantula-done.m4a'
@@ -40,7 +40,7 @@ window.ANIMALS.push({
     { id: 'tarantula-molt', image: 'assets/fact-tarantula-molt.svg', imageAlt: 'טרנטולה ליד הקליפה הריקה והישנה שלה', audio: 'assets/audio/fact-tarantula-molt.m4a',
       text: 'כְּשֶׁהַטָּרַנְטוּלָה גְּדֵלָה, הִיא מַחֲלִיפָה אֶת הַקְּלִפָּה שֶׁלָּהּ, כְּמוֹ בֶּגֶד קָטָן מִדַּי.' },
     { id: 'tarantula-old', image: 'assets/fact-tarantula-old.svg', imageAlt: 'טרנטולה קטנה ליד רגל של דינוזאור', audio: 'assets/audio/fact-tarantula-old.m4a',
-      text: 'מִשְׁפַּחַת הַטָּרַנְטוּלוֹת חָיְתָה כְּבָר בִּימֵי הַדִּינוֹזָאוּרִים.' },
+      text: 'טָרַנְטוּלוֹת חָיוּ כְּבָר בִּימֵי הַדִּינוֹזָאוּרִים.' },
     { id: 'tarantula-giant', image: 'assets/fact-tarantula-giant.svg', imageAlt: 'טרנטולה ענקית על צלחת', audio: 'assets/audio/fact-tarantula-giant.m4a',
       text: 'בִּדְרוֹם אָמֶרִיקָה חַיָּה הַטָּרַנְטוּלָה הַגְּדוֹלָה בָּעוֹלָם. הִיא גְּדוֹלָה כְּמוֹ צַלַּחַת!' }
   ]

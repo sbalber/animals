@@ -6,10 +6,10 @@ D = {
 '1304': [("haʁbˈe ʔanaʃˈim χoʃvˈim ʃehaʔaʁnavˈon|hˈu kaʁˈov ʃˈel haʔaχbˈaʁ.", "הרבה אנשים חושבים שהארנבון|הוא קרוב של העכבר"), ("ʔavˈal lˈo!", "אבל לא"), ("meʔaχoʁˈej haʃinˈajim hakidmijˈot ʃelˈo,", "מאחורי השיניים הקדמיות שלו"), ("mistatʁˈot ʔˈod ʃtˈej ʃinˈajim ktanˈot. haftaʔˈa!", "מסתתרות עוד שתי שיניים קטנות הפתעה")],
 '1305': [("haʔaʁnavonˈim ɡaʁˈim bejˈaχad, bimeχilˈot mitˈaχat laʔadamˈa.", "הארנבונים גרים ביחד במחילות מתחת לאדמה"), ("jˈeʃ ʃˈam χadaʁˈim, minhaʁˈot, vehaʁbˈe daltˈot jetsiʔˈa.", "יש שם חדרים מנהרות והרבה דלתות יציאה"), ("mamˈaʃ ʔˈiʁ ktanˈa!", "ממש עיר קטנה")],
 '1306': [("haɡuʁˈim noladˈim blˈi paʁvˈa, uveʔejnˈajim ʔatsumˈot.", "הגורים נולדים בלי פרווה ובעיניים עצומות"), ("ʔˈima meʁapˈedet lahˈem kˈen ʁˈaχ, bapaʁvˈa ʃelˈa.", "אימא מרפדת להם קן רך בפרווה שלה"), ("hˈi baʔˈa lehanˈik, umijˈad holˈeχet,", "היא באה להניק ומיד הולכת"), ("kedˈej ʃeʔˈaf ʔeχˈad lˈo jeɡalˈe ʔˈet hakˈen.", "כדי שאף אחד לא יגלה את הקן")],
-'1307': [("pitʔˈom mofˈija ʃuʔˈal!", "פתאום מופיע שועל"), ("ʔaʁnavˈon ʔeχˈad dofˈek baʁˈeɡel ʔˈal haʔadamˈa:", "ארנבון אחד דופק ברגל על האדמה"), ("bˈum! bˈum! bˈum!", "בום בום בום"), ("kulˈam ʃomʔˈim, veχulˈam ʁatsˈim habˈajta!", "כולם שומעים וכולם רצים הביתה")],
+'1307': [("hinˈe ʃuʔˈal mitkaʁˈev!", "הנה שועל מתקרב"), ("ʔaʁnavˈon ʔeχˈad dofˈek baʁˈeɡel ʔˈal haʔadamˈa:", "ארנבון אחד דופק ברגל על האדמה"), ("bˈum! bˈum! bˈum!", "בום בום בום"), ("kulˈam ʃomʔˈim, veχulˈam ʁatsˈim habˈajta!", "כולם שומעים וכולם רצים הביתה")],
 '1308': [("haʃinˈajim ʃˈel haʔaʁnavˈon ɡdelˈot kˈol haχajˈim.", "השיניים של הארנבון גדלות כל החיים"), ("hˈu ʔoχˈel haʁbˈe ʔˈesev, veχˈaχa hˈen niʃχakˈot,", "הוא אוכל הרבה עשב וככה הן נשחקות"), ("velˈo naʔasˈot ʔaʁukˈot midˈaj.", "ולא נעשות ארוכות מדי")],
 '1309': [("ʔˈaz ʔˈeχ matsˈanu ʔˈet haʔaʁnavˈon?", "אז איך מצאנו את הארנבון"), ("lefˈi haʔoznˈajim!", "לפי האוזניים"), ("lehitʁaʔˈot, metajlˈim!", "להתראות מטיילים"), ("veʔaχʃˈav, kulˈam likpˈots!", "ועכשיו כולם לקפוץ")],
-'1311': [("lifnˈej χamiʃˈim vaχamiʃˈa miljˈon ʃanˈa,", "לפני חמישים וחמישה מיליון שנה"), ("χˈaj bemonɡˈolja kaʁˈov kadˈum ʃˈel haʔaʁnavˈon.", "חי במונגוליה קרוב קדום של הארנבון"), ("kaniʁʔˈe ɡˈam hˈu kafˈats!", "כנראה גם הוא קפץ")],
+'1311': [("lifnˈej χamiʃˈim vaχamiʃˈa miljˈon ʃanˈa,", "לפני חמישים וחמישה מיליון שנה"), ("χˈaj bemonɡˈolja kaʁˈov ʃˈel haʔaʁnavˈon.", "חי במונגוליה קרוב של הארנבון"), ("kaniʁʔˈe ɡˈam hˈu kafˈats!", "כנראה גם הוא קפץ")],
 '1312': [("haʔaʁnavˈon hˈu lˈo meχaʁsˈem.", "הארנבון הוא לא מכרסם"), ("meʔaχoʁˈej haʃinˈajim hakidmijˈot ʃelˈo,", "מאחורי השיניים הקדמיות שלו"), ("jˈeʃ ʔˈod ʃtˈej ʃinˈajim ktanˈot.", "יש עוד שתי שיניים קטנות")],
 '1313': [("haʃinˈajim ʃˈel haʔaʁnavˈon ɡdelˈot kˈol haχajˈim.", "השיניים של הארנבון גדלות כל החיים")],
 '1314': [("haʔaʁnavonˈim ɡaʁˈim bejˈaχad bimeχilˈot,", "הארנבונים גרים ביחד במחילות"), ("ʔˈim haʁbˈe χadaʁˈim vitsiʔˈot.", "עם הרבה חדרים ויציאות")],
@@ -20,4 +20,4 @@ D = {
 '1322': [("naχˈon! zˈe haɡamˈal!", "נכון זה הגמל"), ("naχˈon! zˈe halivjatˈan!", "נכון זה הלוויתן"), ("naχˈon! zˈe hapinɡvˈin!", "נכון זה הפינגווין"), ("naχˈon! zˈe hadˈov!", "נכון זה הדוב"), ("naχˈon! zˈe hahipopotˈam!", "נכון זה ההיפופוטם"), ("naχˈon! zˈe haʔaʁnavˈon!", "נכון זה הארנבון")],
 '1328': [("hakʃˈivu ʃˈuv, venasˈu ʔˈod pˈaʔam.", "הקשיבו שוב ונסו עוד פעם")],
 '1329': [("kˈol hakavˈod!", "כל הכבוד"), ("jˈeʃ laχˈem ʔoznˈajim ʃˈel ʔaʁnavˈon!", "יש לכם אוזניים של ארנבון")],
-'1330': [("zˈe haʔaʁnavˈon, ʔˈim haʔoznˈajim haʔaʁukˈot!", "זה הארנבון עם האוזניים הארוכות"), ("bˈoʔu nikpˈots ʔitˈo basadˈe!", "בואו נקפוץ איתו בשדה")]}
+'1330': [("zˈe haʔaʁnavˈon, ʔˈim haʔoznˈajim haʔaʁukˈot!", "זה הארנבון עם האוזניים הארוכות"), ("bˈoʔu nesaχˈek ʔitˈo basadˈe!", "בואו נשחק איתו בשדה")]}

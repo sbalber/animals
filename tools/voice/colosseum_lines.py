@@ -10,7 +10,7 @@ D = {
 '1408': [("hajˈu ʃˈam ɡˈam kʁavˈot kaʃˈim,", "היו שם גם קרבות קשים"), ("vehajˈom kvˈaʁ lˈo ʔosˈim dvaʁˈim kaʔˈele.", "והיום כבר לא עושים דברים כאלה"), ("hajˈom habinjˈan ʃakˈet,", "היום הבניין שקט"), ("χelˈek mehaʔavanˈim naflˈu,", "חלק מהאבנים נפלו"), ("umiljonˈej ʔanaʃˈim baʔˈim liʁʔˈot ʔotˈo.", "ומיליוני אנשים באים לראות אותו")],
 '1409': [("bapˈaʔam habaʔˈa ʃetiʁʔˈu kˈeʃet,", "בפעם הבאה שתראו קשת"), ("χapsˈu ʔˈet haʔˈeven ʃelemˈala, baʔˈemtsa.", "חפשו את האבן שלמעלה באמצע"), ("hˈi nikʁˈet ʔˈeven haʁˈoʃ!", "היא נקראת אבן הראש"), ("lehitʁaʔˈot, metajlˈim!", "להתראות מטיילים")],
 '1411': [("hakolosˈeʔum nivnˈa beʁˈoma lifnˈej kimʔˈat ʔalpˈajim ʃanˈa.", "הקולוסיאום נבנה ברומא לפני כמעט אלפיים שנה")],
-'1412': [("bakolosˈeʔum hajˈa makˈom laχamiʃˈim ʔˈelef ʔˈiʃ,", "בקולוסיאום היה מקום לחמישים אלף איש"), ("kmˈo beʔitstadjˈon ɡadˈol.", "כמו באצטדיון גדול")],
+'1412': [("bakolosˈeʔum jaʃvˈu χamiʃˈim ʔˈelef ʔˈiʃ,", "בקולוסיאום ישבו חמישים אלף איש"), ("kmˈo beʔitstadjˈon ɡadˈol.", "כמו באצטדיון גדול")],
 '1413': [("haknisˈa hajtˈa beχinˈam.", "הכניסה הייתה בחינם"), ("ʔˈal hakaʁtˈis hajˈa mispˈaʁ,", "על הכרטיס היה מספר"), ("umeʔˈal hakˈeʃet hajˈa ʔotˈo hamispˈaʁ.", "ומעל הקשת היה אותו המספר")],
 '1414': [("bejˈom χˈam, malaχˈim patχˈu meʔˈal hakahˈal bˈad ʔanakˈi,", "ביום חם מלחים פתחו מעל הקהל בד ענקי"), ("kedˈej laʔasˈot tsˈel.", "כדי לעשות צל")],
 '1415': [("mitˈaχat laʁitspˈa hajˈu maʔalijˈot meʔˈets,", "מתחת לרצפה היו מעליות מעץ"), ("udlatˈot sodijˈot.", "ודלתות סודיות")],
@@ -19,4 +19,4 @@ D = {
 '1421': [("haʃlˈimu ʔˈet hapsejfˈas, kmˈo bamaʁʔˈa.", "השלימו את הפסיפס כמו במראה"), ("baχaʁˈu ʔˈeven, velaχatsˈu ʔˈal hamakˈom ʃelˈa.", "בחרו אבן ולחצו על המקום שלה")],
 '1422': [("ʔˈejze jˈofi, zˈe dˈaɡ!", "איזה יופי זה דג"), ("ʔˈejze jˈofi, zˈe pˈeʁaχ!", "איזה יופי זה פרח"), ("ʔˈejze jˈofi, zˈe χatˈul!", "איזה יופי זה חתול")],
 '1425': [("kˈol hakavˈod!", "כל הכבוד"), ("ʔatˈem ʔomanˈim ʃˈel psejfˈas!", "אתם אמנים של פסיפס")],
-'1426': [("zˈe hakolosˈeʔum, habinjˈan haʔanakˈi ʃˈel ʁˈoma!", "זה הקולוסיאום הבניין הענקי של רומא"), ("bˈoʔu nikanˈes!", "בואו ניכנס")]}
+'1426': [("zˈe hakolosˈeʔum, habinjˈan haʔanakˈi ʃˈel ʁˈoma!", "זה הקולוסיאום הבניין הענקי של רומא"), ("bˈoʔu niʁʔˈe mˈa jˈeʃ bifnˈim!", "בואו נראה מה יש בפנים")]}

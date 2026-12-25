@@ -6,7 +6,7 @@ window.ANIMALS.push({
   habitat: 'field',
   image: 'assets/rabbit.svg',
   imageAlt: 'איור של ארנבון עם אוזניים ארוכות בשדה',
-  call: { src: 'assets/audio/rabbit-hello.m4a', label: 'מי זה? הקראה', note: 'זֶה הָאַרְנָבוֹן, עִם הָאָזְנַיִם הָאֲרֻכּוֹת! בּוֹאוּ נִקְפֹּץ אִתּוֹ בַּשָּׂדֶה!' },
+  call: { src: 'assets/audio/rabbit-hello.m4a', label: 'מי זה? הקראה', note: 'זֶה הָאַרְנָבוֹן, עִם הָאָזְנַיִם הָאֲרֻכּוֹת! בּוֹאוּ נְשַׂחֵק אִתּוֹ בַּשָּׂדֶה!' },
   video: { title: 'הָאַרְנָבוֹן עִם הָאָזְנַיִם הַגְּדוֹלוֹת', duration: 'כִּשְׁתֵּי דַּקּוֹת וָחֵצִי', credit: 'הקריינות נוצרה במחשב',
     sources: [
       { src: 'assets/video/rabbit-film.webm', type: 'video/webm; codecs="vp8, vorbis"' },
@@ -33,7 +33,7 @@ window.ANIMALS.push({
   },
   facts: [
     { id: 'rabbit-old', image: 'assets/fact-rabbit-old.svg', imageAlt: 'ציור להמחשה של גומפוס, חיה קדומה קטנה עם זנב ורגליים ארוכות', audio: 'assets/audio/fact-rabbit-old.m4a',
-      text: 'לִפְנֵי חֲמִשִּׁים וַחֲמִשָּׁה מִילְיוֹן שָׁנָה חַי בְּמוֹנְגּוֹלְיָה קָרוֹב קָדוּם שֶׁל הָאַרְנָבוֹן. כַּנִּרְאֶה גַּם הוּא קָפַץ!' },
+      text: 'לִפְנֵי חֲמִשִּׁים וַחֲמִשָּׁה מִילְיוֹן שָׁנָה חַי בְּמוֹנְגּוֹלְיָה קָרוֹב שֶׁל הָאַרְנָבוֹן. כַּנִּרְאֶה גַּם הוּא קָפַץ!' },
     { id: 'rabbit-teeth', image: 'assets/fact-rabbit-teeth.svg', imageAlt: 'תקריב של שיני ארנבון, ומאחוריהן עוד שתי שיניים קטנות', audio: 'assets/audio/fact-rabbit-teeth.m4a',
       text: 'הָאַרְנָבוֹן הוּא לֹא מְכַרְסֵם. מֵאֲחוֹרֵי הַשִּׁנַּיִם הַקִּדְמִיּוֹת שֶׁלּוֹ יֵשׁ עוֹד שְׁתֵּי שִׁנַּיִם קְטַנּוֹת.' },
     { id: 'rabbit-grow', image: 'assets/fact-rabbit-grow.svg', imageAlt: 'ארנבון לועס עשב', audio: 'assets/audio/fact-rabbit-grow.m4a',

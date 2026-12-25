@@ -80,7 +80,7 @@
 | opossum-back | הגורים רוכבים על הגב | [Missouri MDC](https://mdc.mo.gov/blogs/discover-nature-notes/missouris-marsupial-moms-0) | תואם: אחרי כחודשיים בכיס |
 | opossum-play | נופל ולא זז כשהוא נבהל | [Nature Conservancy](https://blog.nature.org/2021/05/11/strange-and-surprising-facts-about-opossums) | תואם: תגובה שאינה בשליטתו |
 | opossum-teeth | חמישים שיניים | [Nature Conservancy](https://blog.nature.org/2021/05/11/strange-and-surprising-facts-about-opossums), [Mass.gov](https://www.mass.gov/news/opossum-more-like-op-awesome) | תואם |
-| jaguar-biggest | החתול הגדול ביותר באמריקה | [Wikipedia](https://en.wikipedia.org/wiki/Jaguar) | תואם |
+| jaguar-biggest | אין באמריקה חתול גדול כמו היגואר | [Wikipedia](https://en.wikipedia.org/wiki/Jaguar) | תואם |
 | jaguar-bridge | האבות באו מאסיה על גשר יבשתי | [Florida Museum](https://www.floridamuseum.ufl.edu/florida-vertebrate-fossils/species/panthera-onca/) | תואם. המקור מסויג ("נראה ש..."); הכרטיס מפשט |
 | jaguar-spots | לכל יגואר דוגמה משלו | [Live Science](https://www.livescience.com/animals/cats/whats-the-difference-between-a-leopard-and-a-jaguar) | תואם |
 | jaguar-swim | שוחה מצוין ותופס דגים | [Cat Specialist Group](https://www.catsg.org/living-species-jaguar) | תואם |
@@ -90,7 +90,7 @@
 | tarantula-burrow | מחילה מרופדת בקורים | [National Geographic](https://www.nationalgeographic.com/animals/invertebrates/facts/tarantulas) | תואם. לא כל המינים: יש גם מינים שחיים על עצים |
 | tarantula-hair | שמונה עיניים, ראייה חלשה, השערות מרגישות רעידות | [Live Science](https://www.livescience.com/39963-tarantula.html) | תואם |
 | tarantula-molt | מחליפה את הקליפה כשהיא גדלה | [National Geographic](https://www.nationalgeographic.com/animals/invertebrates/facts/tarantulas) | תואם |
-| tarantula-old | המשפחה חייתה בימי הדינוזאורים | [Carnegie Mellon](https://www.cmu.edu/news/stories/archives/2021/april/tarantulas-traced-to-cretaceous.html) | תואם: כ-120 מיליון שנה |
+| tarantula-old | טרנטולות חיו כבר בימי הדינוזאורים | [Carnegie Mellon](https://www.cmu.edu/news/stories/archives/2021/april/tarantulas-traced-to-cretaceous.html) | תואם: כ-120 מיליון שנה |
 | tarantula-giant | הגדולה בעולם חיה בדרום אמריקה, כמו צלחת | [Discover Wildlife](https://www.discoverwildlife.com/animal-facts/insects-invertebrates/goliath-tarantula) | תואם: הגדולה ביותר לפי משקל |
 | rabbit-old | גומפוס, קרוב קדום, מונגוליה, 55 מיליון שנה, "כנראה קפץ" | [Science 2005](https://ui.adsabs.harvard.edu/abs/2005Sci...307.1091A/abstract), [bdnews24](https://bdnews24.com/world/oldest-fossil-rabbit-unearthed) | תואם, לפי תקציר ודיווח עיתונאי; המאמר עצמו לא נקרא |
 | rabbit-teeth | לא מכרסם; שתי שיניים קטנות נוספות | [Iowa DNR](https://www.iowadnr.gov/news-release/2016-10-05/8-cool-things-you-should-know-about-rabbits) | תואם |
@@ -99,7 +99,7 @@
 | rabbit-thump | דופק ברגל ומזהיר | [Scottish SPCA](https://www.scottishspca.org/advice/rabbits/why-do-rabbits-thump/) | תואם |
 | rabbit-kits | הגורים נולדים בלי פרווה ובעיניים עצומות | [Iowa DNR](https://www.iowadnr.gov/news-release/2016-10-05/8-cool-things-you-should-know-about-rabbits) | תואם |
 | colosseum-old | נבנה לפני כמעט אלפיים שנה | [Wikipedia](https://en.wikipedia.org/wiki/Colosseum) | תואם: בערך בשנים 72 עד 80 |
-| colosseum-seats | מקום לחמישים אלף איש | [Wikipedia](https://en.wikipedia.org/wiki/Colosseum) | תואם: ההערכות נעות בין 50 ל-80 אלף |
+| colosseum-seats | ישבו בו חמישים אלף איש | [Wikipedia](https://en.wikipedia.org/wiki/Colosseum) | תואם: ההערכות נעות בין 50 ל-80 אלף |
 | colosseum-ticket | כניסה בחינם, כרטיס עם מספר, ומספר מעל הקשת | [Smithsonian](https://www.smithsonianmag.com/smart-news/please-find-your-seats-evidence-seating-plan-discovered-colosseum-180954023/), [Gizmodo](https://gizmodo.com/pottery-shards-were-the-first-ever-ticket-stubs-5905254) | תואם |
 | colosseum-shade | מלחים פתחו בד לצל | [the-colosseum.net](https://the-colosseum.net/wp/?p=67) | תואם |
 | colosseum-lift | מעליות ודלתות ברצפה | [the-colosseum.net](https://the-colosseum.net/wp/?p=67) | תואם |

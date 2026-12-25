@@ -126,6 +126,13 @@ for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) {
 }
 assert.deepEqual([...c.Puzzle.shuffle(30)].sort((a, b) => a - b), Array.from({ length: 30 }, (_, i) => i));
 
+// A game's own style sheet may only touch its own game: every selector names it. A bare `.open` once covered the board game's cards.
+for (const [game, own] of Object.entries({ lamp: 'lamp', pairs: 'pair', maze: 'maze', listen: 'listen', mosaic: 'mosaic', band: 'band' })) {
+  const css = read(`css/${game}.css`).replace(/\/\*[^]*?\*\//g, '').replace(/@keyframes[^{]+\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, '');
+  for (const [, list] of css.matchAll(/([^{}]+)\{/g)) if (!list.trim().startsWith('@')) for (const one of list.split(/,(?![^(]*\))/))
+    assert(one.includes(own) || (game === 'mosaic' && /^\s*\.alive\[data-picture/.test(one)), `css/${game}.css: "${one.trim()}" is not limited to its game`);
+}
+
 const mem = {}, storage = { getItem: k => mem[k] ?? null, setItem: (k, v) => { mem[k] = v; } };
 let s = load(['js/storage.js'], { localStorage: storage }).Store;
 assert(s.persistent && !s.hasSticker('camel') && s.addSticker('camel') && !s.addSticker('camel'));
