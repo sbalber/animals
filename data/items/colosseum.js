@@ -9,8 +9,8 @@ window.PLACES.push({
   call: { src: 'assets/audio/colosseum-hello.m4a', label: 'מה זה? הקראה', note: 'זֶה הַקּוֹלוֹסֵיאוּם, הַבִּנְיָן הָעֲנָקִי שֶׁל רוֹמָא! בּוֹאוּ נִרְאֶה מָה יֵשׁ בִּפְנִים!' },
   video: { title: 'יוֹם בַּקּוֹלוֹסֵיאוּם', duration: 'כִּשְׁתֵּי דַּקּוֹת וָחֵצִי', credit: 'הקריינות נוצרה במחשב',
     sources: [
-      { src: 'assets/video/colosseum-film.webm', type: 'video/webm; codecs="vp8, vorbis"' },
-      { src: 'assets/video/colosseum-film.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
+      { src: 'assets/video/colosseum-film-3.webm', type: 'video/webm; codecs="vp8, vorbis"' },
+      { src: 'assets/video/colosseum-film-3.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
     ],
     poster: 'assets/video/colosseum-film.jpg' },
   mosaic: {

@@ -1,8 +1,8 @@
 """Speech in the narrator's own voice, with their consent. Everything runs on this computer. Run from video-work/ with VOICE_MODELS set (get_models.sh).
 usage: make.py learn RECORDING..   collect the voice from recordings/*.m4a into voice/pool.npy (stays local, never commit it)
-       make.py lines whale_lines [KEY..] [--takes N] [--to DIR]   say every breath, or only the given ones (31-0 34-3), into voice/DIR/*.npz (default lines2)
+       make.py lines whale_lines [KEY..] [--takes N] [--to DIR]   say every breath, or only the given ones (31-0 34-3), into voice/DIR/*.flac (default lines2)
 Each breath is said several times; the take a speech recogniser understands best, in the closest and least rough voice, is kept.
-The whale film was made by an earlier version, without smooth.py; its breaths are in voice/lines."""
+The whale film was made by an earlier version, without smooth.py; its breaths are in voice/lines, as .npz."""
 import os, sys
 os.environ['OMP_NUM_THREADS'] = os.environ['OPENBLAS_NUM_THREADS'] = '4'; os.environ.setdefault('VOICE_MODELS', 'voice/models')
 import difflib, importlib, re, subprocess, numpy as np
@@ -23,7 +23,8 @@ def line(job):
     for _, _, _, w, y, _, _, z in B:
         if len(B) > 1: e = np.sqrt(uniform_filter1d(y.astype(float) ** 2, 320)); i = np.flatnonzero(e > e.max() * .035); a, b = max(0, i[0] - 500), i[-1] + 900; y, z = y[a:b], z[3 * a:3 * b]
         out += [y, np.zeros(1600, np.float32)]; out48 += [z, np.zeros(4800, np.float32)]
-    np.savez(f'voice/{to}/{name}.npz', src=np.concatenate([b[3] for b in B]), out=np.concatenate(out[:-1]), out48=np.concatenate(out48[:-1])); return '\n'.join(f'{name} heard {b[1]:.2f} voice {b[2]:.2f} jitter {b[6]:.1f} | {b[5]} | {q}' for b, q in zip(B, text.split('|')))
+    # 24 bits without loss: half the size, and the difference from the original is one part in ten million.
+    y = np.concatenate(out48[:-1]).astype(np.float32); y /= max(1, np.abs(y).max() * 1.001); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', '48000', '-ac', '1', '-i', '-', '-c:a', 'flac', '-sample_fmt', 's32', '-bits_per_raw_sample', '24', '-compression_level', '12', f'voice/{to}/{name}.flac'], input=y.tobytes(), check=True); return '\n'.join(f'{name} heard {b[1]:.2f} voice {b[2]:.2f} jitter {b[6]:.1f} | {b[5]} | {q}' for b, q in zip(B, text.split('|')))
 def speak(name, ph, text, takes):
     import convert, check, hebrew, smooth; from scipy.signal import resample_poly
     if not convert.W: convert.init()

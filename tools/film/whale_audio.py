@@ -1,14 +1,17 @@
-"""Soundtrack of the whale film and the whale page's sounds. Run from video-work/ after tools/voice/make.py made voice/lines/*.npz."""
+"""Soundtrack of the whale film and the whale page's sounds. Run from video-work/ after tools/voice/make.py made the breaths in voice/."""
 import importlib, json, sys
 from audio import *
 from scipy.signal import resample_poly, correlate
 HERE = os.path.dirname(os.path.abspath(__file__)); V = 'voice/lines/'
+def said(name):
+    """The file of a breath: newer ones are .flac (48 kHz, 24 bits, half the size), the whale's are .npz. None when there is no such breath."""
+    return next((V + name + e for e in ('.flac', '.npz') if os.path.exists(V + name + e)), None)
 def breath(name, level=-17.5):
     """One spoken breath. Older lines: the converted voice (16 kHz) with a little of the source speech above 7.4 kHz, so s and sh stay crisp. Trimmed, levelled."""
-    z = np.load(V + name + '.npz')
-    if 'out48' in z:  # newer lines come with their own treble (tools/voice/smooth.py)
-        v = sosfiltfilt(butter(4, 85, 'high', fs=R, output='sos'), z['out48']); e = np.sqrt(uniform_filter1d(v ** 2, 960)); i = np.flatnonzero(e > e.max() * .035); return clip(v, max(0, i[0] - 1900) / R, min(len(v), i[-1] + 3600) / R, level)
-    v = resample_poly(z['out'], 3, 1); s = resample_poly(z['src'], 160, 147); n = min(len(v), len(s)); v, s = v[:n], s[:n]
+    f = said(name) or V + name
+    if not f.endswith('.npz'):  # newer lines come with their own treble (tools/voice/smooth.py)
+        v = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32); v = sosfiltfilt(butter(4, 85, 'high', fs=R, output='sos'), v); e = np.sqrt(uniform_filter1d(v ** 2, 960)); i = np.flatnonzero(e > e.max() * .035); return clip(v, max(0, i[0] - 1900) / R, min(len(v), i[-1] + 3600) / R, level)
+    z = np.load(f); v = resample_poly(z['out'], 3, 1); s = resample_poly(z['src'], 160, 147); n = min(len(v), len(s)); v, s = v[:n], s[:n]
     e = lambda x: uniform_filter1d(np.abs(x), 480)[::48]
     a, b = e(v), e(s); lag = (int(np.argmax(correlate(a - a.mean(), b - b.mean()))) - len(b) + 1) * 48; lag = lag if abs(lag) < 2400 else 0; s = np.roll(s, lag)
     hi = lambda x, f, to=None: sosfiltfilt(butter(6, f if to is None else (f, to), 'high' if to is None else 'band', fs=R, output='sos'), x)
@@ -23,12 +26,12 @@ def m4a(name, y): tmp = f'out/tmp-{name}.wav'; save(tmp, y); subprocess.run(['ff
 def joined(k, gap=.42):
     o = []
     for i in range(20):
-        if not os.path.exists(f'{V}{k}-{i}.npz'): break
+        if not said(f'{k}-{i}'): break
         o += [breath(f'{k}-{i}'), np.zeros(int(gap * R))]
     return np.concatenate([np.zeros(R // 20)] + o[:-1] + [np.zeros(R // 10)])
 def soundtrack(name, first, last, call):
     """Lay every breath, the animal's call and the music into out/<name>-sound.wav; also writes <name>_timing.json."""
-    B = {(k, i): breath(f'{k}-{i}') for k in range(first, last + 1) for i in range(20) if os.path.exists(f'{V}{k}-{i}.npz')}
+    B = {(k, i): breath(f'{k}-{i}') for k in range(first, last + 1) for i in range(20) if said(f'{k}-{i}')}
     json.dump({str(k): [round(len(B[j]) / R, 3) for j in B if j[0] == k] for k in range(first, last + 1)}, open(f'{HERE}/{name}_timing.json', 'w'))
     T = importlib.reload(importlib.import_module(name + '_timeline'))  # read again: the caller may have loaded it with the old lengths
     N = int(T.END * R); voice = np.zeros(N)

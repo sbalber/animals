@@ -9,8 +9,8 @@ window.ANIMALS.push({
   call: { src: 'assets/audio/jaguar-hello.m4a', label: 'מי זה? הקראה', note: 'זֶה הַיָּגוּאָר, הֶחָתוּל הַגָּדוֹל שֶׁל אָמֶרִיקָה! בּוֹאוּ נְחַפֵּשׂ אוֹתוֹ בַּיַּעַר!' },
   video: { title: 'הַיָּגוּאָר, הַמֶּלֶךְ הַמְנֻמָּר', duration: 'כִּשְׁתֵּי דַּקּוֹת וָחֵצִי', credit: 'הקריינות נוצרה במחשב',
     sources: [
-      { src: 'assets/video/jaguar-film.webm', type: 'video/webm; codecs="vp8, vorbis"' },
-      { src: 'assets/video/jaguar-film.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
+      { src: 'assets/video/jaguar-film-3.webm', type: 'video/webm; codecs="vp8, vorbis"' },
+      { src: 'assets/video/jaguar-film-3.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
     ],
     poster: 'assets/video/jaguar-film.jpg' },
   pairs: {

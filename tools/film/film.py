@@ -251,7 +251,7 @@ def frame(t, shots=SHOTS, end=END):
     k = min(ez(t, 0, .6), 1 - ez(t, end - 1.2, end - .1)); return im if k >= 1 else Image.blend(Image.new('RGB', (W, H), '#fff8ea'), im, k)
 def raw(n): return frame(n / FPS).tobytes()
 def main(frame, raw, end, name):
-    """Shared by all films: a contact sheet of some moments, or the whole film into out/<name>-film.webm."""
+    """Shared by all films: a contact sheet of some moments, or the whole film, uncompressed, into out/<name>-film.yuv."""
     os.nice(10)
     if sys.argv[1] == 'sheet':
         ts = [float(x) for x in sys.argv[2].split(',')]; os.path.exists('map/land50.json') and world()
@@ -262,7 +262,8 @@ def main(frame, raw, end, name):
     else:
         name == 'camel' and world(); [scene(n) for n in SCENES]; N = int(float(sys.argv[2]) * FPS) if len(sys.argv) > 2 else int(end * FPS)
         pool = Pool(24)  # started before the encoder, so workers do not hold its input open
-        enc = subprocess.Popen(['gst-launch-1.0', '-q', 'webmmux', 'name=m', '!', 'filesink', f'location=out/{name}-film.webm', 'fdsrc', 'fd=0', '!', 'rawvideoparse', f'width={W}', f'height={H}', 'format=rgb', f'framerate={FPS}/1', '!', 'queue', '!', 'videoconvert', '!', 'vp9enc', 'deadline=1', 'cpu-used=5', 'threads=8', 'keyframe-max-dist=96', 'end-usage=cq', 'cq-level=30', 'target-bitrate=3000000', '!', 'queue', '!', 'm.', 'filesrc', 'location=out/' + ('sound.wav' if name == 'camel' else f'{name}-sound.wav'), '!', 'wavparse', '!', 'audioconvert', '!', 'audioresample', '!', 'opusenc', 'bitrate=96000', '!', 'queue', '!', 'm.'], stdin=subprocess.PIPE)
+        # Uncompressed (about 5 GB), so package.sh can compress it slowly and well, in two passes, and then delete it.
+        enc = subprocess.Popen(['gst-launch-1.0', '-q', 'fdsrc', 'fd=0', '!', 'rawvideoparse', f'width={W}', f'height={H}', 'format=rgb', f'framerate={FPS}/1', '!', 'queue', '!', 'videoconvert', '!', 'video/x-raw,format=I420', '!', 'filesink', f'location=out/{name}-film.yuv'], stdin=subprocess.PIPE)
         try:
             for b in pool.imap(raw, range(N), chunksize=6): enc.stdin.write(b)
             enc.stdin.close(); code = enc.wait(60)

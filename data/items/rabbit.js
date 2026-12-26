@@ -9,8 +9,8 @@ window.ANIMALS.push({
   call: { src: 'assets/audio/rabbit-hello.m4a', label: 'מי זה? הקראה', note: 'זֶה הָאַרְנָבוֹן, עִם הָאָזְנַיִם הָאֲרֻכּוֹת! בּוֹאוּ נְשַׂחֵק אִתּוֹ בַּשָּׂדֶה!' },
   video: { title: 'הָאַרְנָבוֹן עִם הָאָזְנַיִם הַגְּדוֹלוֹת', duration: 'כִּשְׁתֵּי דַּקּוֹת וָחֵצִי', credit: 'הקריינות נוצרה במחשב',
     sources: [
-      { src: 'assets/video/rabbit-film.webm', type: 'video/webm; codecs="vp8, vorbis"' },
-      { src: 'assets/video/rabbit-film.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
+      { src: 'assets/video/rabbit-film-3.webm', type: 'video/webm; codecs="vp8, vorbis"' },
+      { src: 'assets/video/rabbit-film-3.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
     ],
     poster: 'assets/video/rabbit-film.jpg' },
   listen: {

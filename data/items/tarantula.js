@@ -9,8 +9,8 @@ window.ANIMALS.push({
   call: { src: 'assets/audio/tarantula-hello.m4a', label: 'מי זאת? הקראה', note: 'זֹאת הַטָּרַנְטוּלָה, עַכָּבִישָׁה גְּדוֹלָה וַעֲדִינָה! בּוֹאוּ נָצִיץ לַמְּחִלָּה שֶׁלָּהּ!' },
   video: { title: 'טָרַנְטוּלָה, הָעֲנָקִית הָעֲדִינָה', duration: 'כִּשְׁתֵּי דַּקּוֹת וָחֵצִי', credit: 'הקריינות נוצרה במחשב',
     sources: [
-      { src: 'assets/video/tarantula-film.webm', type: 'video/webm; codecs="vp8, vorbis"' },
-      { src: 'assets/video/tarantula-film.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
+      { src: 'assets/video/tarantula-film-3.webm', type: 'video/webm; codecs="vp8, vorbis"' },
+      { src: 'assets/video/tarantula-film-3.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
     ],
     poster: 'assets/video/tarantula-film.jpg' },
   maze: {

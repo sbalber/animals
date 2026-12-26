@@ -13,8 +13,8 @@ window.ANIMALS = [
     video: { title: 'הַמַּסָּע הַמֻּפְלָא שֶׁל הַגָּמָל', duration: 'שְׁתֵּי דַּקּוֹת', 
       // The browser plays the first source it can. They differ in container, picture and sound encoding on purpose.
       sources: [
-        { src: 'assets/video/camel-film-2.webm', type: 'video/webm; codecs="vp8, vorbis"' },
-        { src: 'assets/video/camel-film-2.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
+        { src: 'assets/video/camel-film-3.webm', type: 'video/webm; codecs="vp8, vorbis"' },
+        { src: 'assets/video/camel-film-3.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
       ],
       poster: 'assets/video/camel-film.jpg' },
     puzzle: { title: 'פָּאזֶל הַגָּמָל', image: 'assets/camel-puzzle.svg', width: 1200, height: 900, cols: 6, rows: 5 },
@@ -43,8 +43,8 @@ window.ANIMALS = [
     call: { src: 'assets/audio/whale-call.m4a', label: 'השמעת קול הלוויתן', note: '🐋 הקלטה אמיתית של לוויתן גדול־סנפיר' },
     video: { title: 'הַמַּסָּע הַמֻּפְלָא שֶׁל הַלִּוְיָתָן', duration: 'כִּשְׁתֵּי דַּקּוֹת', credit: 'הקריינות נוצרה במחשב. קול הלוויתן: NPS',
       sources: [
-        { src: 'assets/video/whale-film.webm', type: 'video/webm; codecs="vp8, vorbis"' },
-        { src: 'assets/video/whale-film.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
+        { src: 'assets/video/whale-film-3.webm', type: 'video/webm; codecs="vp8, vorbis"' },
+        { src: 'assets/video/whale-film-3.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
       ],
       poster: 'assets/video/whale-film.jpg' },
     // Join the dots instead of a jigsaw. Points run clockwise around the outline drawn in the picture.
@@ -78,8 +78,8 @@ window.ANIMALS = [
     call: { src: 'assets/audio/penguin-call.m4a', label: 'השמעת קול הפינגווין', note: '🐧 הקלטה אמיתית של פינגווינים בגן חיות' },
     video: { title: 'הַמַּסָּע הַמֻּפְלָא שֶׁל הַפִּינְגְּוִין', duration: 'כִּשְׁתֵּי דַּקּוֹת', credit: 'הקריינות נוצרה במחשב. קול הפינגווינים: Bidone, Freesound',
       sources: [
-        { src: 'assets/video/penguin-film-2.webm', type: 'video/webm; codecs="vp8, vorbis"' },
-        { src: 'assets/video/penguin-film-2.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
+        { src: 'assets/video/penguin-film-3.webm', type: 'video/webm; codecs="vp8, vorbis"' },
+        { src: 'assets/video/penguin-film-3.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
       ],
       poster: 'assets/video/penguin-film.jpg' },
     // The diving game: catch every fish, then swim home to the chick. `#` in wordsAudio is the number caught.
@@ -113,8 +113,8 @@ window.ANIMALS = [
     call: { src: 'assets/audio/bear-call.m4a', label: 'השמעת קול הדובים', note: '🐻 הקלטה אמיתית של אימא דובה וגורים' },
     video: { title: 'שָׁנָה שְׁלֵמָה עִם הַדֹּב', duration: 'כִּשְׁתֵּי דַּקּוֹת וָחֵצִי', credit: 'הקריינות נוצרה במחשב. קול הדובים: שירות הפארקים הלאומיים של ארצות הברית (NPS)',
       sources: [
-        { src: 'assets/video/bear-film.webm', type: 'video/webm; codecs="vp8, vorbis"' },
-        { src: 'assets/video/bear-film.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
+        { src: 'assets/video/bear-film-3.webm', type: 'video/webm; codecs="vp8, vorbis"' },
+        { src: 'assets/video/bear-film-3.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
       ],
       poster: 'assets/video/bear-film.jpg' },
     // Sums with animal cards. A task is [first, second, total, which of the three is missing]; `#` in a file name is the task number.
@@ -157,8 +157,8 @@ window.ANIMALS = [
     call: { src: 'assets/audio/hippo-call.m4a', label: 'קול ההיפופוטם, להמחשה', note: 'קוֹל לְהַמְחָשָׁה' },
     video: { title: 'הַהִיפּוֹפּוֹטָם וּבֶן הַדּוֹד מֵהַבֹּץ', duration: 'כִּשְׁתֵּי דַּקּוֹת', credit: 'הקריינות נוצרה במחשב. קול ההיפופוטם: להמחשה',
       sources: [
-        { src: 'assets/video/hippo-film.webm', type: 'video/webm; codecs="vp8, vorbis"' },
-        { src: 'assets/video/hippo-film.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
+        { src: 'assets/video/hippo-film-3.webm', type: 'video/webm; codecs="vp8, vorbis"' },
+        { src: 'assets/video/hippo-film-3.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
       ],
       poster: 'assets/video/hippo-film.jpg' },
     // The tooth-cleaning game: eight teeth. words are said after each of the first seven, done after the last.
@@ -191,8 +191,8 @@ window.ANIMALS = [
     call: { src: 'assets/audio/kangaroo-hello.m4a', label: 'מי זה? הקראה', note: 'זֶה הַקֶּנְגּוּרוּ, אַלּוּף הַקְּפִיצוֹת! בּוֹאוּ נִקְפֹּץ אִתּוֹ לְאוֹסְטְרַלְיָה!' },
     video: { title: 'קְפִיצָה גְּדוֹלָה: הַקֶּנְגּוּרוּ', duration: 'כִּשְׁתֵּי דַּקּוֹת', credit: 'הקריינות נוצרה במחשב',
       sources: [
-        { src: 'assets/video/kangaroo-film.webm', type: 'video/webm; codecs="vp8, vorbis"' },
-        { src: 'assets/video/kangaroo-film.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
+        { src: 'assets/video/kangaroo-film-3.webm', type: 'video/webm; codecs="vp8, vorbis"' },
+        { src: 'assets/video/kangaroo-film-3.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
       ],
       poster: 'assets/video/kangaroo-film.jpg' },
     // The hopping game. `#` in shape and asksAudio is the shape's name.
@@ -240,8 +240,8 @@ window.PLACES = [
     call: { src: 'assets/audio/pyramids-hello.m4a', label: 'מה זה? הקראה', note: 'הַפִּירָמִידוֹת שֶׁל מִצְרַיִם. בּוֹאוּ נְגַלֶּה מִי בָּנָה אוֹתָן, וְאֵיךְ!' },
     video: { title: 'הַסּוֹד שֶׁל הַפִּירָמִידוֹת', duration: 'כִּשְׁתֵּי דַּקּוֹת', credit: 'הקריינות נוצרה במחשב',
       sources: [
-        { src: 'assets/video/pyramids-film.webm', type: 'video/webm; codecs="vp8, vorbis"' },
-        { src: 'assets/video/pyramids-film.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
+        { src: 'assets/video/pyramids-film-3.webm', type: 'video/webm; codecs="vp8, vorbis"' },
+        { src: 'assets/video/pyramids-film-3.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
       ],
       poster: 'assets/video/pyramids-film.jpg' },
     // The building game: ten stones, rows of 4, 3, 2 and 1. `#` in stone is the sign drawn on it.
@@ -275,8 +275,8 @@ window.PLACES = [
     call: { src: 'assets/audio/continents-hello.m4a', label: 'מה זה? הקראה', note: 'הַיַּבָּשׁוֹת שֶׁל הָעוֹלָם. פַּעַם הֵן הָיוּ כֻּלָּן בְּיַחַד. בּוֹאוּ נְגַלֶּה אֵיךְ זֶה קָרָה!' },
     video: { title: 'כְּשֶׁכָּל הַיַּבָּשׁוֹת הָיוּ בְּיַחַד', duration: 'כִּשְׁתֵּי דַּקּוֹת', credit: 'הקריינות נוצרה במחשב. מפות העבר הן להמחשה',
       sources: [
-        { src: 'assets/video/continents-film.webm', type: 'video/webm; codecs="vp8, vorbis"' },
-        { src: 'assets/video/continents-film.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
+        { src: 'assets/video/continents-film-3.webm', type: 'video/webm; codecs="vp8, vorbis"' },
+        { src: 'assets/video/continents-film-3.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
       ],
       poster: 'assets/video/continents-film.jpg' },
     // The joining game: the seven pieces are drawn by js/drift.js; the keys are its names for them.

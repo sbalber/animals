@@ -9,8 +9,8 @@ window.ANIMALS.push({
   call: { src: 'assets/audio/opossum-hello.m4a', label: 'מי זה? הקראה', note: 'זֶה הָאוֹפּוֹסוּם, חַיַּת הַכִּיס שֶׁל אָמֶרִיקָה! בּוֹאוּ נֵצֵא לְטַיֵּל אִתּוֹ בַּלַּיְלָה!' },
   video: { title: 'הָאוֹפּוֹסוּם שֶׁחָזַר הַבַּיְתָה', duration: 'כִּשְׁתֵּי דַּקּוֹת וָחֵצִי', credit: 'הקריינות נוצרה במחשב',
     sources: [
-      { src: 'assets/video/opossum-film.webm', type: 'video/webm; codecs="vp8, vorbis"' },
-      { src: 'assets/video/opossum-film.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
+      { src: 'assets/video/opossum-film-3.webm', type: 'video/webm; codecs="vp8, vorbis"' },
+      { src: 'assets/video/opossum-film-3.mp4', type: 'video/mp4; codecs="vp09.00.31.08, mp4a.40.2"' }
     ],
     poster: 'assets/video/opossum-film.jpg' },
   lamp: {
